@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>آزمون فوق‌سخت و منصفانه عربی هفتم + موزیک حبیب</title>
+<title>آزمون فوق‌سخت عربی هفتم + آهنگ واقعی حبیب</title>
 <style>
   @keyframes rainbowBg {
     0% { background-position: 0% 50%; }
@@ -17,10 +17,6 @@
   @keyframes pulseMic {
     0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.75); }
     50% { box-shadow: 0 0 0 14px rgba(239,68,68,0); }
-  }
-  @keyframes glowBtn {
-    0%, 100% { box-shadow: 0 0 12px rgba(255,255,255,0.8), 0 0 25px rgba(236,72,153,0.6); }
-    50% { box-shadow: 0 0 22px rgba(250,204,21,0.9), 0 0 45px rgba(56,189,248,0.8); }
   }
 
   * { box-sizing: border-box; }
@@ -36,19 +32,20 @@
     min-height: 100vh;
   }
 
+  /* ==================== کنسول موزیک با لینک مستقیم ==================== */
   .music-console {
     max-width: 1080px;
     margin: 0 auto 16px;
-    background: rgba(15, 23, 42, 0.92);
+    background: rgba(15, 23, 42, 0.95);
     color: #fff;
     border-radius: 18px;
     padding: 14px 20px;
     border: 3px solid transparent;
     background-clip: padding-box, border-box;
     background-origin: padding-box, border-box;
-    background-image: linear-gradient(rgba(15,23,42,0.94), rgba(15,23,42,0.94)),
+    background-image: linear-gradient(rgba(15,23,42,0.96), rgba(15,23,42,0.96)),
       linear-gradient(90deg, #ff0000, #ff7f00, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ec4899);
-    box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.4);
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
@@ -77,14 +74,14 @@
   .music-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
     align-items: center;
   }
 
   .m-btn {
     border: none;
     border-radius: 30px;
-    padding: 9px 18px;
+    padding: 10px 20px;
     font-weight: bold;
     font-size: 14px;
     cursor: pointer;
@@ -92,22 +89,27 @@
     background: linear-gradient(90deg, #fde047, #f97316, #ec4899, #8b5cf6, #06b6d4);
     background-size: 300% 300%;
     animation: rainbowBg 6s infinite;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
     transition: transform 0.15s;
   }
   .m-btn:hover { transform: scale(1.05); }
-  .m-btn.playing { animation: glowBtn 1.5s infinite; }
-  .m-btn-alt {
+
+  .m-btn-dl {
     background: linear-gradient(135deg, #10b981, #059669);
     color: #fff;
+    text-decoration: none;
+    display: inline-block;
   }
 
   audio {
-    height: 38px;
-    max-width: 280px;
-    border-radius: 20px;
+    width: 100%;
+    max-width: 360px;
+    height: 45px;
+    border-radius: 25px;
+    outline: none;
   }
 
+  /* ==================== برگه آزمون ==================== */
   .exam-sheet {
     max-width: 1080px;
     margin: 0 auto;
@@ -124,7 +126,6 @@
       linear-gradient(90deg, #ff0000, #ff7f00, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ec4899);
   }
 
-  /* سربرگ رسمی با کادرهای قابل تایپ */
   .official-header {
     display: grid;
     grid-template-columns: 1.1fr 1.3fr 1.1fr;
@@ -136,10 +137,7 @@
     font-size: 13px;
     margin-bottom: 18px;
   }
-  .official-header .col {
-    padding: 4px 8px;
-    line-height: 2;
-  }
+  .official-header .col { padding: 4px 8px; line-height: 2; }
   .official-header .col.center {
     text-align: center;
     border-right: 2px dashed #94a3b8;
@@ -153,7 +151,6 @@
     font-size: 13px;
     background: #fff;
     width: 145px;
-    transition: all 0.2s;
   }
   .hdr-input:focus {
     outline: none;
@@ -193,7 +190,6 @@
   .btn:hover { transform: scale(1.04); }
   .btn-green { background: linear-gradient(90deg, #16a34a, #22c55e); }
   .btn-orange { background: linear-gradient(90deg, #ea580c, #f59e0b); }
-  .btn-purple { background: linear-gradient(90deg, #7e22ce, #c026d3); }
 
   .section-header {
     background: linear-gradient(90deg, #1e3a8a, #6d28d9, #be185d);
@@ -206,7 +202,6 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 4px 12px rgba(30,58,138,0.25);
   }
 
   .q-box {
@@ -222,13 +217,7 @@
   .q-box:nth-of-type(3n+2) { border-right-color: #f59e0b; }
   .q-box:nth-of-type(3n) { border-right-color: #10b981; }
 
-  .q-text {
-    font-weight: bold;
-    font-size: 15px;
-    margin-bottom: 8px;
-    line-height: 1.9;
-    color: #0f172a;
-  }
+  .q-text { font-weight: bold; font-size: 15px; margin-bottom: 8px; line-height: 1.9; }
   .ar {
     font-size: 19px;
     color: #b91c1c;
@@ -247,7 +236,6 @@
     background: #f8fafc;
     font-family: inherit;
     margin-top: 5px;
-    transition: all 0.2s;
   }
   .ans-input:focus {
     outline: none;
@@ -255,11 +243,7 @@
     background: #fff;
     box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
   }
-  .inline-input {
-    display: inline-block;
-    width: 150px;
-    margin: 4px 6px;
-  }
+  .inline-input { display: inline-block; width: 150px; margin: 4px 6px; }
 
   .fb {
     margin-top: 8px;
@@ -270,32 +254,11 @@
     display: none;
     line-height: 1.7;
   }
-  .fb.ok {
-    display: block;
-    background: #dcfce7;
-    color: #166534;
-    border: 1px solid #86efac;
-  }
-  .fb.partial {
-    display: block;
-    background: #fef9c3;
-    color: #854d0e;
-    border: 1px solid #fde047;
-  }
-  .fb.no {
-    display: block;
-    background: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #fca5a5;
-  }
+  .fb.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .fb.partial { display: block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+  .fb.no { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
-  .mic-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin-top: 6px;
-    flex-wrap: wrap;
-  }
+  .mic-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
   .mic-btn {
     background: linear-gradient(135deg, #ef4444, #f97316);
     color: #fff;
@@ -304,38 +267,12 @@
     padding: 7px 15px;
     font-weight: bold;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    box-shadow: 0 3px 10px rgba(239,68,68,0.4);
     font-size: 13px;
   }
-  .mic-btn.recording {
-    animation: pulseMic 1.2s infinite;
-    background: #b91c1c;
-  }
-  .speak-btn {
-    background: linear-gradient(135deg, #0ea5e9, #2563eb);
-    color: #fff;
-    border: none;
-    border-radius: 50px;
-    padding: 7px 14px;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 13px;
-  }
-  .repeat-btn {
-    background: linear-gradient(135deg, #8b5cf6, #d946ef);
-    color: #fff;
-    border: none;
-    border-radius: 50px;
-    padding: 7px 14px;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 13px;
-  }
+  .mic-btn.recording { animation: pulseMic 1.2s infinite; background: #b91c1c; }
+  .speak-btn { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; border: none; border-radius: 50px; padding: 7px 14px; font-weight: bold; cursor: pointer; font-size: 13px; }
+  .repeat-btn { background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff; border: none; border-radius: 50px; padding: 7px 14px; font-weight: bold; cursor: pointer; font-size: 13px; }
 
-  /* کارت آزمون صوتی لغات */
   .voice-card {
     background: linear-gradient(135deg, #fff7ed, #fae8ff, #e0f2fe);
     border: 3px dashed #9333ea;
@@ -343,85 +280,22 @@
     padding: 20px;
     text-align: center;
     margin-bottom: 20px;
-    box-shadow: 0 6px 20px rgba(147,51,234,0.15);
   }
-  .voice-word {
-    font-size: 36px;
-    color: #7e22ce;
-    font-weight: 900;
-    margin: 12px 0;
-    font-family: "Traditional Arabic", Arial, sans-serif;
-  }
+  .voice-word { font-size: 36px; color: #7e22ce; font-weight: 900; margin: 12px 0; font-family: "Traditional Arabic", Arial, sans-serif; }
 
-  /* جدول‌های آزمون */
-  table.exam-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 8px;
-    background: #fff;
-    font-size: 13px;
-  }
-  table.exam-table th {
-    background: linear-gradient(90deg, #1d4ed8, #7c3aed);
-    color: #fff;
-    padding: 8px;
-    border: 1px solid #94a3b8;
-  }
-  table.exam-table td {
-    border: 1px solid #94a3b8;
-    padding: 6px;
-    text-align: center;
-  }
-  table.exam-table input {
-    width: 100%;
-    padding: 7px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 6px;
-    text-align: center;
-    font-family: inherit;
-    font-size: 14px;
-  }
-  table.exam-table input:focus {
-    outline: none;
-    border-color: #6366f1;
-    background: #eef2ff;
-  }
+  table.exam-table { width: 100%; border-collapse: collapse; margin-top: 8px; background: #fff; font-size: 13px; }
+  table.exam-table th { background: linear-gradient(90deg, #1d4ed8, #7c3aed); color: #fff; padding: 8px; border: 1px solid #94a3b8; }
+  table.exam-table td { border: 1px solid #94a3b8; padding: 6px; text-align: center; }
+  table.exam-table input { width: 100%; padding: 7px; border: 1.5px solid #cbd5e1; border-radius: 6px; text-align: center; font-family: inherit; font-size: 14px; }
 
-  .radio-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 6px;
-  }
-  .radio-list label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: background 0.15s;
-  }
+  .radio-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .radio-list label { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
   .radio-list label:hover { background: #f1f5f9; }
 
-  .match-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 8px;
-  }
-  .match-box {
-    background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 10px;
-  }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .match-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px; }
 
-  .submit-banner {
-    text-align: center;
-    margin: 28px 0 10px;
-  }
+  .submit-banner { text-align: center; margin: 28px 0 10px; }
   .final-btn {
     background: linear-gradient(90deg, #ff0000, #ff7f00, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ec4899);
     background-size: 300% 300%;
@@ -434,12 +308,6 @@
     border-radius: 50px;
     cursor: pointer;
     box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-    text-shadow: 0 1px 3px #000;
-    transition: transform 0.15s;
-  }
-  .final-btn:hover {
-    transform: scale(1.04);
-    animation: glowBtn 1.5s infinite;
   }
 
   #finalResult {
@@ -459,29 +327,26 @@
 </head>
 <body>
 
-<!-- ==================== کنسول موزیک و آهنگ حبیب ==================== -->
+<!-- ==================== کنسول موزیک با لینک مستقیم ==================== -->
 <div class="music-console">
   <div class="ticker-wrap">
-    <span>🎵 من مرد تنهایی شبم، مهر خموشی بر لبم... 🎶 (حبیب) — پخش آهنگ از سایت موزیک‌دل / آهنگ + موتور صوتی داخلی 🎵</span>
+    <span>🎵 من مرد تنهایی شبم، مهر خموشی بر لبم... 🎶 (حبیب) — پخش آهنگ واقعی با لینک مستقیم MP3 🎵</span>
   </div>
   <div class="music-buttons">
-    <button type="button" class="m-btn" id="mainPlayBtn" onclick="playHabibMusic()">▶️ پخش آهنگ حبیب: من مرد تنهایی شبم</button>
-    <button type="button" class="m-btn m-btn-alt" id="synthToggleBtn" onclick="toggleSynthMelody()">🎹 پخش ملودی داخلی (بدون اینترنت)</button>
-    <button type="button" class="m-btn" id="stopAllBtn" onclick="stopAllMusic()">⏹️ توقف کامل صدا</button>
-    <audio id="habibAudio" controls preload="auto">
-      <!-- چند منبع برای پایداری بیشتر -->
-      <source src="https://dl.ahaang.com/05/08/28/Habib%20-%20Marde%20Tanhaye%20Shab%20(DJ%20Farenhait%20Remix)%20(128).mp3" type="audio/mpeg">
-      <source src="https://dl.musicdel.ir/music/iran_single/iran_single_1400/Habib_-_Marde_Tanhaye_Shab.mp3" type="audio/mpeg">
-      مرورگر شما از پخش مستقیم MP3 پشتیبانی نمی‌کند؛ از دکمه «ملودی داخلی» استفاده کنید.
+    <button type="button" class="m-btn" onclick="playHabibReal()">▶️ پخش آهنگ حبیب (من مرد تنهایی شبم)</button>
+    <a href="https://dl.ahaang.com/05/08/28/Habib - Marde Tanhaye Shab (DJ Farenhait Remix).mp3" download class="m-btn m-btn-dl">⬇️ دانلود MP3 (کیفیت ۳۲۰)</a>
+    <audio id="habibRealAudio" controls preload="auto">
+      <source src="https://dl.ahaang.com/05/08/28/Habib - Marde Tanhaye Shab (DJ Farenhait Remix) (128).mp3" type="audio/mpeg">
+      مرورگر شما از پخش مستقیم MP3 پشتیبانی نمی‌کند.
     </audio>
   </div>
 </div>
 
 <div class="exam-sheet">
-  <!-- ==================== سربرگ رسمی با کادرهای فعال ==================== -->
+  <!-- ==================== سربرگ رسمی ==================== -->
   <div class="official-header">
     <div class="col">
-      نام: <input type="text" id="studentName" class="hdr-input" placeholder="نام خود را بنویسید"><br>
+      نام: <input type="text" id="studentName" class="hdr-input" placeholder="نام"><br>
       نام خانوادگی: <input type="text" id="studentFamily" class="hdr-input" placeholder="فامیل"><br>
       کلاس: <input type="text" id="studentClass" class="hdr-input" placeholder="مثلاً ۷/۲"><br>
       شماره امتحانی: <input type="text" id="studentExamNo" class="hdr-input" placeholder="شماره">
@@ -495,8 +360,7 @@
     <div class="col">
       ساعت آزمون: <input type="text" id="examTime" class="hdr-input" style="width:110px;" placeholder="مثلاً ۱۰:۰۰"><br>
       تاریخ آزمون: <input type="text" id="examDate" class="hdr-input" style="width:110px;" placeholder="تاریخ"><br>
-      تعداد صفحه: ۲ &nbsp;|&nbsp; زمان: ۴۵ دقیقه<br>
-      منبع: ۲ برگه آزمون + جزوه دست‌نویس + کتاب چاپ ۱۴۰۵
+      تعداد صفحه: ۲ &nbsp;|&nbsp; زمان: ۴۵ دقیقه
     </div>
   </div>
 
@@ -505,10 +369,9 @@
   <div class="controls-bar">
     <button type="button" class="btn btn-green" onclick="startVoiceQuiz()">🎙️ شروع آزمون صوتی بی‌نهایت لغات (با میکروفون)</button>
     <button type="button" class="btn btn-orange" onclick="generateInfiniteQuestions()">♾️ تولید ۱۵ سؤال فوق‌سخت تصادفی جدید</button>
-    <button type="button" class="btn btn-purple" onclick="showAllAnswersGuide()">📖 راهنمای پاسخ‌های کلیدی</button>
   </div>
 
-  <!-- ==================== بخش آزمون صوتی لغات با میکروفون ==================== -->
+  <!-- ==================== بخش آزمون صوتی لغات ==================== -->
   <div class="voice-card" id="voiceQuizBox" style="display:none;">
     <h3 style="margin:0;color:#6b21a8;font-size:19px;">🎧 آزمون صوتی بی‌نهایت لغات و معانی (منصفانه مثل معلم واقعی)</h3>
     <div style="font-size:13px;color:#475569;margin-top:4px;">
@@ -517,104 +380,76 @@
     <div class="voice-word" id="voiceWordDisplay">اِبْدَأ</div>
     <div class="mic-row" style="justify-content:center;">
       <button type="button" class="speak-btn" onclick="speakCurrentWord()">🔊 خواندن کلمه</button>
-      <button type="button" class="repeat-btn" onclick="speakCurrentWord()">🔁 تکرار صدا (نتوانستم بشنوم)</button>
+      <button type="button" class="repeat-btn" onclick="speakCurrentWord()">🔁 تکرار صدا</button>
       <button type="button" class="mic-btn" id="vocabMicBtn" onclick="startVocabMic()">🎤 بگو (میکروفون)</button>
     </div>
     <div style="margin-top:12px; max-width:460px; margin-left:auto; margin-right:auto;">
-      <input type="text" id="voiceAnswerInput" class="ans-input" placeholder="معنی فارسی را اینجا بنویسید یا با میکروفون بگویید...">
+      <input type="text" id="voiceAnswerInput" class="ans-input" placeholder="معنی فارسی را اینجا بنویسید...">
     </div>
     <div class="mic-row" style="justify-content:center; margin-top:12px;">
-      <button type="button" class="btn btn-green" onclick="checkVoiceAnswer()">✅ بررسی پاسخ (منصفانه)</button>
+      <button type="button" class="btn btn-green" onclick="checkVoiceAnswer()">✅ بررسی پاسخ</button>
       <button type="button" class="btn" onclick="nextVoiceWord()">⏭️ کلمه بعدی</button>
-      <button type="button" class="btn btn-orange" onclick="revealVoiceAnswer()">💡 راهنما / معنی درست</button>
+      <button type="button" class="btn btn-orange" onclick="revealVoiceAnswer()">💡 راهنما</button>
     </div>
     <div id="voiceFeedback" class="fb"></div>
     <div style="margin-top:10px; font-size:13px; color:#334155;">
-      آمار آزمون صوتی: <strong id="voiceStats">۰ درست از ۰ پرسش</strong>
+      آمار: <strong id="voiceStats">۰ درست از ۰ پرسش</strong>
     </div>
   </div>
 
   <form id="mainExamForm" onsubmit="return false;">
 
-    <!-- ==================== بخش ۱: ترجمه جملات و احادیث (برگه صفحه ۱) ==================== -->
+    <!-- ==================== بخش ۱: ترجمه جملات و احادیث ==================== -->
     <div class="section-header">
       <span>بخش اول: ترجمه جملات، احادیث و تکمیل ترجمه (طبق برگه آزمون)</span>
       <span>۷/۵ نمره</span>
     </div>
 
-    <!-- سؤال ۱ -->
     <div class="q-box">
       <div class="q-text">۱- الف) <span class="ar">هَؤُلَاءِ الطُّلَّابُ فَائِزُونَ فِي مُسَابَقَتَيْنِ: الحِفْظ وَ القِرَاءَة</span></div>
-      <div class="mic-row">
-        <button type="button" class="speak-btn" onclick="speakText('هؤلاء الطلاب فائزون في مسابقتين الحفظ والقراءة')">🔊 خواندن عربی</button>
-        <button type="button" class="mic-btn" onclick="startFieldMic('q1a')">🎤 پاسخ با میکروفون</button>
-      </div>
       <input type="text" id="q1a" class="ans-input" placeholder="ترجمه دقیق فارسی...">
       <div id="fb_q1a" class="fb"></div>
     </div>
 
     <div class="q-box">
       <div class="q-text">۱- ب) <span class="ar">لِلتَّكَلُّمِ مَعَ النَّاطِقِينَ بِالعَرَبِيَّة</span></div>
-      <div class="mic-row">
-        <button type="button" class="speak-btn" onclick="speakText('للتكلم مع الناطقين بالعربية')">🔊 خواندن عربی</button>
-        <button type="button" class="mic-btn" onclick="startFieldMic('q1b')">🎤 پاسخ با میکروفون</button>
-      </div>
       <input type="text" id="q1b" class="ans-input" placeholder="ترجمه دقیق فارسی...">
       <div id="fb_q1b" class="fb"></div>
     </div>
 
     <div class="q-box">
       <div class="q-text">۱- ج) <span class="ar">لِهَذَا الصَّفِّ نَافِذَتَانِ جَمِيلَتَانِ</span></div>
-      <div class="mic-row">
-        <button type="button" class="speak-btn" onclick="speakText('لهذا الصف نافذتان جميلتان')">🔊 خواندن عربی</button>
-        <button type="button" class="mic-btn" onclick="startFieldMic('q1c')">🎤 پاسخ با میکروفون</button>
-      </div>
       <input type="text" id="q1c" class="ans-input" placeholder="ترجمه دقیق فارسی...">
       <div id="fb_q1c" class="fb"></div>
     </div>
 
     <div class="q-box">
       <div class="q-text">۱- د) <span class="ar">أُولَئِكَ الرِّجَالُ جَالِسُونَ عَلَى الكَرَاسِي</span></div>
-      <div class="mic-row">
-        <button type="button" class="speak-btn" onclick="speakText('أولئك الرجال جالسون على الكراسي')">🔊 خواندن عربی</button>
-        <button type="button" class="mic-btn" onclick="startFieldMic('q1d')">🎤 پاسخ با میکروفون</button>
-      </div>
       <input type="text" id="q1d" class="ans-input" placeholder="ترجمه دقیق فارسی...">
       <div id="fb_q1d" class="fb"></div>
     </div>
 
-    <!-- سؤال ۲ -->
     <div class="q-box">
-      <div class="q-text">۲- الف) سخن حکیمانه: <span class="ar">طَلَبُ العِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</span></div>
-      <div class="mic-row">
-        <button type="button" class="speak-btn" onclick="speakText('طلب العلم فريضة على كل مسلم')">🔊 خواندن عربی</button>
-        <button type="button" class="mic-btn" onclick="startFieldMic('q2a')">🎤 پاسخ با میکروفون</button>
-      </div>
-      <input type="text" id="q2a" class="ans-input" placeholder="ترجمه حکیمانه...">
+      <div class="q-text">۲- الف) <span class="ar">طَلَبُ العِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</span></div>
+      <input type="text" id="q2a" class="ans-input" placeholder="ترجمه حدیث...">
       <div id="fb_q2a" class="fb"></div>
     </div>
 
     <div class="q-box">
-      <div class="q-text">۲- ب) سخن حکیمانه: <span class="ar">عَدَاوَةُ العَاقِلِ خَيْرٌ مِن صَدَاقَةِ الجَاهِلِ</span></div>
-      <div class="mic-row">
-        <button type="button" class="speak-btn" onclick="speakText('عداوة العاقل خير من صداقة الجاهل')">🔊 خواندن عربی</button>
-        <button type="button" class="mic-btn" onclick="startFieldMic('q2b')">🎤 پاسخ با میکروفون</button>
-      </div>
-      <input type="text" id="q2b" class="ans-input" placeholder="ترجمه حکیمانه...">
+      <div class="q-text">۲- ب) <span class="ar">عَدَاوَةُ العَاقِلِ خَيْرٌ مِن صَدَاقَةِ الجَاهِلِ</span></div>
+      <input type="text" id="q2b" class="ans-input" placeholder="ترجمه حکمت...">
       <div id="fb_q2b" class="fb"></div>
     </div>
 
-    <!-- سؤال ۳ -->
     <div class="q-box">
-      <div class="q-text">۳- ترجمه ناقص را کامل کنید: <span class="ar">العِلْمُ فِي الصِّغَرِ كَالنَّقْشِ فِي الحَجَرِ</span><br>
+      <div class="q-text">۳- ترجمه ناقص: <span class="ar">العِلْمُ فِي الصِّغَرِ كَالنَّقْشِ فِي الحَجَرِ</span><br>
         علم در کودکی مانند <input type="text" id="q3a" class="ans-input inline-input" placeholder="..."> در <input type="text" id="q3b" class="ans-input inline-input" placeholder="..."> است.
       </div>
       <div id="fb_q3" class="fb"></div>
     </div>
 
-    <!-- سؤال ۴ -->
     <div class="q-box">
-      <div class="q-text">۴- الف) ترجمه صحیح را انتخاب کنید: <span class="ar">الوَلَدُ الصَّالِحُ فَخْرُ الوَالِدَيْنِ.</span></div>
+      <div class="q-text">۴- الف) ترجمه صحیح: <span class="ar">الوَلَدُ الصَّالِحُ فَخْرُ الوَالِدَيْنِ.</span></div>
       <div class="radio-list">
         <label><input type="radio" name="q4a" value="a"> الف) فرزند صالح افتخار دارد.</label>
         <label><input type="radio" name="q4a" value="b"> ب) فرزند صالح افتخار پدر و مادر است.</label>
@@ -623,7 +458,7 @@
     </div>
 
     <div class="q-box">
-      <div class="q-text">۴- ب) ترجمه صحیح را انتخاب کنید: <span class="ar">أَنْتُمْ فَلَّاحُونَ نَاجِحُونَ.</span></div>
+      <div class="q-text">۴- ب) ترجمه صحیح: <span class="ar">أَنْتُمْ فَلَّاحُونَ نَاجِحُونَ.</span></div>
       <div class="radio-list">
         <label><input type="radio" name="q4b" value="a"> الف) شما کشاورزان موفقی هستید.</label>
         <label><input type="radio" name="q4b" value="b"> ب) آنها کشاورزان موفقی هستند.</label>
@@ -631,29 +466,24 @@
       <div id="fb_q4b" class="fb"></div>
     </div>
 
-    <!-- سؤال ۵ -->
     <div class="q-box">
-      <div class="q-text">۵- الف) کلماتی که زیرشان خط کشیده شده را ترجمه کنید:
-        <span class="ar">الدَّهْرُ يَوْمَانِ: يَوْمٌ <u>لَكَ</u> وَ يَوْمٌ <u>عَلَيْكَ</u></span>
-      </div>
+      <div class="q-text">۵- ترجمه کلمات خط‌کشیده: <span class="ar">الدَّهْرُ يَوْمَانِ: يَوْمٌ <u>لَكَ</u> وَ يَوْمٌ <u>عَلَيْكَ</u></span></div>
       <div style="margin-top:6px;">
-        <span class="ar">لَكَ</span>: <input type="text" id="q5a" class="ans-input inline-input" placeholder="معنی لک">
-        &nbsp;
-        <span class="ar">عَلَيْكَ</span>: <input type="text" id="q5b" class="ans-input inline-input" placeholder="معنی علیک">
+        <span class="ar">لَكَ</span>: <input type="text" id="q5a" class="ans-input inline-input" placeholder="معنی">
+        &nbsp; <span class="ar">عَلَيْكَ</span>: <input type="text" id="q5b" class="ans-input inline-input" placeholder="معنی">
       </div>
       <div id="fb_q5" class="fb"></div>
     </div>
 
     <!-- ==================== بخش ۲: ناهماهنگ، پاسخ عربی، جای خالی، وصل و جدول‌ها ==================== -->
     <div class="section-header">
-      <span>بخش دوم: ناهماهنگ، پاسخ عربی، جای خالی، وصل کردن و جدول‌های صرفی (برگه ۱ و ۲)</span>
+      <span>بخش دوم: ناهماهنگ، پاسخ عربی، جای خالی، وصل کردن و جدول‌های صرفی</span>
       <span>۶/۵ نمره</span>
     </div>
 
-    <!-- سؤال ۶ -->
     <div class="q-box">
       <div class="q-text">۶- الف) کدام کلمه ناهماهنگ است؟ <span class="ar">بَاب - سَعِيدَة - جَبَل - بَيْت</span></div>
-      <input type="text" id="q6a" class="ans-input" placeholder="کلمه ناهماهنگ را بنویسید...">
+      <input type="text" id="q6a" class="ans-input" placeholder="کلمه ناهماهنگ...">
       <div id="fb_q6a" class="fb"></div>
     </div>
     <div class="q-box">
@@ -672,44 +502,35 @@
       <div id="fb_q6d" class="fb"></div>
     </div>
 
-    <!-- سؤال ۷ -->
     <div class="q-box">
-      <div class="q-text">۷- با توجه به متن درس خوانده شده به سؤال زیر به عربی پاسخ دهید:<br>
-        <span class="ar">هَلِ اللُّغَةُ العَرَبِيَّةُ سَهْلَةٌ؟</span>
-      </div>
-      <input type="text" id="q7" class="ans-input" placeholder="پاسخ عربی (مثلاً: نعم، ...)">
+      <div class="q-text">۷- پاسخ عربی به سؤال: <span class="ar">هَلِ اللُّغَةُ العَرَبِيَّةُ سَهْلَةٌ؟</span></div>
+      <input type="text" id="q7" class="ans-input" placeholder="پاسخ عربی...">
       <div id="fb_q7" class="fb"></div>
     </div>
 
-    <!-- سؤال ۸ -->
     <div class="q-box">
-      <div class="q-text">۸- الف) در جای خالی کلمه مناسب قرار دهید:<br>
-        <span class="ar">عَبَّاس وَ هَاشِم وَ مِيثَم .................... (مَسْرُورُونَ ، مَسْرُورَات)</span>
-      </div>
+      <div class="q-text">۸- الف) <span class="ar">عَبَّاس وَ هَاشِم وَ مِيثَم .................... (مَسْرُورُونَ ، مَسْرُورَات)</span></div>
       <input type="text" id="q8a" class="ans-input" placeholder="کلمه مناسب...">
       <div id="fb_q8a" class="fb"></div>
     </div>
     <div class="q-box">
-      <div class="q-text">۸- ب) در جای خالی کلمه مناسب قرار دهید:<br>
-        <span class="ar">.................... مُجَاهِدُونَ (تِلْكَ ، أُولَئِكَ)</span>
-      </div>
+      <div class="q-text">۸- ب) <span class="ar">.................... مُجَاهِدُونَ (تِلْكَ ، أُولَئِكَ)</span></div>
       <input type="text" id="q8b" class="ans-input" placeholder="کلمه مناسب...">
       <div id="fb_q8b" class="fb"></div>
     </div>
 
-    <!-- سؤال ۹ -->
     <div class="q-box">
-      <div class="q-text">۹- کلمات مناسب را به هم وصل کنید (ترجمه یا معادل هر کلمه را بنویسید):</div>
+      <div class="q-text">۹- کلمات مناسب را به هم وصل کنید (معادل هر کلمه را بنویسید):</div>
       <div class="match-grid">
         <div class="match-box">
-          <strong>ستون چپ (عربی):</strong><br>
+          <strong>ستون عربی:</strong><br>
           <span class="ar">جَالِس</span> ← <input type="text" id="q9a" class="ans-input inline-input" placeholder="معادل"><br>
           <span class="ar">هَذِهِ</span> ← <input type="text" id="q9b" class="ans-input inline-input" placeholder="معادل"><br>
           <span class="ar">ذَلِكَ</span> ← <input type="text" id="q9c" class="ans-input inline-input" placeholder="معادل"><br>
           <span class="ar">أُولَئِكَ</span> ← <input type="text" id="q9d" class="ans-input inline-input" placeholder="معادل">
         </div>
         <div class="match-box">
-          <strong>ستون راست (گزینه‌های کتاب):</strong><br>
+          <strong>گزینه‌های کتاب:</strong><br>
           ۱. <span class="ar">أَوْلَادٌ لَاعِبُونَ</span> (آن پسران بازیگوش)<br>
           ۲. <span class="ar">طَالِبَةٌ نَاجِحَةٌ</span> (این دانش‌آموز موفق)<br>
           ۳. نشسته<br>
@@ -719,75 +540,60 @@
       <div id="fb_q9" class="fb"></div>
     </div>
 
-    <!-- سؤال ۱۰ -->
     <div class="q-box">
-      <div class="q-text">۱۰- جدول زیر را کامل کنید:</div>
+      <div class="q-text">۱۰- جدول صرفی را کامل کنید:</div>
       <table class="exam-table">
-        <tr>
-          <th>مفرد</th>
-          <th>مثنی</th>
-          <th>جمع مذکر سالم</th>
-          <th>جمع مؤنث سالم</th>
-          <th>جمع مکسر</th>
-        </tr>
+        <tr><th>مفرد</th><th>مثنی</th><th>جمع مذکر سالم</th><th>جمع مؤنث سالم</th><th>جمع مکسر</th></tr>
         <tr>
           <td><strong class="ar">طَالِبَة</strong></td>
-          <td><input type="text" id="t10a1" placeholder="مثنی"></td>
+          <td><input type="text" id="t10a1"></td>
           <td><input type="text" id="t10a2" placeholder="یا —"></td>
-          <td><input type="text" id="t10a3" placeholder="جمع مؤنث"></td>
-          <td><input type="text" id="t10a4" placeholder="جمع مکسر"></td>
+          <td><input type="text" id="t10a3"></td>
+          <td><input type="text" id="t10a4"></td>
         </tr>
         <tr>
           <td><strong class="ar">عَالِم</strong></td>
-          <td><input type="text" id="t10b1" placeholder="مثنی"></td>
-          <td><input type="text" id="t10b2" placeholder="جمع مذکر"></td>
-          <td><input type="text" id="t10b3" placeholder="جمع مؤنث"></td>
-          <td><input type="text" id="t10b4" placeholder="جمع مکسر"></td>
+          <td><input type="text" id="t10b1"></td>
+          <td><input type="text" id="t10b2"></td>
+          <td><input type="text" id="t10b3"></td>
+          <td><input type="text" id="t10b4"></td>
         </tr>
       </table>
       <div id="fb_q10" class="fb"></div>
     </div>
 
-    <!-- سؤال ۱۱ -->
     <div class="q-box">
-      <div class="q-text">۱۱- کلمات داده شده را در جدول زیر قرار دهید:<br>
+      <div class="q-text">۱۱- کلمات داده شده را در جدول قرار دهید:<br>
         <span class="ar">مُسْلِمِينَ – طَبِيبَات – جَمِيلَانِ – مَفَاتِيح – امْرَأَة – نَظِيفَتَانِ</span>
       </div>
       <table class="exam-table">
+        <tr><th>جمع مؤنث سالم</th><th>مثنی مذکر</th><th>جمع مذکر سالم</th><th>مفرد</th><th>مثنی مؤنث</th><th>جمع مکسر</th></tr>
         <tr>
-          <th>جمع مؤنث سالم</th>
-          <th>مثنی مذکر</th>
-          <th>جمع مذکر سالم</th>
-          <th>مفرد</th>
-          <th>مثنی مؤنث</th>
-          <th>جمع مکسر</th>
-        </tr>
-        <tr>
-          <td><input type="text" id="t11a" placeholder="..."></td>
-          <td><input type="text" id="t11b" placeholder="..."></td>
-          <td><input type="text" id="t11c" placeholder="..."></td>
-          <td><input type="text" id="t11d" placeholder="..."></td>
-          <td><input type="text" id="t11e" placeholder="..."></td>
-          <td><input type="text" id="t11f" placeholder="..."></td>
+          <td><input type="text" id="t11a"></td>
+          <td><input type="text" id="t11b"></td>
+          <td><input type="text" id="t11c"></td>
+          <td><input type="text" id="t11d"></td>
+          <td><input type="text" id="t11e"></td>
+          <td><input type="text" id="t11f"></td>
         </tr>
       </table>
       <div id="fb_q11" class="fb"></div>
     </div>
 
-    <!-- ==================== بخش ۳: قواعد جزوه دست‌نویس (اسم اشاره، ادوات پرسش، مثنی و جمع) ==================== -->
+    <!-- ==================== بخش ۳: قواعد جزوه دست‌نویس ==================== -->
     <div class="section-header">
       <span>بخش سوم: قواعد دقیق دست‌نویس دفتر (اسم اشاره، پرسش‌ها، جمع و مثنی)</span>
       <span>۴ نمره</span>
     </div>
 
     <div class="q-box">
-      <div class="q-text">۱۲- در جزوه شما نوشته شده: «هذان قلمان ✓» و «هاتان طالبتان ✓». اگر بخواهیم به دو کتاب مؤنثِ نزدیک اشاره کنیم چه می‌گوییم؟ و برای دو کتاب مؤنثِ دور چه؟ (با کاما بنویسید: نزدیک ، دور)</div>
-      <input type="text" id="q12" class="ans-input" placeholder="مثال: هاتان کتابان ، تانک کتابان / هاتان کتابان ، تانک کتابین">
+      <div class="q-text">۱۲- در جزوه شما: «هذان قلمان ✓» و «هاتان طالبتان ✓». اسم اشاره نزدیک و دور برای دو کتاب مؤنث چه می‌شود؟ (با کاما)</div>
+      <input type="text" id="q12" class="ans-input" placeholder="نزدیک ، دور">
       <div id="fb_q12" class="fb"></div>
     </div>
 
     <div class="q-box">
-      <div class="q-text">۱۳- اسم اشاره نزدیک برای جمع و اسم اشاره دور برای جمع چیست؟ (با کاما)</div>
+      <div class="q-text">۱۳- اسم اشاره نزدیک برای جمع و دور برای جمع چیست؟ (با کاما)</div>
       <input type="text" id="q13" class="ans-input" placeholder="نزدیک ، دور">
       <div id="fb_q13" class="fb"></div>
     </div>
@@ -799,98 +605,77 @@
     </div>
 
     <div class="q-box">
-      <div class="q-text">۱۵- طبق جزوه: جواب مثبت و منفی برای «هَلْ هَذَا قَلَمٌ؟» (برای پاسخ منفی بگویید کتاب است) به عربی چیست؟ (با کاما)</div>
+      <div class="q-text">۱۵- جواب مثبت و منفی برای «هَلْ هَذَا قَلَمٌ؟» (پاسخ منفی: کتاب است) به عربی؟ (با کاما)</div>
       <input type="text" id="q15" class="ans-input" placeholder="پاسخ مثبت ، پاسخ منفی">
       <div id="fb_q15" class="fb"></div>
     </div>
 
     <div class="q-box">
-      <div class="q-text">۱۶- در جزوه شما: کلمه پرسشی برای پرسش از شخص (چه کسی) و کلمه پرسشی برای پرسش از مکان (کجا) چیست؟ (با کاما)</div>
+      <div class="q-text">۱۶- کلمه پرسشی برای «شخص» و کلمه پرسشی برای «مکان» چیست؟ (با کاما)</div>
       <input type="text" id="q16" class="ans-input" placeholder="شخص ، مکان">
       <div id="fb_q16" class="fb"></div>
     </div>
 
     <div class="q-box">
-      <div class="q-text">۱۷- در جزوه نوشته‌اید: «مَا هَذَا؟ هَذَا قَلَمٌ» و «مَاذَا فِي الصَّفِّ؟». کلمه پرسشی «ما / ماذا» برای پرسیدن از چه چیزی است؟ (عاقل یا غیرعاقل/اشیا)</div>
-      <input type="text" id="q17" class="ans-input" placeholder="غیرعاقل / اشیا / چیزها">
+      <div class="q-text">۱۷- کلمه پرسشی «ما / ماذا» برای پرسیدن از چه چیزی است؟ (عاقل یا غیرعاقل/اشیا)</div>
+      <input type="text" id="q17" class="ans-input" placeholder="غیرعاقل / اشیا">
       <div id="fb_q17" class="fb"></div>
     </div>
 
     <div class="q-box">
-      <div class="q-text">۱۸- کلمه پرسشی «كَمْ» در جمله «كَمْ كِتَابًا؟» برای پرسیدن از چه چیزی است؟</div>
+      <div class="q-text">۱۸- کلمه پرسشی «كَمْ» در «كَمْ كِتَابًا؟» برای پرسیدن از چه چیزی است؟</div>
       <input type="text" id="q18" class="ans-input" placeholder="تعداد / چند تا">
       <div id="fb_q18" class="fb"></div>
     </div>
 
     <div class="q-box">
-      <div class="q-text">۱۹- جمله <span class="ar">هَؤُلَاءِ أَوْلَادٌ لَاعِبُونَ</span> را به فارسی دقیق ترجمه کنید:</div>
+      <div class="q-text">۱۹- ترجمه دقیق: <span class="ar">هَؤُلَاءِ أَوْلَادٌ لَاعِبُونَ</span></div>
       <input type="text" id="q19" class="ans-input" placeholder="ترجمه...">
       <div id="fb_q19" class="fb"></div>
     </div>
 
     <div class="q-box">
-      <div class="q-text">۲۰- طبق جزوه: «هَذَانِ قَلَمَانِ» در حالت منصوب/مجرور چه می‌شود؟ و «هَاتَانِ کِتَابَانِ» در حالت منصوب/مجرور چه می‌شود؟ (با کاما)</div>
-      <input type="text" id="q20" class="ans-input" placeholder="هذین قلمین ، هاتین کتابین">
+      <div class="q-text">۲۰- طبق جزوه: «هَذَانِ قَلَمَانِ» و «هَاتَانِ کِتَابَانِ» در حالت منصوب/مجرور چه می‌شوند؟ (با کاما)</div>
+      <input type="text" id="q20" class="ans-input" placeholder="هذین ... ، هاتین ...">
       <div id="fb_q20" class="fb"></div>
     </div>
 
-    <!-- ==================== بخش ۴: لغات PDF و کتاب ==================== -->
+    <!-- ==================== بخش ۴: لغات ==================== -->
     <div class="section-header">
       <span>بخش چهارم: معانی دقیق لغات کتاب و PDF (منصفانه مثل معلم واقعی)</span>
       <span>۲ نمره + بی‌نهایت</span>
     </div>
 
     <div class="q-box">
-      <div class="q-text">۲۱- معنی کلمات زیر را بنویسید (با کاما): <span class="ar">مِنْ / أَب / أُمّ / أَحِبُّ</span></div>
-      <div class="mic-row">
-        <button type="button" class="speak-btn" onclick="speakText('من، أب، أم، أحب')">🔊 خواندن</button>
-        <button type="button" class="mic-btn" onclick="startFieldMic('q21')">🎤 میکروفون</button>
-      </div>
-      <input type="text" id="q21" class="ans-input" placeholder="از یا از سوی، پدر، مادر، دوست دارم">
+      <div class="q-text">۲۱- معنی کلمات: <span class="ar">مِنْ / أَب / أُمّ / أَحِبُّ</span> (با کاما)</div>
+      <input type="text" id="q21" class="ans-input" placeholder="از (از سوی)، پدر، مادر، دوست دارم">
       <div id="fb_q21" class="fb"></div>
     </div>
 
     <div class="q-box">
-      <div class="q-text">۲۲- معنی کلمات صفحه ۱۱ و ۱۲ (با کاما): <span class="ar">هَذَا / هَذِهِ / تُوت / بُلْبُل</span></div>
-      <div class="mic-row">
-        <button type="button" class="speak-btn" onclick="speakText('هذا، هذه، توت، بلبل')">🔊 خواندن</button>
-        <button type="button" class="mic-btn" onclick="startFieldMic('q22')">🎤 میکروفون</button>
-      </div>
+      <div class="q-text">۲۲- معنی کلمات: <span class="ar">هَذَا / هَذِهِ / تُوت / بُلْبُل</span> (با کاما)</div>
       <input type="text" id="q22" class="ans-input" placeholder="این (مذکر)، این (مؤنث)، توت، بلبل">
       <div id="fb_q22" class="fb"></div>
     </div>
 
     <div class="q-box">
-      <div class="q-text">۲۳- معنی کلمات ص۱۲ (با کاما): <span class="ar">أَطْفَال / حُرُوف / جَزِيرَة / ثُرَيَّا</span></div>
-      <div class="mic-row">
-        <button type="button" class="speak-btn" onclick="speakText('أطفال، حروف، جزيرة، ثريا')">🔊 خواندن</button>
-        <button type="button" class="mic-btn" onclick="startFieldMic('q23')">🎤 میکروفون</button>
-      </div>
+      <div class="q-text">۲۳- معنی کلمات: <span class="ar">أَطْفَال / حُرُوف / جَزِيرَة / ثُرَيَّا</span> (با کاما)</div>
       <input type="text" id="q23" class="ans-input" placeholder="کودکان، حروف، جزیره، ثریا">
       <div id="fb_q23" class="fb"></div>
     </div>
 
     <div class="q-box">
-      <div class="q-text">۲۴- معنی کلمات ص۱۲ و برگه (با کاما): <span class="ar">ذِهْن / دُعَاء / خَيَّاط / نَافِذَة</span></div>
-      <div class="mic-row">
-        <button type="button" class="speak-btn" onclick="speakText('ذهن، دعاء، خياط، نافذة')">🔊 خواندن</button>
-        <button type="button" class="mic-btn" onclick="startFieldMic('q24')">🎤 میکروفون</button>
-      </div>
+      <div class="q-text">۲۴- معنی کلمات: <span class="ar">ذِهْن / دُعَاء / خَيَّاط / نَافِذَة</span> (با کاما)</div>
       <input type="text" id="q24" class="ans-input" placeholder="ذهن/ادراک، دعا، خیاط، پنجره">
       <div id="fb_q24" class="fb"></div>
     </div>
 
     <div class="q-box">
-      <div class="q-text">۲۵- معنی کلمات (با کاما): <span class="ar">مُسَابَقَة / فَائِزُون / النَّاطِقِين / الوَالِدَيْن</span></div>
-      <div class="mic-row">
-        <button type="button" class="speak-btn" onclick="speakText('مسابقة، فائزون، الناطقين، الوالدين')">🔊 خواندن</button>
-        <button type="button" class="mic-btn" onclick="startFieldMic('q25')">🎤 میکروفون</button>
-      </div>
-      <input type="text" id="q25" class="ans-input" placeholder="مسابقه، برندگان، گویندگان/عرب زبانان، پدر و مادر">
+      <div class="q-text">۲۵- معنی کلمات: <span class="ar">مُسَابَقَة / فَائِزُون / النَّاطِقِين / الوَالِدَيْن</span> (با کاما)</div>
+      <input type="text" id="q25" class="ans-input" placeholder="مسابقه، برندگان، گویندگان/عرب‌زبانان، پدر و مادر">
       <div id="fb_q25" class="fb"></div>
     </div>
 
-    <!-- بخش سؤالات بی‌نهایت -->
     <div class="section-header" id="infiniteHeader" style="display:none;">
       <span>بخش پنجم: سؤالات فوق‌سخت تولیدشده به‌صورت بی‌نهایت</span>
       <span>تصادفی از کل منابع</span>
@@ -907,145 +692,30 @@
 
 <script>
 /* ============================================================
-   ۱. موزیک حبیب + موتور ملودی داخلی Web Audio (بدون نیاز به اینترنت)
+   ۱. پخش آهنگ واقعی حبیب با لینک مستقیم
    ============================================================ */
-const habibAudio = document.getElementById("habibAudio");
+const habibAudio = document.getElementById("habibRealAudio");
 
-function playHabibMusic() {
-  stopSynthOnly();
+function playHabibReal() {
   try {
     habibAudio.currentTime = 0;
-    const p = habibAudio.play();
-    if (p && p.catch) {
-      p.catch(() => {
-        // اگر لینک مستقیم توسط مرورگر/شبکه مسدود شد، ملودی داخلی را پخش کن
-        toggleSynthMelody(true);
-      });
-    }
-    document.getElementById("mainPlayBtn").classList.add("playing");
+    habibAudio.play();
   } catch (e) {
-    toggleSynthMelody(true);
+    alert("لطفاً روی دکمه پخش خود پخش‌کننده کلیک کنید.");
   }
-}
-
-habibAudio.addEventListener("error", () => {
-  // اگر منبع اول خطا داد، خودکار ملودی داخلی پیشنهاد/پخش می‌شود
-  const btn = document.getElementById("mainPlayBtn");
-  if (btn) btn.innerText = "▶️ پخش ملودی داخلی (لینک MP3 در دسترس نبود)";
-});
-
-function stopAllMusic() {
-  try {
-    habibAudio.pause();
-    habibAudio.currentTime = 0;
-  } catch (e) {}
-  stopSynthOnly();
-  document.getElementById("mainPlayBtn").classList.remove("playing");
-  document.getElementById("synthToggleBtn").classList.remove("playing");
-}
-
-/* --- Web Audio Synthesizer برای ملودی «من مرد تنهایی شبم» --- */
-let audioCtx = null;
-let synthPlaying = false;
-let synthTimer = null;
-
-// ملودی اصیل و سوگناک در گام مینور (شبیه‌سازی وفادار به حال‌وهوای آهنگ حبیب)
-const habibMelody = [
-  [293.66, 0.55], [311.13, 0.25], [293.66, 0.35], [261.63, 0.55], [220.00, 0.75], [null, 0.20],
-  [220.00, 0.35], [261.63, 0.35], [293.66, 0.65], [349.23, 0.45], [311.13, 0.35], [293.66, 0.85], [null, 0.25],
-  [440.00, 0.55], [392.00, 0.35], [349.23, 0.40], [311.13, 0.35], [293.66, 0.85], [null, 0.25],
-  [261.63, 0.40], [220.00, 0.40], [196.00, 0.90], [null, 0.35],
-  [293.66, 0.45], [349.23, 0.45], [440.00, 0.65], [392.00, 0.40], [349.23, 0.45], [311.13, 0.35], [293.66, 0.95], [null, 0.40]
-];
-
-function playSynthNote(freq, startTime, dur) {
-  if (!freq || !audioCtx) return;
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  const filter = audioCtx.createBiquadFilter();
-
-  osc.type = "triangle";
-  osc.frequency.setValueAtTime(freq, startTime);
-
-  const lfo = audioCtx.createOscillator();
-  const lfoGain = audioCtx.createGain();
-  lfo.frequency.setValueAtTime(5.5, startTime);
-  lfoGain.gain.setValueAtTime(4, startTime);
-  lfo.connect(lfoGain);
-  lfoGain.connect(osc.frequency);
-
-  filter.type = "lowpass";
-  filter.frequency.setValueAtTime(1500, startTime);
-
-  gain.gain.setValueAtTime(0.001, startTime);
-  gain.gain.exponentialRampToValueAtTime(0.24, startTime + 0.05);
-  gain.gain.exponentialRampToValueAtTime(0.001, startTime + dur - 0.04);
-
-  osc.connect(filter);
-  filter.connect(gain);
-  gain.connect(audioCtx.destination);
-
-  osc.start(startTime);
-  lfo.start(startTime);
-  osc.stop(startTime + dur);
-  lfo.stop(startTime + dur);
-}
-
-function scheduleSynthLoop() {
-  if (!synthPlaying || !audioCtx) return;
-  let now = audioCtx.currentTime + 0.08;
-  habibMelody.forEach(([freq, dur]) => {
-    playSynthNote(freq, now, dur);
-    now += dur;
-  });
-  const totalMs = habibMelody.reduce((s, [, d]) => s + d, 0) * 1000;
-  synthTimer = setTimeout(() => {
-    if (synthPlaying) scheduleSynthLoop();
-  }, totalMs - 180);
-}
-
-function stopSynthOnly() {
-  synthPlaying = false;
-  clearTimeout(synthTimer);
-}
-
-function toggleSynthMelody(forceStart = false) {
-  const btn = document.getElementById("synthToggleBtn");
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
-  if (synthPlaying && !forceStart) {
-    stopSynthOnly();
-    btn.classList.remove("playing");
-    btn.innerText = "🎹 پخش ملودی داخلی (بدون اینترنت)";
-    return;
-  }
-  if (!forceStart) {
-    try { habibAudio.pause(); } catch (e) {}
-    document.getElementById("mainPlayBtn").classList.remove("playing");
-  }
-  synthPlaying = true;
-  if (audioCtx.state === "suspended") audioCtx.resume();
-  btn.classList.add("playing");
-  btn.innerText = "⏸️ توقف ملودی داخلی";
-  scheduleSynthLoop();
 }
 
 /* ============================================================
-   ۲. موتور صوتی TTS عربی + میکروفون فارسی
+   ۲. موتور صوتی TTS و میکروفون
    ============================================================ */
 let synth = window.speechSynthesis;
 
 function speakText(text) {
-  if (!synth) {
-    alert("مرورگر شما از خواندن صوتی TTS پشتیبانی نمی‌کند.");
-    return;
-  }
+  if (!synth) return;
   synth.cancel();
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = "ar-SA";
   utter.rate = 0.82;
-  utter.pitch = 1.0;
   const voices = synth.getVoices();
   const arVoice = voices.find(v => v.lang && v.lang.startsWith("ar"));
   if (arVoice) utter.voice = arVoice;
@@ -1056,32 +726,21 @@ const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecogni
 
 function startFieldMic(targetInputId) {
   if (!SpeechRecognition) {
-    alert("لطفاً از مرورگر Chrome یا Edge استفاده کنید تا میکروفون فعال شود.");
+    alert("لطفاً از Chrome یا Edge استفاده کنید.");
     return;
   }
   const rec = new SpeechRecognition();
   rec.lang = "fa-IR";
   rec.interimResults = false;
-  rec.maxAlternatives = 3;
-  rec.onstart = () => {
-    const inp = document.getElementById(targetInputId);
-    if (inp) inp.placeholder = "🎤 در حال گوش دادن... صحبت کنید";
-  };
   rec.onresult = (e) => {
-    const text = e.results[0][0].transcript;
     const inp = document.getElementById(targetInputId);
-    if (inp) inp.value = (inp.value ? inp.value + "، " : "") + text;
-  };
-  rec.onerror = () => alert("خطا در تشخیص صدا. دسترسی میکروفون را در مرورگر بررسی کنید.");
-  rec.onend = () => {
-    const inp = document.getElementById(targetInputId);
-    if (inp) inp.placeholder = "پاسخ شما ثبت شد (می‌توانید ویرایش کنید)...";
+    if (inp) inp.value = (inp.value ? inp.value + "، " : "") + e.results[0][0].transcript;
   };
   rec.start();
 }
 
 /* ============================================================
-   ۳. بانک جامع لغات (شامل مِنْ = از / از سوی و کل لغات PDF/جزوه/برگه)
+   ۳. بانک لغات
    ============================================================ */
 const vocabBank = [
   { ar: "مِنْ", fa: ["از", "از سوی", "از طرف", "از جانب", "از نزد"] },
@@ -1089,70 +748,58 @@ const vocabBank = [
   { ar: "مَا", fa: ["چه", "چه چیزی", "آنچه"] },
   { ar: "مَاذَا", fa: ["چه", "چه چیزی"] },
   { ar: "أَيْنَ", fa: ["کجا", "در کجا"] },
-  { ar: "كَمْ", fa: ["چند", "چند تا", "چه مقدار"] },
+  { ar: "كَمْ", fa: ["چند", "چند تا"] },
   { ar: "هَلْ", fa: ["آیا"] },
   { ar: "أَب", fa: ["پدر"] },
   { ar: "أُمّ", fa: ["مادر"] },
   { ar: "أَحِبُّ", fa: ["دوست دارم", "دوست می‌دارم"] },
-  { ar: "هَذَا", fa: ["این مذکر", "این آقا", "این پسر", "این"] },
-  { ar: "هَذِهِ", fa: ["این مؤنث", "این خانم", "این دختر", "این"] },
-  { ar: "ذَلِكَ", fa: ["آن مذکر", "آن آقا", "آن گنج", "آن"] },
-  { ar: "تِلْكَ", fa: ["آن مؤنث", "آن خانم", "آن دختر", "آن"] },
-  { ar: "هَذَانِ", fa: ["این دو مذکر", "این دو", "این دو تا"] },
-  { ar: "هَذَيْنِ", fa: ["این دو مذکر (منصوب/مجرور)", "این دو", "این دو تا"] },
-  { ar: "هَاتَانِ", fa: ["این دو مؤنث", "این دو", "این دو تا"] },
-  { ar: "هَاتَيْنِ", fa: ["این دو مؤنث (منصوب/مجرور)", "این دو", "این دو تا"] },
-  { ar: "هَؤُلَاءِ", fa: ["اینها", "این افراد", "اینان", "اینها (جمع)"] },
-  { ar: "أُولَئِكَ", fa: ["آنها", "آن افراد", "آنان", "آنها (جمع)"] },
+  { ar: "هَذَا", fa: ["این مذکر", "این آقا", "این"] },
+  { ar: "هَذِهِ", fa: ["این مؤنث", "این خانم", "این"] },
+  { ar: "ذَلِكَ", fa: ["آن مذکر", "آن آقا", "آن"] },
+  { ar: "تِلْكَ", fa: ["آن مؤنث", "آن خانم", "آن"] },
+  { ar: "هَؤُلَاءِ", fa: ["اینها", "این افراد"] },
+  { ar: "أُولَئِكَ", fa: ["آنها", "آن افراد"] },
   { ar: "تُوت", fa: ["توت"] },
   { ar: "بُلْبُل", fa: ["بلبل"] },
-  { ar: "أَطْفَال", fa: ["کودکان", "بچه‌ها", "اطفال"] },
-  { ar: "طِفْل", fa: ["کودک", "بچه"] },
+  { ar: "أَطْفَال", fa: ["کودکان", "بچه‌ها"] },
   { ar: "حُرُوف", fa: ["حروف", "حرف‌ها"] },
-  { ar: "حَرْف", fa: ["حرف"] },
   { ar: "جَزِيرَة", fa: ["جزیره"] },
   { ar: "ثُرَيَّا", fa: ["ثریا", "ستاره پروین"] },
   { ar: "ذِهْن", fa: ["ذهن", "ادراک", "هوش"] },
   { ar: "دُعَاء", fa: ["دعا", "نیایش"] },
-  { ar: "خَيَّاط", fa: ["خیاط", "لباس‌دوز", "دوزنده"] },
+  { ar: "خَيَّاط", fa: ["خیاط", "لباس‌دوز"] },
   { ar: "نَافِذَة", fa: ["پنجره", "دریچه"] },
-  { ar: "كُرْسِيّ", fa: ["صندلی", "کرسی"] },
+  { ar: "كُرْسِيّ", fa: ["صندلی"] },
   { ar: "مُسَابَقَة", fa: ["مسابقه", "رقابت"] },
-  { ar: "فَائِز", fa: ["برنده", "پیروز"] },
-  { ar: "فَائِزُونَ", fa: ["برندگان", "پیروزان"] },
-  { ar: "نَاطِق", fa: ["گوینده", "سخن‌گو"] },
-  { ar: "النَّاطِقِينَ", fa: ["گویندگان", "عرب‌زبانان", "سخن‌گویان"] },
-  { ar: "الوَالِدَان", fa: ["پدر و مادر", "والدین"] },
-  { ar: "صَالِح", fa: ["صالح", "نیکو", "شایسته"] },
-  { ar: "فَلَّاح", fa: ["کشاورز", "برزگر"] },
-  { ar: "نَاجِح", fa: ["موفق", "کامیاب", "پیروز"] },
-  { ar: "مُجَاهِد", fa: ["مجاهد", "جهادگر"] },
-  { ar: "عَاقِل", fa: ["عاقل", "خردمند", "دانا"] },
+  { ar: "فَائِزُون", fa: ["برندگان", "پیروزان"] },
+  { ar: "النَّاطِقِين", fa: ["گویندگان", "عرب‌زبانان"] },
+  { ar: "الوَالِدَيْن", fa: ["پدر و مادر", "والدین"] },
+  { ar: "فَلَّاح", fa: ["کشاورز"] },
+  { ar: "نَاجِح", fa: ["موفق", "پیروز"] },
+  { ar: "مُجَاهِد", fa: ["مجاهد"] },
+  { ar: "عَاقِل", fa: ["عاقل", "خردمند"] },
   { ar: "جَاهِل", fa: ["جاهل", "نادان"] },
-  { ar: "عَدَاوَة", fa: ["دشمنی", "خصومت", "عداوت"] },
-  { ar: "صَدَاقَة", fa: ["دوستی", "رفاقت"] },
+  { ar: "عَدَاوَة", fa: ["دشمنی", "خصومت"] },
+  { ar: "صَدَاقَة", fa: ["دوستی"] },
   { ar: "فَرِيضَة", fa: ["واجب", "فریضه"] },
-  { ar: "صِغَر", fa: ["کودکی", "خردسالی"] },
-  { ar: "نَقْش", fa: ["نقش", "کنده‌کاری"] },
-  { ar: "حَجَر", fa: ["سنگ", "حجر"] },
-  { ar: "دَهْر", fa: ["روزگار", "زمانه", "دهر"] },
+  { ar: "صِغَر", fa: ["کودکی"] },
+  { ar: "نَقْش", fa: ["نقش"] },
+  { ar: "حَجَر", fa: ["سنگ"] },
+  { ar: "دَهْر", fa: ["روزگار", "زمانه"] },
   { ar: "يَوْم", fa: ["روز"] },
-  { ar: "لَكَ", fa: ["برای تو", "مال تو", "به سود تو", "از آن تو"] },
-  { ar: "عَلَيْكَ", fa: ["بر تو", "علیه تو", "به زیان تو", "زیان تو"] },
+  { ar: "لَكَ", fa: ["برای تو", "مال تو", "به سود تو"] },
+  { ar: "عَلَيْكَ", fa: ["بر تو", "علیه تو", "به زیان تو"] },
   { ar: "سَهْلَة", fa: ["آسان", "راحت"] },
-  { ar: "مَسْرُور", fa: ["خوشحال", "مسرور"] },
-  { ar: "مَسْرُورُونَ", fa: ["خوشحالان", "مسروران (جمع مذکر)"] },
-  { ar: "طَبِيبَات", fa: ["پزشکان زن", "طبیبات", "دکترهای خانم"] },
+  { ar: "مَسْرُورُونَ", fa: ["خوشحالان", "مسروران"] },
+  { ar: "طَبِيبَات", fa: ["پزشکان زن", "طبیبات"] },
   { ar: "مَفَاتِيح", fa: ["کلیدها", "مفاتیح"] },
   { ar: "امْرَأَة", fa: ["زن", "بانو"] },
-  { ar: "نَظِيفَتَانِ", fa: ["دو تمیز (مؤنث)", "دو پاک", "دو نظیف"] },
-  { ar: "جَمِيلَانِ", fa: ["دو زیبا (مذکر)", "دو قشنگ"] },
+  { ar: "نَظِيفَتَانِ", fa: ["دو تمیز (مؤنث)"] },
+  { ar: "جَمِيلَانِ", fa: ["دو زیبا (مذکر)"] },
   { ar: "مُسْلِمِينَ", fa: ["مسلمانان", "مسلمین"] },
-  { ar: "طَالِب", fa: ["دانش‌آموز مذکر", "طالب", "دانشجو"] },
-  { ar: "طَالِبَة", fa: ["دانش‌آموز دختر", "طالبه", "دانشجوی دختر"] },
-  { ar: "طَالِبَات", fa: ["دانش‌آموزان دختر", "طالبات"] },
-  { ar: "طَالِبَيْنِ", fa: ["دو دانش‌آموز", "دو طالب (مثنی منصوب)", "دانش‌آموزان (جمع منصوب)"] },
-  { ar: "طَالِبُونَ", fa: ["دانش‌آموزان پسر", "طالبان (جمع مرفوع)"] },
+  { ar: "طَالِب", fa: ["دانش‌آموز مذکر", "طالب"] },
+  { ar: "طَالِبَة", fa: ["دانش‌آموز دختر", "طالبه"] },
+  { ar: "طَالِبَات", fa: ["دانش‌آموزان دختر"] },
   { ar: "طُلَّاب", fa: ["دانش‌آموزان پسر", "طلاب"] },
   { ar: "عَالِم", fa: ["دانشمند", "عالم"] },
   { ar: "عُلَمَاء", fa: ["دانشمندان", "علما"] },
@@ -1160,28 +807,25 @@ const vocabBank = [
   { ar: "كُنُوز", fa: ["گنج‌ها", "گنجینه‌ها"] },
   { ar: "نَصِيحَة", fa: ["نصیحت", "پند"] },
   { ar: "رَجُل", fa: ["مرد"] },
-  { ar: "رَجُلَانِ", fa: ["دو مرد", "دو رجل"] },
-  { ar: "رِجَال", fa: ["مردان", "مردها"] },
+  { ar: "رِجَال", fa: ["مردان"] },
   { ar: "كِتَاب", fa: ["کتاب"] },
   { ar: "كُتُب", fa: ["کتاب‌ها"] },
   { ar: "حَدِيقَة", fa: ["باغ", "بوستان"] },
-  { ar: "حَدَائِق", fa: ["باغ‌ها", "بوستان‌ها"] },
-  { ar: "شَجَرَة", fa: ["درخت"] },
-  { ar: "أَشْجَار", fa: ["درختان", "درخت‌ها"] },
+  { ar: "حَدَائِق", fa: ["باغ‌ها"] },
+  { ar: "أَشْجَار", fa: ["درختان"] },
   { ar: "بَاب", fa: ["در"] },
   { ar: "جَبَل", fa: ["کوه"] },
   { ar: "بَيْت", fa: ["خانه"] },
-  { ar: "مَدْرَس", fa: ["مدرسه/مکتب (مذکر)"] },
+  { ar: "مَدْرَس", fa: ["مدرسه/مکتب"] },
   { ar: "مَدِينَة", fa: ["شهر"] },
-  { ar: "لَوْحَة", fa: ["تخته/لوح/تابلو"] },
+  { ar: "لَوْحَة", fa: ["تخته/لوح"] },
   { ar: "صُورَة", fa: ["عکس/تصویر"] },
   { ar: "قَلَم", fa: ["قلم"] },
-  { ar: "حِفْظ", fa: ["حفظ کردن", "از بر کردن", "نگهداری"] },
+  { ar: "حِفْظ", fa: ["حفظ کردن", "از بر کردن"] },
   { ar: "قِرَاءَة", fa: ["خواندن", "قرائت"] },
   { ar: "جَالِس", fa: ["نشسته"] },
-  { ar: "جَالِسُونَ", fa: ["نشستگان", "نشسته‌ها"] },
-  { ar: "أَوْلَاد", fa: ["پسران", "فرزندان", "بچه‌ها"] },
-  { ar: "لَاعِبُونَ", fa: ["بازیگوش", "بازیکنان", "بازی‌کنان"] }
+  { ar: "أَوْلَاد", fa: ["پسران", "فرزندان"] },
+  { ar: "لَاعِبُونَ", fa: ["بازیگوش", "بازیکنان"] }
 ];
 
 let currentVocabIndex = 0;
@@ -1190,14 +834,12 @@ let voiceAttempts = 0;
 let voiceCorrects = 0;
 
 function startVoiceQuiz() {
-  const box = document.getElementById("voiceQuizBox");
-  box.style.display = "block";
+  document.getElementById("voiceQuizBox").style.display = "block";
   shuffledVocab = [...vocabBank].sort(() => Math.random() - 0.5);
   currentVocabIndex = 0;
   voiceAttempts = 0;
   voiceCorrects = 0;
   updateVoiceStats();
-  box.scrollIntoView({ behavior: "smooth" });
   nextVoiceWord();
 }
 
@@ -1213,36 +855,18 @@ function nextVoiceWord() {
 
 function speakCurrentWord() {
   const item = shuffledVocab[currentVocabIndex];
-  if (!item) return;
-  speakText(item.ar);
+  if (item) speakText(item.ar);
 }
 
 function startVocabMic() {
-  if (!SpeechRecognition) {
-    alert("مرورگر پشتیبانی نمی‌کند؛ از Chrome استفاده کنید.");
-    return;
-  }
+  if (!SpeechRecognition) return alert("از Chrome استفاده کنید.");
   const btn = document.getElementById("vocabMicBtn");
   const rec = new SpeechRecognition();
   rec.lang = "fa-IR";
   rec.interimResults = false;
-  rec.maxAlternatives = 3;
-  rec.onstart = () => {
-    btn.classList.add("recording");
-    btn.innerText = "🔴 در حال شنیدن...";
-  };
-  rec.onresult = (e) => {
-    const text = e.results[0][0].transcript;
-    document.getElementById("voiceAnswerInput").value = text;
-  };
-  rec.onend = () => {
-    btn.classList.remove("recording");
-    btn.innerText = "🎤 بگو (میکروفون)";
-  };
-  rec.onerror = () => {
-    btn.classList.remove("recording");
-    btn.innerText = "🎤 بگو (میکروفون)";
-  };
+  rec.onstart = () => { btn.classList.add("recording"); btn.innerText = "🔴 در حال شنیدن..."; };
+  rec.onresult = (e) => { document.getElementById("voiceAnswerInput").value = e.results[0][0].transcript; };
+  rec.onend = () => { btn.classList.remove("recording"); btn.innerText = "🎤 بگو (میکروفون)"; };
   rec.start();
 }
 
@@ -1251,7 +875,7 @@ function revealVoiceAnswer() {
   if (!item) return;
   const fb = document.getElementById("voiceFeedback");
   fb.className = "fb partial";
-  fb.innerHTML = "💡 معنی‌های قابل قبول کتاب برای <span class='ar'>" + item.ar + "</span>: " + item.fa.join(" / ");
+  fb.innerHTML = "💡 معنی‌های قابل قبول: " + item.fa.join(" / ");
 }
 
 function checkVoiceAnswer() {
@@ -1261,18 +885,14 @@ function checkVoiceAnswer() {
   if (!item) return;
 
   voiceAttempts++;
-  const result = evaluateVocabMeaning(ans, item.fa);
-
-  if (result.ok) {
+  const ok = item.fa.some(v => normalize(ans).includes(normalize(v)) || normalize(v).includes(normalize(ans)));
+  if (ok) {
     voiceCorrects++;
     fb.className = "fb ok";
-    fb.innerHTML = "✅ آفرین! مثل معلم منصف، پاسخ «" + ans + "» برای <span class='ar'>" + item.ar + "</span> کاملاً درست و قابل قبول است. (معنی کتاب: " + item.fa[0] + ")";
-  } else if (result.partial) {
-    fb.className = "fb partial";
-    fb.innerHTML = "🟡 نیمه‌درست! پاسخ شما «" + ans + "» به معنی نزدیک است ولی دقیق نیست. معنی دقیق <span class='ar'>" + item.ar + "</span>: " + item.fa.join(" / ");
+    fb.innerHTML = "✅ آفرین! پاسخ درست است. (معنی کتاب: " + item.fa[0] + ")";
   } else {
     fb.className = "fb no";
-    fb.innerHTML = "❌ نادرست! معنی صحیح <span class='ar'>" + item.ar + "</span>: " + item.fa.join(" / ");
+    fb.innerHTML = "❌ نادرست! معنی صحیح: " + item.fa.join(" / ");
   }
   updateVoiceStats();
 }
@@ -1287,399 +907,71 @@ function toPersianDigits(n) {
 }
 
 /* ============================================================
-   ۴. سیستم تصحیح منصفانه و دقیق (مثل معلم واقعی)
+   ۴. سیستم تصحیح منصفانه
    ============================================================ */
 function normalize(str) {
-  return (str || "")
-    .toString()
-    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "") // حذف اعراب و علائم وقف
+  return (str || "").toString()
+    .replace(/[\u064B-\u065F\u0670]/g, "")
     .replace(/[يىئ]/g, "ي")
     .replace(/[كک]/g, "ك")
     .replace(/[ةهۀ]/g, "ة")
     .replace(/[أإآٱا]/g, "ا")
-    .replace(/[ؤو]/g, "و")
-    .replace(/[پپ]/g, "پ")
     .replace(/[،,؛;.:!?؟]/g, " ")
-    .replace(/\u200c/g, " ")
-    .replace(/[ـ]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
+    .replace(/\s+/g, " ").trim().toLowerCase();
 }
 
-function levenshtein(a, b) {
-  const m = a.length, n = b.length;
-  if (!m) return n;
-  if (!n) return m;
-  const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
-  for (let i = 0; i <= m; i++) dp[i][0] = i;
-  for (let j = 0; j <= n; j++) dp[0][j] = j;
-  for (let i = 1; i <= m; i++) {
-    for (let j = 1; j <= n; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
-    }
-  }
-  return dp[m][n];
-}
-
-// تطابق واژه با تحمل غلط املایی کوچک (مثل معلم منصف)
-function fuzzyWordMatch(userText, targetWord) {
-  const u = normalize(userText);
-  const t = normalize(targetWord);
+function fuzzyMatch(a, b) {
+  const u = normalize(a), t = normalize(b);
   if (!u || !t) return false;
-  if (u.includes(t)) return true;
-  const uWords = u.split(" ").filter(Boolean);
-  const tWords = t.split(" ").filter(Boolean);
-  for (const tw of tWords) {
-    for (const uw of uWords) {
-      if (uw === tw) return true;
-      const maxDist = tw.length <= 4 ? 1 : 2;
-      if (Math.abs(uw.length - tw.length) <= maxDist && levenshtein(uw, tw) <= maxDist) return true;
-    }
-  }
-  return false;
+  return u.includes(t) || t.includes(u);
 }
 
-// ارزیابی معنای واژه: منصفانه مثل معلم واقعی
-// اگر کاربر معنی درست یا مترادف معتبر بنویسد قبول می‌شود.
-// اگر کلمه اضافه/غلط واضح بنویسد یا فقط بخشی را بگوید -> partial یا false
-function evaluateVocabMeaning(userAns, validList) {
-  const u = normalize(userAns);
-  if (!u) return { ok: false, partial: false };
-
-  // ۱. تطابق دقیق یا مترادف معتبر (fuzzy)
-  for (let v of validList) {
-    const nv = normalize(v);
-    if (u === nv) return { ok: true, partial: false };
-    // اگر پاسخ کاربر یکی از معانی معتبر را به تنهایی یا همراه با توضیح درست دارد
-    if (fuzzyWordMatch(u, nv)) {
-      // اگر کاربر کلمه کاملاً بی‌ربط و بلند اضافه ننوشته باشد
-      const uWords = u.split(" ").filter(Boolean);
-      const nvWords = nv.split(" ").filter(Boolean);
-      if (uWords.length <= nvWords.length + 2) {
-        return { ok: true, partial: false };
-      }
-    }
-  }
-
-  // ۲. بررسی هم‌ریشه یا توضیح نزدیک (مثلاً «خوشحال» برای «مسرور» یا «از سوی» برای «از»)
-  for (let v of validList) {
-    const nv = normalize(v);
-    if (u.includes(nv) || nv.includes(u)) {
-      // اگر طول اختلاف زیاد نیست، به عنوان درست یا نیمه‌درست
-      if (Math.abs(u.length - nv.length) <= 6) return { ok: true, partial: false };
-    }
-  }
-
-  // ۳. آیا حداقل یک معنی معتبر را نوشته اما کلمه اشتباه دیگری هم دارد؟
-  const parts = u.split(/[،,]+/).map(s => s.trim()).filter(Boolean);
-  if (parts.length > 1) {
-    for (let p of parts) {
-      for (let v of validList) {
-        if (fuzzyWordMatch(p, v)) return { ok: true, partial: false };
-      }
-    }
-  }
-
-  return { ok: false, partial: false };
-}
-
-// ارزیابی ترجمه جمله: مثل معلم واقعی، اگر مفاهیم کلیدی را درست منتقل کرده باشد می‌پذیرد
-function evaluateTranslation(userAns, requiredConcepts, exactAlternatives = []) {
-  const u = normalize(userAns);
-  if (!u) return { score: 0, msg: "پاسخی نوشته نشده است." };
-
-  // اگر دقیقاً یکی از ترجمه‌های استاندارد یا نزدیک آن را نوشته
-  for (let ex of exactAlternatives) {
-    const ne = normalize(ex);
-    if (u === ne || levenshtein(u, ne) <= Math.min(3, Math.floor(ne.length * 0.15))) {
-      return { score: 1, msg: "کاملاً صحیح و دقیق طبق کتاب." };
-    }
-  }
-
-  // بررسی مفاهیم کلیدی: هر مفهوم شامل چند مترادف است
-  let matched = 0;
-  let missing = [];
-  for (let concept of requiredConcepts) {
-    const synonyms = concept.synonyms || concept;
-    const hit = synonyms.some(syn => fuzzyWordMatch(u, syn));
-    if (hit) matched++;
-    else missing.push(synonyms[0]);
-  }
-
-  const ratio = matched / requiredConcepts.length;
-  if (ratio >= 0.85) {
-    return { score: 1, msg: "درست و قابل قبول است (مفهوم کامل منتقل شده)." };
-  } else if (ratio >= 0.55) {
-    return { score: 0.5, msg: "نیمه‌درست؛ بخش‌هایی درست ترجمه شده ولی این موارد کم است: " + missing.join("، ") };
-  } else {
-    return { score: 0, msg: "نادرست؛ مفاهیم اصلی ترجمه نشده یا اشتباه است. موارد کم: " + missing.join("، ") };
-  }
-}
-
-/* ============================================================
-   ۵. قواعد تصحیح تمام سؤالات آزمون اصلی
-   ============================================================ */
 const examRules = {
-  q1a: {
-    type: "trans",
-    concepts: [
-      ["این", "اینها"],
-      ["دانش", "طلاب", "دانش آموزان", "دانش‌آموزان"],
-      ["دو", "۲"],
-      ["مسابقه", "مسابقتین"],
-      ["حفظ", "از بر"],
-      ["قرائت", "قراءة", "خواندن"],
-      ["برنده", "پیروز", "فائز"]
-    ],
-    exact: [
-      "این دانش اموزان در دو مسابقه حفظ و قرائت برنده هستند",
-      "این دانش آموزان در دو مسابقه حفظ و قرائت پیروز هستند",
-      "این دانش آموزان در دو مسابقه حفظ و قرائت برندگان هستند"
-    ],
-    display: "این دانش‌آموزان در دو مسابقه حفظ و قرائت برنده (پیروز) هستند."
-  },
-  q1b: {
-    type: "trans",
-    concepts: [
-      ["برای", "جهت", "تا"],
-      ["صحبت", "سخن", "تکلم", "گفتگو"],
-      ["عربی", "عرب", "ناطقین"],
-      ["زبان", "زبانان", "گویندگان"]
-    ],
-    exact: [
-      "برای صحبت کردن با عربی زبانان",
-      "برای سخن گفتن با کسانی که عربی صحبت می کنند",
-      "برای تکلم با عرب زبانان"
-    ],
-    display: "برای صحبت کردن (سخن گفتن) با عربی‌زبانان."
-  },
-  q1c: {
-    type: "trans",
-    concepts: [
-      ["این", "برای این"],
-      ["کلاس", "صف"],
-      ["دو", "۲"],
-      ["پنجره", "نافذتان"],
-      ["زیبا", "قشنگ", "جمیلتان"]
-    ],
-    exact: [
-      "این کلاس دو پنجره زیبا دارد",
-      "برای این کلاس دو پنجره زیبا است",
-      "برای این صف دو پنجره زیبا است"
-    ],
-    display: "این کلاس دو پنجره زیبا دارد."
-  },
-  q1d: {
-    type: "trans",
-    concepts: [
-      ["آن", "آنها"],
-      ["مرد", "مردان", "مردها", "رجال"],
-      ["صندلی", "کراسی", "صندلی ها", "صندلی‌ها"],
-      ["نشسته", "جالس"]
-    ],
-    exact: [
-      "آن مردان روی صندلی ها نشسته اند",
-      "آن مردان بر صندلی ها نشسته اند",
-      "آن مردها روی صندلی ها نشسته اند"
-    ],
-    display: "آن مردان روی صندلی‌ها نشسته‌اند."
-  },
-  q2a: {
-    type: "trans",
-    concepts: [
-      ["طلب", "جستجو", "خواستن", "دانش اندوزی", "طلب علم"],
-      ["علم", "دانش"],
-      ["واجب", "فریضه"],
-      ["هر", "تمام", "همه"],
-      ["مسلمان", "مسلم"]
-    ],
-    exact: [
-      "طلب علم بر هر مسلمانی واجب است",
-      "جستجوی علم بر هر مسلمانی واجب است",
-      "طلب دانش بر هر مسلمانی واجب است"
-    ],
-    display: "طلب علم (دانش‌اندوزی) بر هر مسلمانی واجب است."
-  },
-  q2b: {
-    type: "trans",
-    concepts: [
-      ["دشمنی", "خصومت", "عداوت"],
-      ["عاقل", "خردمند", "دانا"],
-      ["بهتر", "خیر"],
-      ["دوستی", "صداقت", "رفاقت"],
-      ["جاهل", "نادان"]
-    ],
-    exact: [
-      "دشمنی عاقل بهتر از دوستی جاهل است",
-      "دشمنی با عاقل بهتر از دوستی با نادان است",
-      "دشمنی خردمند بهتر از دوستی نادان است"
-    ],
-    display: "دشمنی (خصومت) عاقل بهتر از دوستی جاهل (نادان) است."
-  },
-  q6a: { type: "odd", valid: ["سعيدة", "سعیده"], display: "سَعِيدَة (مؤنث است و بقیه مذکر)" },
-  q6b: { type: "odd", valid: ["رجلان", "رجلین", "رَجُلَانِ"], display: "رَجُلَانِ (مثنی است و بقیه جمع مکسر)" },
-  q6c: { type: "odd", valid: ["مدرس", "مَدْرَس"], display: "مَدْرَس (مذکر است و بقیه مؤنث)" },
-  q6d: { type: "odd", valid: ["طالبة", "طالبه"], display: "طَالِبَة (مفرد است و بقیه جمع‌اند)" },
-  q7: {
-    type: "arabicAns",
-    concepts: [
-      ["نعم", "بله", "اجل"],
-      ["اللغة", "لغت", "زبان"],
-      ["العربية", "عربي", "عربية"],
-      ["سهلة", "اسان", "راحت"]
-    ],
-    exact: [
-      "نعم اللغة العربية سهلة",
-      "نعم اللغة العربية سهلة و جميلة",
-      "نعم هي سهلة",
-      "نعم، اللغة العربية سهلة"
-    ],
-    display: "نَعَم، اللُّغَةُ العَرَبِيَّةُ سَهْلَةٌ (یا: نعم، هي سهلة)."
-  },
-  q8a: { type: "exact", valid: ["مسرورون", "مسروران"], display: "مَسْرُورُونَ (چون عباس و هاشم و میثم مذکر و جمع‌اند)" },
-  q8b: { type: "exact", valid: ["أولئك", "اولئك", "أولئک"], display: "أُولَئِكَ" },
-  q9a: { type: "exact", valid: ["نشسته", "نشسته است"], display: "نَشَسْتَه (نشسته)" },
-  q9b: { type: "exact", valid: ["طالبة ناجحة", "طالبه ناجحه", "این دانش اموز موفق", "این دانش‌آموز موفق", "این دانش آموز موفق", "دانش اموز موفق"], display: "طَالِبَةٌ نَاجِحَةٌ (این دانش‌آموز موفق)" },
-  q9c: { type: "exact", valid: ["كنز", "گنج", "آن گنج", "کَنز"], display: "كَنْزٌ (آن گنج)" },
-  q9d: { type: "exact", valid: ["اولاد لاعبون", "أولاد لاعبون", "آن پسران بازیگوش", "آن پسران بازیگوش", "پسران بازیگوش"], display: "أَوْلَادٌ لَاعِبُونَ (آن پسران بازیگوش)" },
-  t10a1: { type: "exact", valid: ["طالبتان", "طالبتين", "طالبتین"], display: "طَالِبَتَانِ / طَالِبَتَيْنِ" },
-  t10a2: { type: "exact", valid: ["-", "—", "ندارد", "خالی", "ندارد (مؤنث)", "طالبون"], display: "— (برای مؤنث جمع مذکر سالم ندارد؛ اگر ریشه مذکر طالب باشد: طالبون)" },
-  t10a3: { type: "exact", valid: ["طالبات"], display: "طَالِبَات" },
-  t10a4: { type: "exact", valid: ["طلاب", "طلبه", "طوالب", "طلبة"], display: "طُلَّاب / طَلَبَة / طَوَالِب" },
-  t10b1: { type: "exact", valid: ["عالمان", "عالمین", "عالمين"], display: "عَالِمَانِ / عَالِمَيْنِ" },
-  t10b2: { type: "exact", valid: ["عالمون", "عالمین", "عالمين"], display: "عَالِمُونَ / عَالِمِينَ" },
-  t10b3: { type: "exact", valid: ["عالمات"], display: "عَالِمَات" },
-  t10b4: { type: "exact", valid: ["علماء", "علما"], display: "عُلَمَاء" },
-  t11a: { type: "exact", valid: ["طبيبات"], display: "طَبِيبَات" },
-  t11b: { type: "exact", valid: ["جميلان", "جميلين", "جمیلان"], display: "جَمِيلَانِ" },
-  t11c: { type: "exact", valid: ["مسلمين", "مسلمون"], display: "مُسْلِمِينَ" },
-  t11d: { type: "exact", valid: ["امرأة", "امراة", "امرئه"], display: "امْرَأَة" },
-  t11e: { type: "exact", valid: ["نظيفتان", "نظيفتين", "نظیفتان"], display: "نَظِيفَتَانِ" },
-  t11f: { type: "exact", valid: ["مفاتيح"], display: "مَفَاتِيح" },
-  q12: {
-    type: "trans",
-    concepts: [
-      ["هاتان", "این دو تا"],
-      ["کتابان", "کتابین", "کتاب"],
-      ["تانک", "تلك", "تان"],
-      ["کتابان", "کتابین", "کتاب"]
-    ],
-    exact: [
-      "هاتان كتابان تانك كتابان",
-      "هاتان کتابان تانک کتابان",
-      "هاتان کتابان تانک کتابین",
-      "هاتان کتابان، تانك کتابین",
-      "هاتان کتابان، تانک کتابان"
-    ],
-    display: "نزدیک مؤنث: هَاتَانِ كِتَابَانِ | دور مؤنث: تَانِكَ كِتَابَانِ (منصوب/مجرور: هَاتَيْنِ كِتَابَيْنِ / تَيْنِكَ كِتَابَيْنِ) — طبق جزوه: هاتان کتابان / تانک کتابان"
-  },
-  q13: { type: "exact", valid: ["هؤلاء أولئك", "هؤلاء، أولئك", "هولاء اولئك", "هؤلاء اولئك"], display: "هَؤُلَاءِ (نزدیک) ، أُولَئِكَ (دور)" },
-  q14: { type: "exact", valid: ["ذلك تلك", "ذلك، تلك", "ذلک تلک"], display: "ذَلِكَ (مذکر) ، تِلْكَ (مؤنث)" },
-  q15: {
-    type: "trans",
-    concepts: [
-      ["نعم", "بله"],
-      ["قلم"],
-      ["لا"],
-      ["كتاب", "کتاب"]
-    ],
-    exact: [
-      "نعم هذا قلم لا هذا كتاب",
-      "نعم، هذا قلم لا، هذا كتاب",
-      "نعم هذا قلم لا هذا كتاب"
-    ],
-    display: "نَعَم، هَذَا قَلَمٌ | لَا، هَذَا كِتَابٌ"
-  },
-  q16: { type: "exact", valid: ["من أين", "من، أين", "من این", "مَن أَيْنَ"], display: "شخص: مَنْ | مکان: أَيْنَ" },
-  q17: {
-    type: "trans",
-    concepts: [
-      ["غیرعاقل", "غیر عاقل", "اشیا", "چیز", "اشیاء", "اجسام"]
-    ],
-    exact: ["غیرعاقل", "برای اشیاء و چیزهای غیرعاقل", "غیر عاقل و اشیا", "برای چیزها و اشیای غیرعاقل", "چیزها", "اشیا"],
-    display: "برای پرسش از چیزها و اشیای غیرعاقل (ما/ماذا)"
-  },
-  q18: {
-    type: "trans",
-    concepts: [
-      ["تعداد", "عدد", "چند", "شمار"]
-    ],
-    exact: ["چند", "تعداد", "برای پرسیدن تعداد و عدد", "چند تا", "شمار"],
-    display: "برای پرسیدن تعداد و عدد (چند تا؟)"
-  },
-  q19: {
-    type: "trans",
-    concepts: [
-      ["این", "اینها"],
-      ["پسران", "پسرها", "اولاد", "بچه ها", "بچه‌ها"],
-      ["بازیگوش", "بازیکن", "بازی", "بازی‌کنان"]
-    ],
-    exact: ["این پسران بازیگوش هستند", "اینها پسران بازیگوشی هستند", "اینها پسران بازیگوش هستند", "این پسرها بازیگوش هستند"],
-    display: "اینها پسران بازیگوش (بازیکنان) هستند."
-  },
-  q20: {
-    type: "trans",
-    concepts: [
-      ["هذین", "هذين"],
-      ["قلمین", "قلمين", "قلم"],
-      ["هاتین", "هاتين"],
-      ["کتابین", "کتابين", "کتاب"]
-    ],
-    exact: ["هذین قلمین هاتین کتابین", "هذين قلمين هاتين كتابين", "هذین، هاتین", "هذين هاتين"],
-    display: "هَذَيْنِ قَلَمَيْنِ / هَاتَيْنِ كِتَابَيْنِ (هَذَيْنِ ، هَاتَيْنِ)"
-  },
-  q21: {
-    type: "multiVocab",
-    items: [
-      { label: "مِنْ", valid: ["از", "از سوی", "از طرف", "از جانب", "از نزد"] },
-      { label: "أَب", valid: ["پدر"] },
-      { label: "أُمّ", valid: ["مادر"] },
-      { label: "أَحِبُّ", valid: ["دوست دارم", "دوست می دارم", "دوست می‌دارم"] }
-    ],
-    display: "مِنْ: از (از سوی) | أَب: پدر | أُمّ: مادر | أَحِبُّ: دوست دارم"
-  },
-  q22: {
-    type: "multiVocab",
-    items: [
-      { label: "هَذَا", valid: ["این مذکر", "این آقا", "این پسر", "این"] },
-      { label: "هَذِهِ", valid: ["این مؤنث", "این خانم", "این دختر", "این"] },
-      { label: "تُوت", valid: ["توت"] },
-      { label: "بُلْبُل", valid: ["بلبل"] }
-    ],
-    display: "هَذَا: این (مذکر) | هَذِهِ: این (مؤنث) | تُوت: توت | بُلْبُل: بلبل"
-  },
-  q23: {
-    type: "multiVocab",
-    items: [
-      { label: "أَطْفَال", valid: ["کودکان", "بچه ها", "بچه‌ها", "اطفال"] },
-      { label: "حُرُوف", valid: ["حروف", "حرفها", "حرف ها"] },
-      { label: "جَزِيرَة", valid: ["جزیره", "جزيره"] },
-      { label: "ثُرَيَّا", valid: ["ثریا", "ثريا", "ستاره پروین"] }
-    ],
-    display: "أَطْفَال: کودکان | حُرُوف: حروف | جَزِيرَة: جزیره | ثُرَيَّا: ثریا"
-  },
-  q24: {
-    type: "multiVocab",
-    items: [
-      { label: "ذِهْن", valid: ["ذهن", "ادراک", "هوش"] },
-      { label: "دُعَاء", valid: ["دعا", "نیایش"] },
-      { label: "خَيَّاط", valid: ["خیاط", "لباس دوز", "دوزنده"] },
-      { label: "نَافِذَة", valid: ["پنجره", "دریچه"] }
-    ],
-    display: "ذِهْن: ذهن/ادراک | دُعَاء: دعا | خَيَّاط: خیاط | نَافِذَة: پنجره"
-  },
-  q25: {
-    type: "multiVocab",
-    items: [
-      { label: "مُسَابَقَة", valid: ["مسابقه", "رقابت"] },
-      { label: "فَائِزُون", valid: ["برندگان", "پیروزان", "فائزون"] },
-      { label: "النَّاطِقِين", valid: ["گویندگان", "عرب زبانان", "سخن گویان", "ناطقین"] },
-      { label: "الوَالِدَيْن", valid: ["پدر و مادر", "والدین"] }
-    ],
-    display: "مُسَابَقَة: مسابقه | فَائِزُون: برندگان | النَّاطِقِين: گویندگان/عرب‌زبانان | الوَالِدَيْن: پدر و مادر"
-  }
+  q1a: { concepts: [["این","اینها"],["دانش","طلاب","دانش آموزان"],["دو"],["مسابقه"],["حفظ"],["قرائت","خواندن"],["برنده","پیروز"]], exact: ["این دانش اموزان در دو مسابقه حفظ و قرائت برنده هستند","این دانش آموزان در دو مسابقه حفظ و قرائت پیروز هستند"], display: "این دانش‌آموزان در دو مسابقه حفظ و قرائت برنده هستند." },
+  q1b: { concepts: [["برای","جهت"],["صحبت","سخن","تکلم"],["عربی","عرب"],["زبان","زبانان","گویندگان"]], exact: ["برای صحبت کردن با عربی زبانان","برای سخن گفتن با کسانی که عربی صحبت می کنند"], display: "برای صحبت کردن با عربی‌زبانان." },
+  q1c: { concepts: [["این"],["کلاس","صف"],["دو"],["پنجره"],["زیبا","قشنگ"]], exact: ["این کلاس دو پنجره زیبا دارد","برای این کلاس دو پنجره زیبا است"], display: "این کلاس دو پنجره زیبا دارد." },
+  q1d: { concepts: [["آن"],["مرد","مردان","رجال"],["صندلی","کراسی"],["نشسته","جالس"]], exact: ["آن مردان روی صندلی ها نشسته اند","آن مردان بر صندلی ها نشسته اند"], display: "آن مردان روی صندلی‌ها نشسته‌اند." },
+  q2a: { concepts: [["طلب","جستجو","دانش اندوزی"],["علم","دانش"],["واجب","فریضه"],["هر","تمام"],["مسلمان","مسلم"]], exact: ["طلب علم بر هر مسلمانی واجب است","جستجوی علم بر هر مسلمانی واجب است"], display: "طلب علم بر هر مسلمانی واجب است." },
+  q2b: { concepts: [["دشمنی","خصومت","عداوت"],["عاقل","خردمند","دانا"],["بهتر","خیر"],["دوستی","صداقت"],["جاهل","نادان"]], exact: ["دشمنی عاقل بهتر از دوستی جاهل است","دشمنی با عاقل بهتر از دوستی با نادان است"], display: "دشمنی عاقل بهتر از دوستی جاهل است." },
+  q6a: { valid: ["سعيدة","سعیده"], display: "سَعِيدَة (مؤنث است و بقیه مذکر)" },
+  q6b: { valid: ["رجلان","رجلین"], display: "رَجُلَانِ (مثنی است و بقیه جمع مکسر)" },
+  q6c: { valid: ["مدرس","مَدْرَس"], display: "مَدْرَس (مذکر است و بقیه مؤنث)" },
+  q6d: { valid: ["طالبة","طالبه"], display: "طَالِبَة (مفرد است و بقیه جمع‌اند)" },
+  q7: { concepts: [["نعم","بله"],["اللغة","زبان"],["العربية","عربي"],["سهلة","اسان","راحت"]], exact: ["نعم اللغة العربية سهلة","نعم هي سهلة"], display: "نَعَم، اللُّغَةُ العَرَبِيَّةُ سَهْلَةٌ." },
+  q8a: { valid: ["مسرورون"], display: "مَسْرُورُونَ" },
+  q8b: { valid: ["أولئك","اولئك"], display: "أُولَئِكَ" },
+  q9a: { valid: ["نشسته"], display: "نَشَسْتَه (نشسته)" },
+  q9b: { valid: ["طالبة ناجحة","این دانش اموز موفق","این دانش‌آموز موفق"], display: "طَالِبَةٌ نَاجِحَةٌ (این دانش‌آموز موفق)" },
+  q9c: { valid: ["كنز","گنج","آن گنج"], display: "كَنْزٌ (آن گنج)" },
+  q9d: { valid: ["اولاد لاعبون","آن پسران بازیگوش"], display: "أَوْلَادٌ لَاعِبُونَ (آن پسران بازیگوش)" },
+  t10a1: { valid: ["طالبتان","طالبتين"], display: "طَالِبَتَانِ" },
+  t10a2: { valid: ["—","ندارد","خالی"], display: "— (مؤنث جمع مذکر سالم ندارد)" },
+  t10a3: { valid: ["طالبات"], display: "طَالِبَات" },
+  t10a4: { valid: ["طلاب","طلبه","طوالب"], display: "طُلَّاب / طَلَبَة" },
+  t10b1: { valid: ["عالمان","عالمین","عالمين"], display: "عَالِمَانِ" },
+  t10b2: { valid: ["عالمون","عالمین","عالمين"], display: "عَالِمُونَ" },
+  t10b3: { valid: ["عالمات"], display: "عَالِمَات" },
+  t10b4: { valid: ["علماء","علما"], display: "عُلَمَاء" },
+  t11a: { valid: ["طبيبات"], display: "طَبِيبَات" },
+  t11b: { valid: ["جميلان","جميلين"], display: "جَمِيلَانِ" },
+  t11c: { valid: ["مسلمين","مسلمون"], display: "مُسْلِمِينَ" },
+  t11d: { valid: ["امرأة","امراة"], display: "امْرَأَة" },
+  t11e: { valid: ["نظيفتان","نظيفتين"], display: "نَظِيفَتَانِ" },
+  t11f: { valid: ["مفاتيح"], display: "مَفَاتِيح" },
+  q12: { concepts: [["هاتان","این دو"],["کتابان","کتابین"],["تانک","تلك"],["کتابان","کتابین"]], exact: ["هاتان کتابان تانک کتابان","هاتان کتابان تانک کتابین"], display: "هاتان کتابان / تانک کتابان" },
+  q13: { valid: ["هؤلاء أولئك","هؤلاء، أولئك"], display: "هَؤُلَاءِ (نزدیک) ، أُولَئِكَ (دور)" },
+  q14: { valid: ["ذلك تلك","ذلك، تلك"], display: "ذَلِكَ (مذکر) ، تِلْكَ (مؤنث)" },
+  q15: { concepts: [["نعم","بله"],["قلم"],["لا"],["كتاب","کتاب"]], exact: ["نعم هذا قلم لا هذا كتاب"], display: "نَعَم، هَذَا قَلَمٌ | لَا، هَذَا كِتَابٌ" },
+  q16: { valid: ["من أين","من، أين"], display: "شخص: مَنْ | مکان: أَيْنَ" },
+  q17: { valid: ["غیرعاقل","غیر عاقل","اشیا","چیز","اشیاء"], display: "برای اشیای غیرعاقل (ما/ماذا)" },
+  q18: { valid: ["تعداد","عدد","چند","شمار"], display: "برای پرسیدن تعداد و عدد (چند تا؟)" },
+  q19: { concepts: [["این","اینها"],["پسران","پسرها","اولاد"],["بازیگوش","بازیکن"]], exact: ["این پسران بازیگوش هستند","اینها پسران بازیگوش هستند"], display: "اینها پسران بازیگوش هستند." },
+  q20: { concepts: [["هذین","هذين"],["قلمین","قلمين"],["هاتین","هاتين"],["کتابین","کتابين"]], exact: ["هذین قلمین هاتین کتابین","هذين قلمين هاتين كتابين"], display: "هَذَيْنِ قَلَمَيْنِ / هَاتَيْنِ كِتَابَيْنِ" },
+  q21: { items: [["مِنْ",["از","از سوی","از طرف","از جانب"]],["أَب",["پدر"]],["أُمّ",["مادر"]],["أَحِبُّ",["دوست دارم","دوست می دارم"]]], display: "مِنْ: از (از سوی) | أَب: پدر | أُمّ: مادر | أَحِبُّ: دوست دارم" },
+  q22: { items: [["هَذَا",["این مذکر","این آقا","این"]],["هَذِهِ",["این مؤنث","این خانم","این"]],["تُوت",["توت"]],["بُلْبُل",["بلبل"]]], display: "هَذَا: این (مذکر) | هَذِهِ: این (مؤنث) | تُوت: توت | بُلْبُل: بلبل" },
+  q23: { items: [["أَطْفَال",["کودکان","بچه ها"]],["حُرُوف",["حروف"]],["جَزِيرَة",["جزیره"]],["ثُرَيَّا",["ثریا"]]], display: "أَطْفَال: کودکان | حُرُوف: حروف | جَزِيرَة: جزیره | ثُرَيَّا: ثریا" },
+  q24: { items: [["ذِهْن",["ذهن","ادراک","هوش"]],["دُعَاء",["دعا"]],["خَيَّاط",["خیاط"]],["نَافِذَة",["پنجره"]]], display: "ذِهْن: ذهن | دُعَاء: دعا | خَيَّاط: خیاط | نَافِذَة: پنجره" },
+  q25: { items: [["مُسَابَقَة",["مسابقه"]],["فَائِزُون",["برندگان","پیروزان"]],["النَّاطِقِين",["گویندگان","عرب زبانان"]],["الوَالِدَيْن",["پدر و مادر","والدین"]]], display: "مُسَابَقَة: مسابقه | فَائِزُون: برندگان | النَّاطِقِين: گویندگان | الوَالِدَيْن: پدر و مادر" }
 };
 
 function getRadioVal(name) {
@@ -1687,237 +979,125 @@ function getRadioVal(name) {
   return el ? el.value : "";
 }
 
-function evaluateSingleKey(key) {
-  const rule = examRules[key];
-  if (!rule) return { score: 0, msg: "", display: "" };
-
-  if (rule.type === "trans") {
-    const el = document.getElementById(key);
-    const res = evaluateTranslation(el ? el.value : "", rule.concepts, rule.exact);
-    return { score: res.score, msg: res.msg, display: rule.display };
-  }
-
-  if (rule.type === "odd" || rule.type === "exact") {
-    const el = document.getElementById(key);
-    const val = el ? el.value : "";
-    const ok = rule.valid.some(v => fuzzyWordMatch(val, v));
-    return {
-      score: ok ? 1 : 0,
-      msg: ok ? "پاسخ صحیح است." : "پاسخ نادرست یا نامرتبط است.",
-      display: rule.display
-    };
-  }
-
-  if (rule.type === "arabicAns") {
-    const el = document.getElementById(key);
-    const val = el ? el.value : "";
-    const res = evaluateTranslation(val, rule.concepts, rule.exact);
-    return { score: res.score, msg: res.msg, display: rule.display };
-  }
-
-  if (rule.type === "multiVocab") {
-    const el = document.getElementById(key);
-    const raw = el ? el.value : "";
-    const parts = raw.split(/[،,]+/).map(s => s.trim()).filter(Boolean);
-    let hit = 0;
-    let details = [];
-    rule.items.forEach((it, idx) => {
-      const ansPart = parts[idx] || raw; // اگر جدا نکرده، کل متن را برای هر مورد چک کن
-      const r = evaluateVocabMeaning(parts[idx] || raw, it.valid);
-      if (r.ok) {
-        hit++;
-        details.push(it.label + ": ✅");
-      } else {
-        details.push(it.label + ": ❌");
-      }
-    });
-    const ratio = hit / rule.items.length;
-    const score = ratio >= 0.75 ? 1 : (ratio >= 0.4 ? 0.5 : 0);
-    return {
-      score,
-      msg: hit + " از " + rule.items.length + " مورد درست (" + details.join(" | ") + ")",
-      display: rule.display
-    };
-  }
-
-  return { score: 0, msg: "", display: "" };
-}
-
 function gradeMainExam() {
-  let totalPoints = 0;
-  let earnedPoints = 0;
-  let totalItems = 0;
-  let fullCorrect = 0;
+  let total = 0, correct = 0;
 
-  // بررسی تک‌تک قواعد اصلی (به‌جز q3a/q3b که جدا بررسی می‌شوند و رادیوها)
-  const handledKeys = new Set(["q3a", "q3b", "q4a", "q4b"]);
-
+  // پردازش قواعد اصلی
   Object.keys(examRules).forEach(key => {
-    if (handledKeys.has(key)) return;
-    totalItems++;
-    totalPoints += 1;
-    const res = evaluateSingleKey(key);
-    earnedPoints += res.score;
-    if (res.score >= 1) fullCorrect++;
+    total++;
+    const rule = examRules[key];
+    const el = document.getElementById(key);
+    const val = el ? el.value : "";
+    let ok = false;
 
+    if (rule.valid) {
+      ok = rule.valid.some(v => fuzzyMatch(val, v));
+    } else if (rule.items) {
+      const parts = val.split(/[،,]+/).map(s => s.trim());
+      let hits = 0;
+      rule.items.forEach((it, idx) => {
+        if (it[1].some(syn => fuzzyMatch(parts[idx] || val, syn))) hits++;
+      });
+      ok = hits >= Math.ceil(rule.items.length * 0.75);
+    } else if (rule.concepts) {
+      let hits = 0;
+      rule.concepts.forEach(group => {
+        if (group.some(syn => fuzzyMatch(val, syn))) hits++;
+      });
+      ok = hits >= Math.ceil(rule.concepts.length * 0.7);
+    }
+
+    if (ok) correct++;
     const fb = document.getElementById("fb_" + key);
     if (fb) {
-      if (res.score >= 1) {
-        fb.className = "fb ok";
-        fb.innerHTML = "✅ " + res.msg + " <br><strong>پاسخ دقیق کتاب:</strong> <span class='ar'>" + res.display + "</span>";
-      } else if (res.score > 0) {
-        fb.className = "fb partial";
-        fb.innerHTML = "🟡 " + res.msg + " <br><strong>پاسخ کامل کتاب:</strong> <span class='ar'>" + res.display + "</span>";
-      } else {
-        fb.className = "fb no";
-        fb.innerHTML = "❌ " + (res.msg || "نادرست است.") + " <br><strong>پاسخ صحیح کتاب:</strong> <span class='ar'>" + res.display + "</span>";
-      }
+      fb.className = ok ? "fb ok" : "fb no";
+      fb.innerHTML = (ok ? "✅ درست! " : "❌ نادرست! ") + "پاسخ صحیح: " + rule.display;
     }
   });
 
-  // سؤال ۳ (نقش در سنگ)
-  totalItems++; totalPoints += 1;
-  const q3a = normalize(document.getElementById("q3a").value);
-  const q3b = normalize(document.getElementById("q3b").value);
-  let q3Score = 0;
-  if (q3a && (q3a.includes("نقش") || levenshtein(q3a, "نقش") <= 1)) q3Score += 0.5;
-  if (q3b && (q3b.includes("سنگ") || levenshtein(q3b, "سنگ") <= 1)) q3Score += 0.5;
-  earnedPoints += q3Score;
-  if (q3Score === 1) fullCorrect++;
-  const fb3 = document.getElementById("fb_q3");
-  if (q3Score === 1) {
-    fb3.className = "fb ok";
-    fb3.innerHTML = "✅ آفرین! ترجمه کامل شد: مانند نقش در سنگ.";
-  } else if (q3Score > 0) {
-    fb3.className = "fb partial";
-    fb3.innerHTML = "🟡 نیمه‌درست! یکی از دو کلمه درست است. پاسخ صحیح: مانند «نقش» در «سنگ» است.";
-  } else {
-    fb3.className = "fb no";
-    fb3.innerHTML = "❌ نادرست! پاسخ صحیح: علم در کودکی مانند «نقش» در «سنگ» است.";
-  }
+  // سؤال ۳
+  total++;
+  const q3a = document.getElementById("q3a").value;
+  const q3b = document.getElementById("q3b").value;
+  const q3ok = fuzzyMatch(q3a, "نقش") && fuzzyMatch(q3b, "سنگ");
+  if (q3ok) correct++;
+  document.getElementById("fb_q3").className = q3ok ? "fb ok" : "fb no";
+  document.getElementById("fb_q3").innerHTML = q3ok ? "✅ درست! مانند نقش در سنگ." : "❌ نادرست! پاسخ صحیح: نقش / سنگ";
 
-  // سؤال ۴-الف و ۴-ب (رادیویی)
-  totalItems += 2; totalPoints += 2;
-  const q4aVal = getRadioVal("q4a");
-  const q4bVal = getRadioVal("q4b");
-  const fb4a = document.getElementById("fb_q4a");
-  if (q4aVal === "b") {
-    earnedPoints += 1; fullCorrect++;
-    fb4a.className = "fb ok";
-    fb4a.innerHTML = "✅ درست! گزینه ب: فرزند صالح افتخار پدر و مادر است.";
-  } else {
-    fb4a.className = "fb no";
-    fb4a.innerHTML = "❌ نادرست! گزینه صحیح: ب) فرزند صالح افتخار پدر و مادر است.";
-  }
-  const fb4b = document.getElementById("fb_q4b");
-  if (q4bVal === "a") {
-    earnedPoints += 1; fullCorrect++;
-    fb4b.className = "fb ok";
-    fb4b.innerHTML = "✅ درست! گزینه الف: شما کشاورزان موفقی هستید.";
-  } else {
-    fb4b.className = "fb no";
-    fb4b.innerHTML = "❌ نادرست! گزینه صحیح: الف) شما کشاورزان موفقی هستید.";
-  }
+  // سؤال ۴
+  total += 2;
+  if (getRadioVal("q4a") === "b") { correct++; document.getElementById("fb_q4a").className = "fb ok"; document.getElementById("fb_q4a").innerText = "✅ درست!"; }
+  else { document.getElementById("fb_q4a").className = "fb no"; document.getElementById("fb_q4a").innerText = "❌ نادرست! گزینه ب صحیح است."; }
 
-  // سؤالات بی‌نهایت تولیدشده
+  if (getRadioVal("q4b") === "a") { correct++; document.getElementById("fb_q4b").className = "fb ok"; document.getElementById("fb_q4b").innerText = "✅ درست!"; }
+  else { document.getElementById("fb_q4b").className = "fb no"; document.getElementById("fb_q4b").innerText = "❌ نادرست! گزینه الف صحیح است."; }
+
+  // سؤال ۵
+  total++;
+  const q5a = document.getElementById("q5a").value;
+  const q5b = document.getElementById("q5b").value;
+  const q5ok = fuzzyMatch(q5a, "برای تو") && fuzzyMatch(q5b, "بر تو");
+  if (q5ok) correct++;
+  document.getElementById("fb_q5").className = q5ok ? "fb ok" : "fb no";
+  document.getElementById("fb_q5").innerHTML = q5ok ? "✅ درست!" : "❌ نادرست! لَكَ: برای تو | عَلَيْكَ: بر تو";
+
+  // سؤالات بی‌نهایت
   document.querySelectorAll(".infinite-item").forEach(card => {
-    totalItems++; totalPoints += 1;
+    total++;
     const qid = card.dataset.qid;
     const rule = window.infiniteRules[qid];
     if (!rule) return;
     const val = card.querySelector("input").value;
     const ok = rule.checkFn(val);
-    if (ok) { earnedPoints += 1; fullCorrect++; }
+    if (ok) correct++;
     const fb = card.querySelector(".fb");
-    if (ok) { fb.className = "fb ok"; fb.innerText = "✅ درست! " + rule.display; }
-    else { fb.className = "fb no"; fb.innerText = "❌ نادرست! پاسخ صحیح: " + rule.display; }
+    fb.className = ok ? "fb ok" : "fb no";
+    fb.innerText = (ok ? "✅ درست! " : "❌ نادرست! ") + rule.display;
   });
 
-  const percent = totalPoints ? (earnedPoints / totalPoints) : 0;
-  const score20 = Math.round((percent * 20) * 100) / 100;
-
-  const resBox = document.getElementById("finalResult");
-  resBox.style.display = "block";
-  if (score20 >= 10) {
-    resBox.style.borderColor = "#16a34a";
-    resBox.style.background = "#dcfce7";
-    resBox.style.color = "#166534";
-    resBox.innerHTML =
-      "🌈🎉 نمره نهایی شما: <span style='font-size:28px'>" + toPersianDigits(score20) + "</span> از ۲۰<br>" +
-      "تعداد پاسخ‌های کامل صحیح: " + toPersianDigits(fullCorrect) + " از " + toPersianDigits(totalItems) + "<br>" +
-      "ارزیابی معلم: تلاش بسیار خوبی داشتی! قبول با افتخار 🎉🌈";
-  } else {
-    resBox.style.borderColor = "#dc2626";
-    resBox.style.background = "#fee2e2";
-    resBox.style.color = "#991b1b";
-    resBox.innerHTML =
-      "😓 نمره نهایی شما: <span style='font-size:28px'>" + toPersianDigits(score20) + "</span> از ۲۰<br>" +
-      "تعداد پاسخ‌های کامل صحیح: " + toPersianDigits(fullCorrect) + " از " + toPersianDigits(totalItems) + "<br>" +
-      "ارزیابی معلم: نیاز به مرور دقیق‌تر جزوه و لغات داری؛ ناامید نشو و دوباره تلاش کن!";
-  }
-  resBox.scrollIntoView({ behavior: "smooth" });
+  const score20 = Math.round((correct / total) * 20 * 100) / 100;
+  const res = document.getElementById("finalResult");
+  res.style.display = "block";
+  res.innerHTML = (score20 >= 10 ? "🌈🎉" : "😓") +
+    " نمره شما: <span style='font-size:28px'>" + toPersianDigits(score20) + "</span> از ۲۰<br>" +
+    "پاسخ صحیح: " + toPersianDigits(correct) + " از " + toPersianDigits(total);
+  res.scrollIntoView({ behavior: "smooth" });
 }
 
 /* ============================================================
-   ۶. تولید سؤالات بی‌نهایت فوق‌سخت از کل منابع
+   ۵. تولید سؤالات بی‌نهایت
    ============================================================ */
 let infCounter = 0;
 window.infiniteRules = {};
 
-const infiniteTemplates = [
-  ...vocabBank.map(v => ({
-    prompt: "معنی کلمه <span class='ar'>" + v.ar + "</span> چیست؟ (با میکروفون یا تایپ — معلم منصفانه بررسی می‌کند)",
-    speak: v.ar,
-    check: (ans) => evaluateVocabMeaning(ans, v.fa).ok,
-    display: v.fa.join(" / ")
-  })),
-  { prompt: "جمع مکسر کلمه <span class='ar'>كَنْز</span> چیست؟", speak: "کنز", check: a => fuzzyWordMatch(a, "کنوز") || normalize(a).includes("گنجها") || normalize(a).includes("گنج ها"), display: "كُنُوز" },
-  { prompt: "جمع مکسر کلمه <span class='ar'>طَالِب</span> (مذکر) چیست؟", speak: "طالب", check: a => fuzzyWordMatch(a, "طلاب") || fuzzyWordMatch(a, "طلبه"), display: "طُلَّاب / طَلَبَة" },
-  { prompt: "جمع مکسر کلمه <span class='ar'>عَالِم</span> چیست؟", speak: "عالم", check: a => fuzzyWordMatch(a, "علماء"), display: "عُلَمَاء" },
-  { prompt: "جمع مکسر کلمه <span class='ar'>مِفْتَاح</span> چیست؟", speak: "مفتاح", check: a => fuzzyWordMatch(a, "مفاتيح") || normalize(a).includes("کلیدها"), display: "مَفَاتِيح" },
-  { prompt: "جمع مکسر کلمه <span class='ar'>حَدِيقَة</span> چیست؟", speak: "حدیقه", check: a => fuzzyWordMatch(a, "حدائق") || normalize(a).includes("باغ"), display: "حَدَائِق" },
-  { prompt: "مثنی کلمه <span class='ar'>نَظِيفَة</span> چیست؟", speak: "نظیفة", check: a => fuzzyWordMatch(a, "نظيفتان") || fuzzyWordMatch(a, "نظيفتين"), display: "نَظِيفَتَانِ / نَظِيفَتَيْنِ" },
-  { prompt: "مثنی کلمه <span class='ar'>جَمِيل</span> چیست؟", speak: "جمیل", check: a => fuzzyWordMatch(a, "جميلان") || fuzzyWordMatch(a, "جميلين"), display: "جَمِيلَانِ / جَمِيلَيْنِ" },
-  { prompt: "جمع مؤنث سالم کلمه <span class='ar'>طَبِيبَة</span> چیست؟", speak: "طبیبة", check: a => fuzzyWordMatch(a, "طبيبات"), display: "طَبِيبَات" },
-  { prompt: "جمع مذکر سالم کلمه <span class='ar'>مُسْلِم</span> چیست؟", speak: "مسلم", check: a => fuzzyWordMatch(a, "مسلمون") || fuzzyWordMatch(a, "مسلمين"), display: "مُسْلِمُونَ / مُسْلِمِينَ" },
-  { prompt: "اسم اشاره دور برای مفرد مؤنث چیست؟", speak: "تلك", check: a => fuzzyWordMatch(a, "تلك") || normalize(a).includes("ان خانم") || normalize(a).includes("ان مؤنث"), display: "تِلْكَ" },
-  { prompt: "اسم اشاره نزدیک برای جمع چیست؟", speak: "هؤلاء", check: a => fuzzyWordMatch(a, "هؤلاء") || fuzzyWordMatch(a, "هولاء") || normalize(a).includes("اینها"), display: "هَؤُلَاءِ" },
-  { prompt: "کلمه پرسشی برای پرسش از شخص (چه کسی) چیست؟", speak: "من", check: a => fuzzyWordMatch(a, "من") || normalize(a).includes("چه کسی"), display: "مَنْ" },
-  { prompt: "کلمه پرسشی برای پرسش از مکان (کجا) چیست؟", speak: "أين", check: a => fuzzyWordMatch(a, "اين") || normalize(a).includes("کجا"), display: "أَيْنَ" },
-  { prompt: "کلمه پرسشی برای پرسش از تعداد (چند تا) چیست؟", speak: "كم", check: a => fuzzyWordMatch(a, "كم") || normalize(a).includes("چند"), display: "كَمْ" }
-];
-
 function generateInfiniteQuestions() {
   const container = document.getElementById("infiniteQuestionsContainer");
-  const header = document.getElementById("infiniteHeader");
-  header.style.display = "flex";
+  document.getElementById("infiniteHeader").style.display = "flex";
 
   for (let i = 0; i < 15; i++) {
     infCounter++;
     const qid = "inf_" + infCounter;
-    const tpl = infiniteTemplates[Math.floor(Math.random() * infiniteTemplates.length)];
-    window.infiniteRules[qid] = { checkFn: tpl.check, display: tpl.display };
+    const v = vocabBank[Math.floor(Math.random() * vocabBank.length)];
+    window.infiniteRules[qid] = {
+      checkFn: (ans) => v.fa.some(f => fuzzyMatch(ans, f)),
+      display: v.fa.join(" / ")
+    };
 
     const card = document.createElement("div");
     card.className = "q-box infinite-item";
     card.dataset.qid = qid;
     card.innerHTML = `
-      <div class="q-text">سؤال بی‌نهایت #${toPersianDigits(infCounter)}: ${tpl.prompt}</div>
+      <div class="q-text">سؤال بی‌نهایت #${toPersianDigits(infCounter)}: معنی <span class="ar">${v.ar}</span> چیست؟</div>
       <div class="mic-row">
-        <button type="button" class="speak-btn" onclick="speakText('${tpl.speak.replace(/'/g, "\\'")}')">🔊 خواندن صدا</button>
-        <button type="button" class="repeat-btn" onclick="speakText('${tpl.speak.replace(/'/g, "\\'")}')">🔁 تکرار صدا</button>
-        <button type="button" class="mic-btn" onclick="startFieldMic('${qid}')">🎤 پاسخ با میکروفون</button>
+        <button type="button" class="speak-btn" onclick="speakText('${v.ar}')">🔊 خواندن</button>
+        <button type="button" class="mic-btn" onclick="startFieldMic('${qid}')">🎤 میکروفون</button>
       </div>
-      <input type="text" id="${qid}" class="ans-input" placeholder="پاسخ خود را بنویسید یا با میکروفون بگویید...">
+      <input type="text" id="${qid}" class="ans-input" placeholder="پاسخ...">
       <div class="fb"></div>
     `;
     container.appendChild(card);
   }
   container.scrollIntoView({ behavior: "smooth" });
-}
-
-function showAllAnswersGuide() {
-  alert("راهنمای کلی:\n۱. در بخش صوتی، هر کلمه را چند بار می‌توانید بشنوید (دکمه 🔁 تکرار صدا).\n۲. پاسخ‌های معنایی مترادف مثل «از» و «از سوی» برای مِنْ هر دو پذیرفته می‌شوند.\n۳. ترجمه‌ها بر اساس انتقال مفاهیم کلیدی به‌صورت منصفانه نمره‌دهی می‌شوند.\n۴. با دکمه «تولید ۱۵ سؤال جدید» می‌توانید بی‌نهایت سؤال از کل لغات و قواعد بسازید.");
 }
 </script>
 </body>
