@@ -1,1104 +1,2934 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>آزمون فوق‌سخت عربی هفتم + آهنگ واقعی حبیب</title>
-<style>
-  @keyframes rainbowBg {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-  @keyframes tickerMove {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-  }
-  @keyframes pulseMic {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.75); }
-    50% { box-shadow: 0 0 0 14px rgba(239,68,68,0); }
-  }
-
-  * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    padding: 15px;
-    font-family: Tahoma, "Vazirmatn", Arial, sans-serif;
-    color: #0f172a;
-    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee, #a1c4fd, #c2e9fb, #fddb92, #d1fdff, #ff9a9e);
-    background-size: 600% 600%;
-    animation: rainbowBg 14s ease infinite;
-    min-height: 100vh;
-  }
-
-  /* ==================== کنسول موزیک با لینک مستقیم ==================== */
-  .music-console {
-    max-width: 1080px;
-    margin: 0 auto 16px;
-    background: rgba(15, 23, 42, 0.95);
-    color: #fff;
-    border-radius: 18px;
-    padding: 14px 20px;
-    border: 3px solid transparent;
-    background-clip: padding-box, border-box;
-    background-origin: padding-box, border-box;
-    background-image: linear-gradient(rgba(15,23,42,0.96), rgba(15,23,42,0.96)),
-      linear-gradient(90deg, #ff0000, #ff7f00, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ec4899);
-    box-shadow: 0 10px 35px rgba(0,0,0,0.4);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .ticker-wrap {
-    width: 100%;
-    overflow: hidden;
-    white-space: nowrap;
-    border-bottom: 1px dashed rgba(255,255,255,0.25);
-    padding-bottom: 6px;
-  }
-  .ticker-wrap span {
-    display: inline-block;
-    padding-right: 100%;
-    animation: tickerMove 14s linear infinite;
-    font-weight: bold;
-    font-size: 15px;
-    background: linear-gradient(90deg, #ff4d4d, #ffa500, #ffff00, #00ff88, #00ccff, #b366ff, #ff66cc);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .music-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-
-  .m-btn {
-    border: none;
-    border-radius: 30px;
-    padding: 10px 20px;
-    font-weight: bold;
-    font-size: 14px;
-    cursor: pointer;
-    color: #111;
-    background: linear-gradient(90deg, #fde047, #f97316, #ec4899, #8b5cf6, #06b6d4);
-    background-size: 300% 300%;
-    animation: rainbowBg 6s infinite;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-    transition: transform 0.15s;
-  }
-  .m-btn:hover { transform: scale(1.05); }
-
-  .m-btn-dl {
-    background: linear-gradient(135deg, #10b981, #059669);
-    color: #fff;
-    text-decoration: none;
-    display: inline-block;
-  }
-
-  audio {
-    width: 100%;
-    max-width: 360px;
-    height: 45px;
-    border-radius: 25px;
-    outline: none;
-  }
-
-  /* ==================== برگه آزمون ==================== */
-  .exam-sheet {
-    max-width: 1080px;
-    margin: 0 auto;
-    background: rgba(255,255,255,0.96);
-    backdrop-filter: blur(10px);
-    border-radius: 22px;
-    padding: 26px;
-    box-shadow: 0 14px 50px rgba(0,0,0,0.25);
-    border: 5px solid transparent;
-    background-clip: padding-box, border-box;
-    background-origin: padding-box, border-box;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.96), rgba(255,255,255,0.96)),
-      linear-gradient(90deg, #ff0000, #ff7f00, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ec4899);
-  }
-
-  .official-header {
-    display: grid;
-    grid-template-columns: 1.1fr 1.3fr 1.1fr;
-    gap: 10px;
-    border: 2px solid #1e293b;
-    border-radius: 12px;
-    padding: 12px;
-    background: linear-gradient(135deg, #f8fafc, #eef2ff);
-    font-size: 13px;
-    margin-bottom: 18px;
-  }
-  .official-header .col { padding: 4px 8px; line-height: 2; }
-  .official-header .col.center {
-    text-align: center;
-    border-right: 2px dashed #94a3b8;
-    border-left: 2px dashed #94a3b8;
-  }
-  .hdr-input {
-    border: 1.5px solid #64748b;
-    border-radius: 6px;
-    padding: 4px 8px;
-    font-family: inherit;
-    font-size: 13px;
-    background: #fff;
-    width: 145px;
-  }
-  .hdr-input:focus {
-    outline: none;
-    border-color: #6366f1;
-    box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
-  }
-
-  .rainbow-title {
-    text-align: center;
-    font-size: 25px;
-    font-weight: 900;
-    margin: 0 0 14px;
-    background: linear-gradient(90deg, #e11d48, #ea580c, #ca8a04, #16a34a, #0284c7, #7c3aed, #db2777);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .controls-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    margin: 12px 0 20px;
-  }
-  .btn {
-    padding: 10px 20px;
-    border-radius: 30px;
-    border: none;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 14px;
-    color: #fff;
-    background: linear-gradient(90deg, #2563eb, #7c3aed);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-    transition: transform 0.15s;
-  }
-  .btn:hover { transform: scale(1.04); }
-  .btn-green { background: linear-gradient(90deg, #16a34a, #22c55e); }
-  .btn-orange { background: linear-gradient(90deg, #ea580c, #f59e0b); }
-
-  .section-header {
-    background: linear-gradient(90deg, #1e3a8a, #6d28d9, #be185d);
-    color: #fff;
-    padding: 9px 16px;
-    border-radius: 10px;
-    font-weight: bold;
-    margin: 24px 0 14px;
-    font-size: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .q-box {
-    background: #fff;
-    border: 1.5px solid #cbd5e1;
-    border-right: 7px solid #3b82f6;
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-bottom: 14px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  }
-  .q-box:nth-of-type(3n+1) { border-right-color: #ef4444; }
-  .q-box:nth-of-type(3n+2) { border-right-color: #f59e0b; }
-  .q-box:nth-of-type(3n) { border-right-color: #10b981; }
-
-  .q-text { font-weight: bold; font-size: 15px; margin-bottom: 8px; line-height: 1.9; }
-  .ar {
-    font-size: 19px;
-    color: #b91c1c;
-    font-family: "Traditional Arabic", "Arial", sans-serif;
-    font-weight: bold;
-    direction: rtl;
-    unicode-bidi: embed;
-  }
-
-  .ans-input {
-    width: 100%;
-    padding: 10px 13px;
-    font-size: 15px;
-    border: 2px solid #94a3b8;
-    border-radius: 8px;
-    background: #f8fafc;
-    font-family: inherit;
-    margin-top: 5px;
-  }
-  .ans-input:focus {
-    outline: none;
-    border-color: #6366f1;
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
-  }
-  .inline-input { display: inline-block; width: 150px; margin: 4px 6px; }
-
-  .fb {
-    margin-top: 8px;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: bold;
-    display: none;
-    line-height: 1.7;
-  }
-  .fb.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-  .fb.partial { display: block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
-  .fb.no { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-
-  .mic-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
-  .mic-btn {
-    background: linear-gradient(135deg, #ef4444, #f97316);
-    color: #fff;
-    border: none;
-    border-radius: 50px;
-    padding: 7px 15px;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 13px;
-  }
-  .mic-btn.recording { animation: pulseMic 1.2s infinite; background: #b91c1c; }
-  .speak-btn { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; border: none; border-radius: 50px; padding: 7px 14px; font-weight: bold; cursor: pointer; font-size: 13px; }
-  .repeat-btn { background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff; border: none; border-radius: 50px; padding: 7px 14px; font-weight: bold; cursor: pointer; font-size: 13px; }
-
-  .voice-card {
-    background: linear-gradient(135deg, #fff7ed, #fae8ff, #e0f2fe);
-    border: 3px dashed #9333ea;
-    border-radius: 16px;
-    padding: 20px;
-    text-align: center;
-    margin-bottom: 20px;
-  }
-  .voice-word { font-size: 36px; color: #7e22ce; font-weight: 900; margin: 12px 0; font-family: "Traditional Arabic", Arial, sans-serif; }
-
-  table.exam-table { width: 100%; border-collapse: collapse; margin-top: 8px; background: #fff; font-size: 13px; }
-  table.exam-table th { background: linear-gradient(90deg, #1d4ed8, #7c3aed); color: #fff; padding: 8px; border: 1px solid #94a3b8; }
-  table.exam-table td { border: 1px solid #94a3b8; padding: 6px; text-align: center; }
-  table.exam-table input { width: 100%; padding: 7px; border: 1.5px solid #cbd5e1; border-radius: 6px; text-align: center; font-family: inherit; font-size: 14px; }
-
-  .radio-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
-  .radio-list label { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
-  .radio-list label:hover { background: #f1f5f9; }
-
-  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
-  .match-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px; }
-
-  .submit-banner { text-align: center; margin: 28px 0 10px; }
-  .final-btn {
-    background: linear-gradient(90deg, #ff0000, #ff7f00, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ec4899);
-    background-size: 300% 300%;
-    animation: rainbowBg 5s infinite;
-    color: #fff;
-    border: 3px solid #fff;
-    padding: 16px 52px;
-    font-size: 20px;
-    font-weight: 900;
-    border-radius: 50px;
-    cursor: pointer;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-  }
-
-  #finalResult {
-    display: none;
-    margin-top: 16px;
-    padding: 22px;
-    border-radius: 16px;
-    text-align: center;
-    font-size: 21px;
-    font-weight: 900;
-    border: 3px solid #16a34a;
-    background: #dcfce7;
-    color: #166534;
-    line-height: 1.8;
-  }
-</style>
-</head>
-<body>
-
-<!-- ==================== کنسول موزیک با لینک مستقیم ==================== -->
-<div class="music-console">
-  <div class="ticker-wrap">
-    <span>🎵 من مرد تنهایی شبم، مهر خموشی بر لبم... 🎶 (حبیب) — پخش آهنگ واقعی با لینک مستقیم MP3 🎵</span>
-  </div>
-  <div class="music-buttons">
-    <button type="button" class="m-btn" onclick="playHabibReal()">▶️ پخش آهنگ حبیب (من مرد تنهایی شبم)</button>
-    <a href="https://dl.ahaang.com/05/08/28/Habib - Marde Tanhaye Shab (DJ Farenhait Remix).mp3" download class="m-btn m-btn-dl">⬇️ دانلود MP3 (کیفیت ۳۲۰)</a>
-    <audio id="habibRealAudio" controls preload="auto">
-      <source src="https://dl.ahaang.com/05/08/28/Habib - Marde Tanhaye Shab (DJ Farenhait Remix) (128).mp3" type="audio/mpeg">
-      مرورگر شما از پخش مستقیم MP3 پشتیبانی نمی‌کند.
-    </audio>
-  </div>
-</div>
-
-<div class="exam-sheet">
-  <!-- ==================== سربرگ رسمی ==================== -->
-  <div class="official-header">
-    <div class="col">
-      نام: <input type="text" id="studentName" class="hdr-input" placeholder="نام"><br>
-      نام خانوادگی: <input type="text" id="studentFamily" class="hdr-input" placeholder="فامیل"><br>
-      کلاس: <input type="text" id="studentClass" class="hdr-input" placeholder="مثلاً ۷/۲"><br>
-      شماره امتحانی: <input type="text" id="studentExamNo" class="hdr-input" placeholder="شماره">
-    </div>
-    <div class="col center">
-      <strong>بسمه تعالی</strong><br>
-      <strong>آزمون میان نوبت اول عربی پایه هفتم</strong><br>
-      مدرسه: <input type="text" id="schoolName" class="hdr-input" style="width:180px;" placeholder="نام مدرسه"><br>
-      نام دبیر: <input type="text" id="teacherName" class="hdr-input" placeholder="نام دبیر">
-    </div>
-    <div class="col">
-      ساعت آزمون: <input type="text" id="examTime" class="hdr-input" style="width:110px;" placeholder="مثلاً ۱۰:۰۰"><br>
-      تاریخ آزمون: <input type="text" id="examDate" class="hdr-input" style="width:110px;" placeholder="تاریخ"><br>
-      تعداد صفحه: ۲ &nbsp;|&nbsp; زمان: ۴۵ دقیقه
-    </div>
-  </div>
-
-  <h1 class="rainbow-title">🌈 آزمون فوق‌سخت، جامع و منصفانه عربی هفتم 🌈</h1>
-
-  <div class="controls-bar">
-    <button type="button" class="btn btn-green" onclick="startVoiceQuiz()">🎙️ شروع آزمون صوتی بی‌نهایت لغات (با میکروفون)</button>
-    <button type="button" class="btn btn-orange" onclick="generateInfiniteQuestions()">♾️ تولید ۱۵ سؤال فوق‌سخت تصادفی جدید</button>
-  </div>
-
-  <!-- ==================== بخش آزمون صوتی لغات ==================== -->
-  <div class="voice-card" id="voiceQuizBox" style="display:none;">
-    <h3 style="margin:0;color:#6b21a8;font-size:19px;">🎧 آزمون صوتی بی‌نهایت لغات و معانی (منصفانه مثل معلم واقعی)</h3>
-    <div style="font-size:13px;color:#475569;margin-top:4px;">
-      کلمه عربی خوانده می‌شود؛ اگر نفهمیدید روی «🔁 تکرار صدا» بزنید، سپس با میکروفون پاسخ دهید یا تایپ کنید.
-    </div>
-    <div class="voice-word" id="voiceWordDisplay">اِبْدَأ</div>
-    <div class="mic-row" style="justify-content:center;">
-      <button type="button" class="speak-btn" onclick="speakCurrentWord()">🔊 خواندن کلمه</button>
-      <button type="button" class="repeat-btn" onclick="speakCurrentWord()">🔁 تکرار صدا</button>
-      <button type="button" class="mic-btn" id="vocabMicBtn" onclick="startVocabMic()">🎤 بگو (میکروفون)</button>
-    </div>
-    <div style="margin-top:12px; max-width:460px; margin-left:auto; margin-right:auto;">
-      <input type="text" id="voiceAnswerInput" class="ans-input" placeholder="معنی فارسی را اینجا بنویسید...">
-    </div>
-    <div class="mic-row" style="justify-content:center; margin-top:12px;">
-      <button type="button" class="btn btn-green" onclick="checkVoiceAnswer()">✅ بررسی پاسخ</button>
-      <button type="button" class="btn" onclick="nextVoiceWord()">⏭️ کلمه بعدی</button>
-      <button type="button" class="btn btn-orange" onclick="revealVoiceAnswer()">💡 راهنما</button>
-    </div>
-    <div id="voiceFeedback" class="fb"></div>
-    <div style="margin-top:10px; font-size:13px; color:#334155;">
-      آمار: <strong id="voiceStats">۰ درست از ۰ پرسش</strong>
-    </div>
-  </div>
-
-  <form id="mainExamForm" onsubmit="return false;">
-
-    <!-- ==================== بخش ۱: ترجمه جملات و احادیث ==================== -->
-    <div class="section-header">
-      <span>بخش اول: ترجمه جملات، احادیث و تکمیل ترجمه (طبق برگه آزمون)</span>
-      <span>۷/۵ نمره</span>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۱- الف) <span class="ar">هَؤُلَاءِ الطُّلَّابُ فَائِزُونَ فِي مُسَابَقَتَيْنِ: الحِفْظ وَ القِرَاءَة</span></div>
-      <input type="text" id="q1a" class="ans-input" placeholder="ترجمه دقیق فارسی...">
-      <div id="fb_q1a" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۱- ب) <span class="ar">لِلتَّكَلُّمِ مَعَ النَّاطِقِينَ بِالعَرَبِيَّة</span></div>
-      <input type="text" id="q1b" class="ans-input" placeholder="ترجمه دقیق فارسی...">
-      <div id="fb_q1b" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۱- ج) <span class="ar">لِهَذَا الصَّفِّ نَافِذَتَانِ جَمِيلَتَانِ</span></div>
-      <input type="text" id="q1c" class="ans-input" placeholder="ترجمه دقیق فارسی...">
-      <div id="fb_q1c" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۱- د) <span class="ar">أُولَئِكَ الرِّجَالُ جَالِسُونَ عَلَى الكَرَاسِي</span></div>
-      <input type="text" id="q1d" class="ans-input" placeholder="ترجمه دقیق فارسی...">
-      <div id="fb_q1d" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۲- الف) <span class="ar">طَلَبُ العِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</span></div>
-      <input type="text" id="q2a" class="ans-input" placeholder="ترجمه حدیث...">
-      <div id="fb_q2a" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۲- ب) <span class="ar">عَدَاوَةُ العَاقِلِ خَيْرٌ مِن صَدَاقَةِ الجَاهِلِ</span></div>
-      <input type="text" id="q2b" class="ans-input" placeholder="ترجمه حکمت...">
-      <div id="fb_q2b" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۳- ترجمه ناقص: <span class="ar">العِلْمُ فِي الصِّغَرِ كَالنَّقْشِ فِي الحَجَرِ</span><br>
-        علم در کودکی مانند <input type="text" id="q3a" class="ans-input inline-input" placeholder="..."> در <input type="text" id="q3b" class="ans-input inline-input" placeholder="..."> است.
-      </div>
-      <div id="fb_q3" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۴- الف) ترجمه صحیح: <span class="ar">الوَلَدُ الصَّالِحُ فَخْرُ الوَالِدَيْنِ.</span></div>
-      <div class="radio-list">
-        <label><input type="radio" name="q4a" value="a"> الف) فرزند صالح افتخار دارد.</label>
-        <label><input type="radio" name="q4a" value="b"> ب) فرزند صالح افتخار پدر و مادر است.</label>
-      </div>
-      <div id="fb_q4a" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۴- ب) ترجمه صحیح: <span class="ar">أَنْتُمْ فَلَّاحُونَ نَاجِحُونَ.</span></div>
-      <div class="radio-list">
-        <label><input type="radio" name="q4b" value="a"> الف) شما کشاورزان موفقی هستید.</label>
-        <label><input type="radio" name="q4b" value="b"> ب) آنها کشاورزان موفقی هستند.</label>
-      </div>
-      <div id="fb_q4b" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۵- ترجمه کلمات خط‌کشیده: <span class="ar">الدَّهْرُ يَوْمَانِ: يَوْمٌ <u>لَكَ</u> وَ يَوْمٌ <u>عَلَيْكَ</u></span></div>
-      <div style="margin-top:6px;">
-        <span class="ar">لَكَ</span>: <input type="text" id="q5a" class="ans-input inline-input" placeholder="معنی">
-        &nbsp; <span class="ar">عَلَيْكَ</span>: <input type="text" id="q5b" class="ans-input inline-input" placeholder="معنی">
-      </div>
-      <div id="fb_q5" class="fb"></div>
-    </div>
-
-    <!-- ==================== بخش ۲: ناهماهنگ، پاسخ عربی، جای خالی، وصل و جدول‌ها ==================== -->
-    <div class="section-header">
-      <span>بخش دوم: ناهماهنگ، پاسخ عربی، جای خالی، وصل کردن و جدول‌های صرفی</span>
-      <span>۶/۵ نمره</span>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۶- الف) کدام کلمه ناهماهنگ است؟ <span class="ar">بَاب - سَعِيدَة - جَبَل - بَيْت</span></div>
-      <input type="text" id="q6a" class="ans-input" placeholder="کلمه ناهماهنگ...">
-      <div id="fb_q6a" class="fb"></div>
-    </div>
-    <div class="q-box">
-      <div class="q-text">۶- ب) کدام کلمه ناهماهنگ است؟ <span class="ar">رَجُلَانِ - حَدَائِق - كُتُب - أَشْجَار</span></div>
-      <input type="text" id="q6b" class="ans-input" placeholder="...">
-      <div id="fb_q6b" class="fb"></div>
-    </div>
-    <div class="q-box">
-      <div class="q-text">۶- ج) کدام کلمه ناهماهنگ است؟ <span class="ar">مَدِينَة - لَوْحَة - صُورَة - مَدْرَس</span></div>
-      <input type="text" id="q6c" class="ans-input" placeholder="...">
-      <div id="fb_q6c" class="fb"></div>
-    </div>
-    <div class="q-box">
-      <div class="q-text">۶- د) کدام کلمه ناهماهنگ است؟ <span class="ar">طَالِبَات - طَالِبَيْنِ - طَالِبَة - طَالِبُون</span></div>
-      <input type="text" id="q6d" class="ans-input" placeholder="...">
-      <div id="fb_q6d" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۷- پاسخ عربی به سؤال: <span class="ar">هَلِ اللُّغَةُ العَرَبِيَّةُ سَهْلَةٌ؟</span></div>
-      <input type="text" id="q7" class="ans-input" placeholder="پاسخ عربی...">
-      <div id="fb_q7" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۸- الف) <span class="ar">عَبَّاس وَ هَاشِم وَ مِيثَم .................... (مَسْرُورُونَ ، مَسْرُورَات)</span></div>
-      <input type="text" id="q8a" class="ans-input" placeholder="کلمه مناسب...">
-      <div id="fb_q8a" class="fb"></div>
-    </div>
-    <div class="q-box">
-      <div class="q-text">۸- ب) <span class="ar">.................... مُجَاهِدُونَ (تِلْكَ ، أُولَئِكَ)</span></div>
-      <input type="text" id="q8b" class="ans-input" placeholder="کلمه مناسب...">
-      <div id="fb_q8b" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۹- کلمات مناسب را به هم وصل کنید (معادل هر کلمه را بنویسید):</div>
-      <div class="match-grid">
-        <div class="match-box">
-          <strong>ستون عربی:</strong><br>
-          <span class="ar">جَالِس</span> ← <input type="text" id="q9a" class="ans-input inline-input" placeholder="معادل"><br>
-          <span class="ar">هَذِهِ</span> ← <input type="text" id="q9b" class="ans-input inline-input" placeholder="معادل"><br>
-          <span class="ar">ذَلِكَ</span> ← <input type="text" id="q9c" class="ans-input inline-input" placeholder="معادل"><br>
-          <span class="ar">أُولَئِكَ</span> ← <input type="text" id="q9d" class="ans-input inline-input" placeholder="معادل">
-        </div>
-        <div class="match-box">
-          <strong>گزینه‌های کتاب:</strong><br>
-          ۱. <span class="ar">أَوْلَادٌ لَاعِبُونَ</span> (آن پسران بازیگوش)<br>
-          ۲. <span class="ar">طَالِبَةٌ نَاجِحَةٌ</span> (این دانش‌آموز موفق)<br>
-          ۳. نشسته<br>
-          ۴. <span class="ar">كَنْزٌ</span> (گنج)
-        </div>
-      </div>
-      <div id="fb_q9" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۱۰- جدول صرفی را کامل کنید:</div>
-      <table class="exam-table">
-        <tr><th>مفرد</th><th>مثنی</th><th>جمع مذکر سالم</th><th>جمع مؤنث سالم</th><th>جمع مکسر</th></tr>
-        <tr>
-          <td><strong class="ar">طَالِبَة</strong></td>
-          <td><input type="text" id="t10a1"></td>
-          <td><input type="text" id="t10a2" placeholder="یا —"></td>
-          <td><input type="text" id="t10a3"></td>
-          <td><input type="text" id="t10a4"></td>
-        </tr>
-        <tr>
-          <td><strong class="ar">عَالِم</strong></td>
-          <td><input type="text" id="t10b1"></td>
-          <td><input type="text" id="t10b2"></td>
-          <td><input type="text" id="t10b3"></td>
-          <td><input type="text" id="t10b4"></td>
-        </tr>
-      </table>
-      <div id="fb_q10" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۱۱- کلمات داده شده را در جدول قرار دهید:<br>
-        <span class="ar">مُسْلِمِينَ – طَبِيبَات – جَمِيلَانِ – مَفَاتِيح – امْرَأَة – نَظِيفَتَانِ</span>
-      </div>
-      <table class="exam-table">
-        <tr><th>جمع مؤنث سالم</th><th>مثنی مذکر</th><th>جمع مذکر سالم</th><th>مفرد</th><th>مثنی مؤنث</th><th>جمع مکسر</th></tr>
-        <tr>
-          <td><input type="text" id="t11a"></td>
-          <td><input type="text" id="t11b"></td>
-          <td><input type="text" id="t11c"></td>
-          <td><input type="text" id="t11d"></td>
-          <td><input type="text" id="t11e"></td>
-          <td><input type="text" id="t11f"></td>
-        </tr>
-      </table>
-      <div id="fb_q11" class="fb"></div>
-    </div>
-
-    <!-- ==================== بخش ۳: قواعد جزوه دست‌نویس ==================== -->
-    <div class="section-header">
-      <span>بخش سوم: قواعد دقیق دست‌نویس دفتر (اسم اشاره، پرسش‌ها، جمع و مثنی)</span>
-      <span>۴ نمره</span>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۱۲- در جزوه شما: «هذان قلمان ✓» و «هاتان طالبتان ✓». اسم اشاره نزدیک و دور برای دو کتاب مؤنث چه می‌شود؟ (با کاما)</div>
-      <input type="text" id="q12" class="ans-input" placeholder="نزدیک ، دور">
-      <div id="fb_q12" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۱۳- اسم اشاره نزدیک برای جمع و دور برای جمع چیست؟ (با کاما)</div>
-      <input type="text" id="q13" class="ans-input" placeholder="نزدیک ، دور">
-      <div id="fb_q13" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۱۴- اسم اشاره دور مفرد مذکر و دور مفرد مؤنث چیست؟ (با کاما)</div>
-      <input type="text" id="q14" class="ans-input" placeholder="مذکر ، مؤنث">
-      <div id="fb_q14" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۱۵- جواب مثبت و منفی برای «هَلْ هَذَا قَلَمٌ؟» (پاسخ منفی: کتاب است) به عربی؟ (با کاما)</div>
-      <input type="text" id="q15" class="ans-input" placeholder="پاسخ مثبت ، پاسخ منفی">
-      <div id="fb_q15" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۱۶- کلمه پرسشی برای «شخص» و کلمه پرسشی برای «مکان» چیست؟ (با کاما)</div>
-      <input type="text" id="q16" class="ans-input" placeholder="شخص ، مکان">
-      <div id="fb_q16" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۱۷- کلمه پرسشی «ما / ماذا» برای پرسیدن از چه چیزی است؟ (عاقل یا غیرعاقل/اشیا)</div>
-      <input type="text" id="q17" class="ans-input" placeholder="غیرعاقل / اشیا">
-      <div id="fb_q17" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۱۸- کلمه پرسشی «كَمْ» در «كَمْ كِتَابًا؟» برای پرسیدن از چه چیزی است؟</div>
-      <input type="text" id="q18" class="ans-input" placeholder="تعداد / چند تا">
-      <div id="fb_q18" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۱۹- ترجمه دقیق: <span class="ar">هَؤُلَاءِ أَوْلَادٌ لَاعِبُونَ</span></div>
-      <input type="text" id="q19" class="ans-input" placeholder="ترجمه...">
-      <div id="fb_q19" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۲۰- طبق جزوه: «هَذَانِ قَلَمَانِ» و «هَاتَانِ کِتَابَانِ» در حالت منصوب/مجرور چه می‌شوند؟ (با کاما)</div>
-      <input type="text" id="q20" class="ans-input" placeholder="هذین ... ، هاتین ...">
-      <div id="fb_q20" class="fb"></div>
-    </div>
-
-    <!-- ==================== بخش ۴: لغات ==================== -->
-    <div class="section-header">
-      <span>بخش چهارم: معانی دقیق لغات کتاب و PDF (منصفانه مثل معلم واقعی)</span>
-      <span>۲ نمره + بی‌نهایت</span>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۲۱- معنی کلمات: <span class="ar">مِنْ / أَب / أُمّ / أَحِبُّ</span> (با کاما)</div>
-      <input type="text" id="q21" class="ans-input" placeholder="از (از سوی)، پدر، مادر، دوست دارم">
-      <div id="fb_q21" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۲۲- معنی کلمات: <span class="ar">هَذَا / هَذِهِ / تُوت / بُلْبُل</span> (با کاما)</div>
-      <input type="text" id="q22" class="ans-input" placeholder="این (مذکر)، این (مؤنث)، توت، بلبل">
-      <div id="fb_q22" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۲۳- معنی کلمات: <span class="ar">أَطْفَال / حُرُوف / جَزِيرَة / ثُرَيَّا</span> (با کاما)</div>
-      <input type="text" id="q23" class="ans-input" placeholder="کودکان، حروف، جزیره، ثریا">
-      <div id="fb_q23" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۲۴- معنی کلمات: <span class="ar">ذِهْن / دُعَاء / خَيَّاط / نَافِذَة</span> (با کاما)</div>
-      <input type="text" id="q24" class="ans-input" placeholder="ذهن/ادراک، دعا، خیاط، پنجره">
-      <div id="fb_q24" class="fb"></div>
-    </div>
-
-    <div class="q-box">
-      <div class="q-text">۲۵- معنی کلمات: <span class="ar">مُسَابَقَة / فَائِزُون / النَّاطِقِين / الوَالِدَيْن</span> (با کاما)</div>
-      <input type="text" id="q25" class="ans-input" placeholder="مسابقه، برندگان، گویندگان/عرب‌زبانان، پدر و مادر">
-      <div id="fb_q25" class="fb"></div>
-    </div>
-
-    <div class="section-header" id="infiniteHeader" style="display:none;">
-      <span>بخش پنجم: سؤالات فوق‌سخت تولیدشده به‌صورت بی‌نهایت</span>
-      <span>تصادفی از کل منابع</span>
-    </div>
-    <div id="infiniteQuestionsContainer"></div>
-
-    <div class="submit-banner">
-      <button type="button" class="final-btn" onclick="gradeMainExam()">📨 ارسال و تصحیح نهایی کل آزمون (منصفانه مثل معلم واقعی)</button>
-    </div>
-
-    <div id="finalResult"></div>
-  </form>
-</div>
-
-<script>
-/* ============================================================
-   ۱. پخش آهنگ واقعی حبیب با لینک مستقیم
-   ============================================================ */
-const habibAudio = document.getElementById("habibRealAudio");
-
-function playHabibReal() {
-  try {
-    habibAudio.currentTime = 0;
-    habibAudio.play();
-  } catch (e) {
-    alert("لطفاً روی دکمه پخش خود پخش‌کننده کلیک کنید.");
-  }
+==============================================================================
+
+CASTLE RAINBOW — COMPLETE MASTER GAME SPECIFICATION, SOURCE CODE & VFX SUITE
+
+Full consolidation from beginning to end:
+
+- Stronghold Crusader style 3D Isometric RTS Castle Defense
+
+- CoD Mobile Mythic Rainbow weapon skin aesthetics (Prism Steel)
+
+- Unified Lobby (3 modes), 4 AI Difficulties, 5-8 min blitz balance
+
+- Camps outside Castle, simultaneous multi-camp volleys
+
+- NEW: Click/Tap to select specific unit/weapon type or individual soldier
+
+- NEW: Type exact unit count (keyboard input + mobile numeric keypad)
+
+- NEW: Dispatch exactly N units -> procedural march movement -> attack/fire
+
+- NEW: Procedural walking bob, weapon recoil, glowing trails, multi-layer FX
+
+- Complete modular VFX scripts, 3 Rainbow shaders, Supply/Upgrade managers
+
+- AI Agent Prompt for TJ Codely / Seele AI / Unity Agent
+
+- GitHub Actions Cloud Build + Android (ARM64 APK/AAB) & Windows x64 guide
+
+==============================================================================
+
+------------------------------------------------------------------------------
+
+1. PROJECT GOALS & FULL FEATURE LIST
+
+------------------------------------------------------------------------------
+
+1.1 ARCHITECTURE
+
+- Single unified game, single unified Lobby, single unified Battlefield.
+
+- Main Castle + up to 6 Camps outside the Castle.
+
+- No separate theater tabs; all weapons coexist in one battlefield.
+
+
+
+1.2 UNIT SELECTION, TYPED COUNT & MOVEMENT (NEW SYSTEM)
+
+- Player can click/tap directly on a soldier/weapon/camp to select it.
+
+- Player can filter target family: ALL, Archer, Knight, Catapult, Missile,
+
+Air Defense (via clicking unit or UI filter buttons).
+
+- Player can type the exact desired number (e.g., 5) using PC keyboard
+
+TextField OR on-screen numeric keypad (0-9, Clear, Backspace) for Android.
+
+- Right-click / tap ground (or press COMMAND button) sends EXACTLY N
+
+matching available units from active camps:
+
+* Soldiers (Knight/Archer) physically march from Camp to target point
+
+with procedural walk bobbing animation, glowing rainbow trail, and
+
+selection ring.
+
+* Upon reaching attack range/point, they play recoil/attack animation,
+
+fire their assigned rainbow projectile, then optionally return to camp.
+
+* Catapults/Missiles/Air Defense adjust turret/muzzle and fire exact N.
+
+- A second quick button "VOLLEY ALL" still fires all active camps at once.
+
+
+
+1.3 BALLISTICS & COMBAT
+
+- Archers/Knights : Parabolic curved arrows.
+
+- Catapults       : Heavy parabolic glowing rainbow stone with blast radius.
+
+- Missiles        : Fast projectile with glowing rainbow trail.
+
+- Air Defense     : Auto-tracks incoming enemy missiles, locks, and launches
+
+interceptors based on difficulty accuracy.
+
+- Enemy AI        : Spawns incoming missiles toward Castle; difficulty scales
+
+frequency, speed, aggression, accuracy, economy multipliers.
+
+
+
+1.4 RESOURCES & SUPPLY ECONOMY (BALANCED)
+
+- Resources: Food, Fuel, Ammo, Gold.
+
+- Food/Fuel consumed by units over time; shortage weakens volley & slows
+
+cooldowns (no hard-lock).
+
+- Ammo consumed by Air Defense interception.
+
+- Gold earned passively and spent on:
+
+* Upgrade Archers / Catapults / Missiles / Air Defense
+
+* Train Knight (Soldier Training)
+
+* Build New Camp (up to 6)
+
+
+
+1.5 VISUAL STYLE — PRISM STEEL + MYTHIC RAINBOW
+
+- Dark metallic/stone base + bright flowing rainbow emission per family:
+
+Archer (Cyan-Blue), Knight (Purple), Catapult (Orange-Gold),
+
+Missile (Red), Air Defense (Green-Cyan).
+
+- Random hue jitter & trail style randomizer so nothing repeats identically.
+
+- Procedural motion: breathing, walk bobbing, weapon recoil, armor shimmer,
+
+cape wave, radar sweep, torch Perlin flicker.
+
+- Multi-layer explosions (core, fire, sparks, ring, debris, light, decal),
+
+camera shake, hit-stop, zoom punch, color dance, combined strike flash.
+
+
+
+1.6 CONTROLS & UI
+
+- Touch-first Android (tap to select, big buttons, numeric keypad, pinch zoom)
+
++ PC parity (LMB select / RMB command volley, WASD pan, wheel zoom, keyboard
+
+numeric input).
+
+- UI hit-testing prevents click-through to ground.
+
+- Touch guard avoids double firing with mouse emulation.
+
+
+
+1.7 EXPORT
+
+- Unity 6 URP 3D.
+
+- Android: IL2CPP, ARM64, Vulkan + OpenGLES3 fallback, min API 24, APK/AAB.
+
+- Windows: x64 Standalone EXE.
+
+- Icons configured; GitHub Actions cloud build included.
+
+------------------------------------------------------------------------------
+
+2. COMPLETE UNITY FILE STRUCTURE
+
+------------------------------------------------------------------------------
+
+Assets/
+
+├── Scenes/
+
+│   └── Main.unity
+
+├── Scripts/
+
+│   ├── CastleRainbowAllInOne.cs
+
+│   └── VFX/
+
+│       ├── TorchFire.cs
+
+│       ├── MythicBodyMotion.cs
+
+│       ├── ArmorShimmer.cs
+
+│       ├── CapeWave.cs
+
+│       ├── RadarSweep.cs
+
+│       ├── TrailStyleRandomizer.cs
+
+│       ├── MythicVisualController.cs
+
+│       ├── MultiLayerExplosion.cs
+
+│       ├── RainbowDecal.cs
+
+│       ├── PrecisionBallistics.cs
+
+│       ├── ColorDance.cs
+
+│       ├── JuiceManager.cs
+
+│       ├── AmbientDust.cs
+
+│       ├── CombinedStrikeFX.cs
+
+│       ├── SupplyManager.cs
+
+│       └── UpgradeManager.cs
+
+└── Shaders/
+
+├── RainbowFlow.shader
+
+├── RainbowPattern.shader
+
+└── Rainbow.shader
+
+.github/
+
+└── workflows/
+
+└── build.yml
+
+==============================================================================
+
+3. PRIMARY GAME CONTROLLER (UPGRADED WITH UNIT SELECTION, TYPED COUNT, MARCH)
+
+File: Assets/Scripts/CastleRainbowAllInOne.cs
+
+==============================================================================
+
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class CastleRainbowAllInOne : MonoBehaviour
+{
+public enum GameMode { SinglePlayer, FriendlyOnly, FriendsWithBots }
+public enum Difficulty { Easy, Normal, Hard, Hardcore }
+public enum UnitState { Idle, Marching, Firing, Returning }
+
+GameMode mode = GameMode.SinglePlayer;    
+Difficulty diff = Difficulty.Normal;    
+int botCount = 1;    
+bool started = false;    
+  
+// Resources    
+float food = 300f, fuel = 300f, ammo = 200f;    
+int gold = 500;    
+float foodProd = 3.0f, fuelProd = 2.5f, ammoProd = 1.5f;    
+  
+// Camera & UI    
+Camera cam;    
+Transform castle;    
+Vector3 camBasePos;    
+float camZoom = 18f;    
+float uiScale = 1f;    
+int guiW = 1280, guiH = 720;    
+  
+// Selection & typed count state    
+string weaponFilter = "ALL"; // ALL, Archer, Knight, Catapult, Missile, Defense    
+string countInputText = "1";    
+bool showKeypad = false;    
+Unit selectedIndividual = null;    
+  
+public class Camp    
+{    
+    public Vector3 pos;    
+    public int level = 0;    
+    public GameObject root;    
+    public List<Unit> units = new List<Unit>();    
+    public bool selected = true;    
+}    
+  
+public class Unit    
+{    
+    public string type;    
+    public Camp camp;    
+    public GameObject go;    
+    public Transform body;    
+    public Transform weapon;    
+    public Transform muzzle;    
+    public GameObject selectionRing;    
+  
+    public float cooldown = 0f;    
+    public float range = 35f;    
+    public int level = 0;    
+    public Color baseColor;    
+    public bool isDefense;    
+    public float hueOffset;    
+    public float hueSpeed;    
+    public float breathPhase;    
+    public Vector3 baseScale;    
+    public Vector3 homePos;    
+    public Quaternion baseWeaponRot;    
+  
+    // Movement & animation state    
+    public UnitState state = UnitState.Idle;    
+    public Vector3 moveTarget;    
+    public Vector3 fireTarget;    
+    public float moveSpeed = 6.5f;    
+    public float walkPhase = 0f;    
+    public float recoilTimer = 0f;    
+    public bool isExplicitlySelected = false;    
+    public bool dispatchBusy = false;    
+}    
+  
+public class Projectile    
+{    
+    public GameObject go;    
+    public Vector3 start, target;    
+    public float arc, time, elapsed;    
+    public float damage;    
+    public bool isInterceptor;    
+    public bool isMissile;    
+    public bool isCatapult;    
+    public Color color;    
+    public Unit owner;    
+}    
+  
+public class EnemyMissile    
+{    
+    public GameObject go;    
+    public Vector3 target;    
+    public float speed = 8f;    
+    public float hp = 30f;    
+    public Color color = Color.red;    
+}    
+  
+List<Camp> camps = new List<Camp>();    
+List<Unit> allUnits = new List<Unit>();    
+List<Projectile> projectiles = new List<Projectile>();    
+List<EnemyMissile> enemyMissiles = new List<EnemyMissile>();    
+  
+Vector3 targetPoint;    
+float markerTimer;    
+GameObject targetMarker;    
+float shakeTimer, shakeAmount;    
+float zoomPunchTimer;    
+float hitStopTimer;    
+float enemySpawnTimer;    
+string bannerText = "";    
+float bannerTimer = 0f;    
+int combo = 0;    
+float comboTimer = 0f;    
+  
+void Awake()    
+{    
+    Application.targetFrameRate = 60;    
+    Screen.sleepTimeout = SleepTimeout.NeverSleep;    
+}    
+  
+void Start()    
+{    
+    BuildWorld();    
+    BuildCastleAndCamps();    
+    camBasePos = cam.transform.position;    
+}    
+  
+// ================== UI SCALE & HIT TESTING ==================    
+void RefreshUIScale()    
+{    
+    uiScale = Mathf.Clamp(Screen.width / 1280f, 0.75f, 1.5f);    
+    guiW = Mathf.RoundToInt(Screen.width / uiScale);    
+    guiH = Mathf.RoundToInt(Screen.height / uiScale);    
+}    
+  
+Vector2 GuiPos(Vector2 screenPos)    
+{    
+    return new Vector2(screenPos.x / uiScale, (Screen.height - screenPos.y) / uiScale);    
+}    
+  
+bool IsPointerOverUI(Vector2 screenPos)    
+{    
+    Vector2 gp = GuiPos(screenPos);    
+    if (!started)    
+        return new Rect(guiW * 0.5f - 260, guiH * 0.5f - 250, 520, 500).Contains(gp);    
+    if (new Rect(12, 12, 340, 185).Contains(gp)) return true;    
+    if (new Rect(guiW - 240, 12, 228, 420).Contains(gp)) return true;    
+    if (new Rect(12, guiH - 175, 360, 165).Contains(gp)) return true;    
+    if (new Rect(guiW - 250, guiH - 290, 238, 280).Contains(gp)) return true;    
+    return false;    
+}    
+  
+// ================== WORLD & MATERIAL HELPERS ==================    
+Shader GetLitShader()    
+{    
+    Shader s = Shader.Find("Universal Render Pipeline/Lit");    
+    if (s == null) s = Shader.Find("Standard");    
+    return s;    
+}    
+  
+void SetColor(GameObject go, Color c, float emit = 1.8f)    
+{    
+    if (go == null) return;    
+    var r = go.GetComponent<Renderer>();    
+    if (r != null)    
+    {    
+        var m = r.material;    
+        m.color = c;    
+        if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", c);    
+        if (m.HasProperty("_EmissionColor"))    
+        {    
+            m.EnableKeyword("_EMISSION");    
+            m.SetColor("_EmissionColor", c * emit);    
+        }    
+    }    
+}    
+  
+TrailRenderer AddTrail(GameObject go, Color c, float width = 0.14f, float time = 0.5f)    
+{    
+    TrailRenderer tr = go.AddComponent<TrailRenderer>();    
+    tr.time = time;    
+    tr.widthMultiplier = width;    
+    tr.startColor = c;    
+    tr.endColor = new Color(c.r, c.g, c.b, 0f);    
+    Shader sh = Shader.Find("Sprites/Default");    
+    if (sh == null) sh = Shader.Find("Universal Render Pipeline/Particles/Unlit");    
+    if (sh != null) tr.material = new Material(sh);    
+    tr.minVertexDistance = 0.05f;    
+    return tr;    
+}    
+  
+void BuildWorld()    
+{    
+    RenderSettings.ambientLight = new Color(0.3f, 0.35f, 0.45f);    
+  
+    GameObject ground = GameObject.CreatePrimitive(PrimitiveType.Plane);    
+    ground.name = "Ground";    
+    ground.transform.localScale = new Vector3(15, 1, 15);    
+    SetColor(ground, new Color(0.16f, 0.22f, 0.18f), 0.1f);    
+  
+    GameObject sun = new GameObject("Sun");    
+    Light l = sun.AddComponent<Light>();    
+    l.type = LightType.Directional;    
+    l.intensity = 1.3f;    
+    l.color = new Color(1f, 0.92f, 0.78f);    
+    sun.transform.rotation = Quaternion.Euler(45, -30, 0);    
+  
+    GameObject camGo = new GameObject("Main Camera");    
+    camGo.tag = "MainCamera";    
+    cam = camGo.AddComponent<Camera>();    
+    camGo.AddComponent<AudioListener>();    
+    cam.fieldOfView = 48f;    
+    cam.backgroundColor = new Color(0.04f, 0.06f, 0.12f);    
+    camGo.transform.position = new Vector3(0, 18, -18);    
+    camGo.transform.rotation = Quaternion.Euler(32, 0, 0);    
+}    
+  
+void BuildCastleAndCamps()    
+{    
+    GameObject c = GameObject.CreatePrimitive(PrimitiveType.Cube);    
+    c.name = "MainCastle";    
+    c.transform.position = new Vector3(0, 2f, -6f);    
+    c.transform.localScale = new Vector3(8f, 4f, 5f);    
+    castle = c.transform;    
+    SetColor(c, new Color(0.35f, 0.38f, 0.55f), 0.5f);    
+  
+    for (int i = -1; i <= 1; i += 2)    
+    {    
+        GameObject t = GameObject.CreatePrimitive(PrimitiveType.Sphere);    
+        t.transform.position = new Vector3(i * 3.5f, 4.5f, -6f);    
+        t.transform.localScale = Vector3.one * 0.4f;    
+        SetColor(t, new Color(1f, 0.55f, 0.1f), 3f);    
+        Light tl = t.AddComponent<Light>();    
+        tl.type = LightType.Point;    
+        tl.range = 8f;    
+        tl.intensity = 2.5f;    
+        tl.color = Color.yellow;    
+    }    
+  
+    Vector3[] campPositions = {    
+        new Vector3(-8f, 0.4f, 2f),    
+        new Vector3(8f, 0.4f, 2f),    
+        new Vector3(0f, 0.4f, 8f)    
+    };    
+    for (int i = 0; i < campPositions.Length; i++) CreateCamp(campPositions[i], i);    
+}    
+  
+void CreateCamp(Vector3 pos, int index)    
+{    
+    Camp camp = new Camp { pos = pos };    
+    GameObject root = GameObject.CreatePrimitive(PrimitiveType.Cylinder);    
+    root.name = "Camp_" + index;    
+    root.transform.position = pos;    
+    root.transform.localScale = new Vector3(2.8f, 0.25f, 2.8f);    
+    SetColor(root, new Color(0.25f, 0.3f, 0.4f), 0.3f);    
+    camp.root = root;    
+  
+    float[] angles = { -60f, 0f, 60f, 120f, 180f };    
+    string[] types = { "Archer", "Archer", "Catapult", "Missile", "Knight" };    
+  
+    for (int u = 0; u < types.Length; u++)    
+    {    
+        float rad = angles[u] * Mathf.Deg2Rad;    
+        Vector3 offset = new Vector3(Mathf.Cos(rad), 0, Mathf.Sin(rad)) * 1.3f;    
+        Unit unit = SpawnUnit(types[u], pos + offset + Vector3.up * 0.8f, camp, false);    
+        camp.units.Add(unit);    
+    }    
+    Vector3 defOff = new Vector3(0, 0, -1.4f);    
+    Unit def = SpawnUnit("Defense", pos + defOff + Vector3.up * 0.8f, camp, true);    
+    camp.units.Add(def);    
+  
+    camps.Add(camp);    
+}    
+  
+Unit SpawnUnit(string type, Vector3 pos, Camp camp, bool isDefense)    
+{    
+    GameObject go = GameObject.CreatePrimitive(PrimitiveType.Capsule);    
+    go.name = type;    
+    go.transform.position = pos;    
+    var col = go.GetComponent<Collider>();    
+    if (col != null) col.enabled = true;    
+  
+    float bodyScaleXZ = 0.5f, bodyScaleY = 0.85f;    
+    if (type == "Catapult") { bodyScaleXZ = 1.0f; bodyScaleY = 0.55f; }    
+    else if (type == "Defense") { bodyScaleXZ = 0.75f; bodyScaleY = 0.55f; }    
+    else if (type == "Missile") { bodyScaleXZ = 0.45f; bodyScaleY = 0.85f; }    
+    else if (type == "Knight") { bodyScaleXZ = 0.55f; bodyScaleY = 0.95f; }    
+    go.transform.localScale = new Vector3(bodyScaleXZ, bodyScaleY, bodyScaleXZ);    
+  
+    Color colBase;    
+    float hueOff, hueSpd;    
+    switch (type)    
+    {    
+        case "Archer":   colBase = new Color(0.2f, 0.85f, 1f);  hueOff = 0.52f; hueSpd = 2.4f; break;    
+        case "Knight":   colBase = new Color(0.75f, 0.3f, 1f);  hueOff = 0.78f; hueSpd = 0.8f; break;    
+        case "Catapult": colBase = new Color(1f, 0.5f, 0.1f);   hueOff = 0.06f; hueSpd = 0.6f; break;    
+        case "Missile":  colBase = new Color(1f, 0.2f, 0.2f);   hueOff = 0.0f;  hueSpd = 3.2f; break;    
+        case "Defense":  colBase = new Color(0.2f, 1f, 0.75f);  hueOff = 0.42f; hueSpd = 1.2f; break;    
+        default:         colBase = Color.white; hueOff = 0f; hueSpd = 1f; break;    
+    }    
+    hueOff += Random.Range(-0.06f, 0.06f);    
+    SetColor(go, colBase, 1.4f);    
+  
+    // Visual weapon/turret child for recoil & aiming    
+    GameObject weaponGo = GameObject.CreatePrimitive(PrimitiveType.Cube);    
+    weaponGo.name = "Weapon";    
+    weaponGo.transform.SetParent(go.transform, false);    
+    weaponGo.transform.localPosition = new Vector3(0, 0.35f, 0.35f);    
+    weaponGo.transform.localScale = type == "Catapult"    
+        ? new Vector3(0.7f, 0.25f, 1.1f)    
+        : type == "Defense"    
+        ? new Vector3(0.55f, 0.2f, 0.75f)    
+        : new Vector3(0.16f, 0.16f, 0.85f);    
+    SetColor(weaponGo, colBase * 0.9f, 2.0f);    
+    var weaponCol = weaponGo.GetComponent<Collider>();    
+    if (weaponCol != null) weaponCol.enabled = false;    
+  
+    // Selection ring (hidden by default)    
+    GameObject ring = GameObject.CreatePrimitive(PrimitiveType.Cylinder);    
+    ring.name = "SelectionRing";    
+    ring.transform.SetParent(go.transform, false);    
+    ring.transform.localPosition = new Vector3(0, -0.85f, 0);    
+    ring.transform.localScale = new Vector3(1.8f, 0.03f, 1.8f);    
+    var ringCol = ring.GetComponent<Collider>();    
+    if (ringCol != null) ringCol.enabled = false;    
+    SetColor(ring, Color.yellow, 3f);    
+    ring.SetActive(false);    
+  
+    AddTrail(go, colBase, type == "Catapult" ? 0.25f : 0.1f, 0.4f);    
+  
+    Light gl = go.AddComponent<Light>();    
+    gl.type = LightType.Point;    
+    gl.range = type == "Catapult" ? 6f : 4f;    
+    gl.intensity = 1.5f;    
+    gl.color = colBase;    
+  
+    Transform muzzle = new GameObject("Muzzle").transform;    
+    muzzle.SetParent(weaponGo.transform, false);    
+    muzzle.localPosition = new Vector3(0, 0f, 0.55f);    
+  
+    Unit u = new Unit    
+    {    
+        type = type,    
+        camp = camp,    
+        go = go,    
+        body = go.transform,    
+        weapon = weaponGo.transform,    
+        muzzle = muzzle,    
+        selectionRing = ring,    
+        cooldown = 0f,    
+        range = type == "Missile" ? 70f : type == "Catapult" ? 50f : 38f,    
+        baseColor = colBase,    
+        isDefense = isDefense,    
+        hueOffset = hueOff,    
+        hueSpeed = hueSpd,    
+        breathPhase = Random.Range(0f, 10f),    
+        baseScale = go.transform.localScale,    
+        homePos = pos,    
+        baseWeaponRot = weaponGo.transform.localRotation    
+    };    
+    allUnits.Add(u);    
+    return u;    
+}    
+  
+// ================== DIFFICULTY ==================    
+float ConsumeMul()    
+{    
+    switch (diff)    
+    {    
+        case Difficulty.Easy: return 0.7f;    
+        case Difficulty.Hard: return 1.3f;    
+        case Difficulty.Hardcore: return 1.6f;    
+        default: return 1f;    
+    }    
+}    
+  
+float ProdMul()    
+{    
+    switch (diff)    
+    {    
+        case Difficulty.Easy: return 1.4f;    
+        case Difficulty.Hard: return 0.85f;    
+        case Difficulty.Hardcore: return 0.65f;    
+        default: return 1f;    
+    }    
+}    
+  
+float BotAggro()    
+{    
+    switch (diff)    
+    {    
+        case Difficulty.Easy: return 0.5f;    
+        case Difficulty.Hard: return 1.5f;    
+        case Difficulty.Hardcore: return 2.2f;    
+        default: return 1f;    
+    }    
+}    
+  
+float DefenseAccuracy()    
+{    
+    switch (diff)    
+    {    
+        case Difficulty.Easy: return 0.55f;    
+        case Difficulty.Hard: return 0.88f;    
+        case Difficulty.Hardcore: return 0.98f;    
+        default: return 0.75f;    
+    }    
+}    
+  
+// ================== MAIN LOOP ==================    
+void Update()    
+{    
+    RefreshUIScale();    
+  
+    if (hitStopTimer > 0f)    
+    {    
+        hitStopTimer -= Time.unscaledDeltaTime;    
+        Time.timeScale = hitStopTimer > 0f ? 0.15f : 1f;    
+        return;    
+    }    
+    Time.timeScale = 1f;    
+    if (!started) return;    
+  
+    float dt = Time.deltaTime;    
+    UpdateResources(dt);    
+    UpdateCamera(dt);    
+    UpdateUnits(dt);    
+    UpdateProjectiles(dt);    
+    UpdateEnemyMissiles(dt);    
+    UpdateTargetMarker(dt);    
+    UpdateInput();    
+    UpdateEnemyAI(dt);    
+    UpdateBannersAndCombo(dt);    
+}    
+  
+void UpdateResources(float dt)    
+{    
+    float cm = ConsumeMul(), pm = ProdMul();    
+    float foodNeed = 0f, fuelNeed = 0f, ammoNeed = 0f;    
+  
+    foreach (var u in allUnits)    
+    {    
+        if (u.type == "Archer" || u.type == "Knight") foodNeed += 0.08f;    
+        if (u.type == "Catapult" || u.type == "Missile") { foodNeed += 0.05f; fuelNeed += 0.08f; }    
+        if (u.type == "Defense") { foodNeed += 0.06f; fuelNeed += 0.04f; ammoNeed += 0.05f; }    
+    }    
+  
+    food = Mathf.Clamp(food + (foodProd * pm - foodNeed * cm) * dt, 0f, 2000f);    
+    fuel = Mathf.Clamp(fuel + (fuelProd * pm - fuelNeed * cm) * dt, 0f, 2000f);    
+    ammo = Mathf.Clamp(ammo + (ammoProd * pm - ammoNeed * cm) * dt, 0f, 2000f);    
+  
+    if (Random.value < dt * 2.5f) gold += 1;    
+}    
+  
+void UpdateCamera(float dt)    
+{    
+    float h = Input.GetAxis("Horizontal");    
+    float v = Input.GetAxis("Vertical");    
+    if (Mathf.Abs(h) > 0.01f || Mathf.Abs(v) > 0.01f)    
+        cam.transform.position += new Vector3(h, 0, v) * 12f * dt;    
+  
+    float scroll = Input.mouseScrollDelta.y;    
+    if (Mathf.Abs(scroll) > 0.01f) camZoom = Mathf.Clamp(camZoom - scroll * 2f, 10f, 30f);    
+  
+    if (Input.touchCount == 2)    
+    {    
+        Touch t1 = Input.GetTouch(0), t2 = Input.GetTouch(1);    
+        Vector2 p1 = t1.position - t1.deltaPosition;    
+        Vector2 p2 = t2.position - t2.deltaPosition;    
+        float prev = (p1 - p2).magnitude;    
+        float cur = (t1.position - t2.position).magnitude;    
+        camZoom = Mathf.Clamp(camZoom - (cur - prev) * 0.02f, 10f, 30f);    
+    }    
+  
+    float punch = 0f;    
+    if (zoomPunchTimer > 0f)    
+    {    
+        zoomPunchTimer -= dt;    
+        punch = Mathf.Sin(Mathf.Clamp01(zoomPunchTimer / 0.2f) * Mathf.PI) * 4f;    
+    }    
+    cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, 48f + (camZoom - 18f) * 0.8f - punch, dt * 6f);    
+  
+    Vector3 offset = Vector3.zero;    
+    if (shakeTimer > 0f)    
+    {    
+        shakeTimer -= dt;    
+        float k = Mathf.Clamp01(shakeTimer / 0.2f);    
+        offset = (Vector3)Random.insideUnitCircle * shakeAmount * k;    
+    }    
+    cam.transform.position = camBasePos + offset;    
+}    
+  
+// ================== UNITS UPDATE (FLOWING HUE, BREATHING, MARCHING, RECOIL) ==================    
+void UpdateUnits(float dt)    
+{    
+    foreach (var u in allUnits)    
+    {    
+        if (u == null || u.go == null) continue;    
+        if (u.cooldown > 0f) u.cooldown -= dt;    
+  
+        // Rainbow hue flow    
+        float hue = Mathf.Repeat(Time.time * u.hueSpeed + u.hueOffset, 1f);    
+        Color hc = Color.HSVToRGB(hue, 1f, 1f);    
+        Color mix = Color.Lerp(u.baseColor, hc, 0.65f);    
+        SetColor(u.go, mix, 1.6f + u.level * 0.4f);    
+  
+        var gl = u.go.GetComponent<Light>();    
+        if (gl != null) gl.color = mix;    
+  
+        // Selection ring feedback    
+        bool showRing = u.isExplicitlySelected ||    
+            (u.dispatchBusy && (weaponFilter == "ALL" || weaponFilter == u.type));    
+        if (u.selectionRing != null)    
+        {    
+            u.selectionRing.SetActive(u.isExplicitlySelected || u.dispatchBusy);    
+            if (u.selectionRing.activeSelf)    
+            {    
+                u.selectionRing.transform.Rotate(0, 180f * dt, 0);    
+                SetColor(u.selectionRing, u.isExplicitlySelected ? Color.yellow : hc, 3f);    
+            }    
+        }    
+  
+        // State machine: Marching -> Firing -> Returning    
+        if (u.state == UnitState.Marching)    
+        {    
+            Vector3 toTarget = u.moveTarget - u.go.transform.position;    
+            toTarget.y = 0f;    
+            float dist = toTarget.magnitude;    
+  
+            if (dist <= 1.2f)    
+            {    
+                u.state = UnitState.Firing;    
+                u.go.transform.position = u.moveTarget;    
+            }    
+            else    
+            {    
+                Vector3 dir = toTarget.normalized;    
+                u.go.transform.position += dir * u.moveSpeed * dt;    
+                u.go.transform.rotation = Quaternion.LookRotation(dir);    
+  
+                // Procedural walk bob + tilt    
+                u.walkPhase += dt * 12f;    
+                float bob = Mathf.Abs(Mathf.Sin(u.walkPhase)) * 0.22f;    
+                float tilt = Mathf.Sin(u.walkPhase) * 6f;    
+                u.body.localPosition = new Vector3(0, bob, 0);    
+                u.body.localRotation = Quaternion.Euler(tilt, 0, -tilt * 0.5f);    
+            }    
+        }    
+        else if (u.state == UnitState.Firing)    
+        {    
+            // Aim weapon at target    
+            Vector3 aimDir = u.fireTarget - u.go.transform.position;    
+            aimDir.y = 0f;    
+            if (aimDir.sqrMagnitude > 0.001f)    
+            {    
+                Quaternion look = Quaternion.LookRotation(aimDir.normalized);    
+                u.go.transform.rotation = Quaternion.Slerp(u.go.transform.rotation, look, dt * 8f);    
+            }    
+  
+            // Execute dispatch shot once ready    
+            if (u.dispatchBusy)    
+            {    
+                LaunchProjectile(u, u.fireTarget);    
+                u.dispatchBusy = false;    
+                u.recoilTimer = 0.25f;    
+                Shake(0.15f, 0.15f);    
+            }    
+  
+            if (u.recoilTimer <= 0f)    
+            {    
+                u.state = UnitState.Returning;    
+            }    
+        }    
+        else if (u.state == UnitState.Returning)    
+        {    
+            Vector3 toHome = u.homePos - u.go.transform.position;    
+            toHome.y = 0f;    
+            float dist = toHome.magnitude;    
+  
+            if (dist <= 0.4f)    
+            {    
+                u.go.transform.position = u.homePos;    
+                u.state = UnitState.Idle;    
+                u.body.localPosition = Vector3.zero;    
+                u.body.localRotation = Quaternion.identity;    
+            }    
+            else    
+            {    
+                Vector3 dir = toHome.normalized;    
+                u.go.transform.position += dir * u.moveSpeed * dt;    
+                u.go.transform.rotation = Quaternion.LookRotation(dir);    
+  
+                u.walkPhase += dt * 12f;    
+                float bob = Mathf.Abs(Mathf.Sin(u.walkPhase)) * 0.2f;    
+                u.body.localPosition = new Vector3(0, bob, 0);    
+                u.body.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(u.walkPhase) * 5f);    
+            }    
+        }    
+        else // Idle    
+        {    
+            u.body.localPosition = Vector3.zero;    
+            u.body.localRotation = Quaternion.identity;    
+  
+            float breath = 1f + Mathf.Sin(Time.time * 2f + u.breathPhase) * 0.04f;    
+            u.go.transform.localScale = u.baseScale * breath;    
+  
+            if (u.isDefense) u.go.transform.Rotate(0, 60f * dt, 0);    
+        }    
+  
+        // Weapon recoil animation    
+        if (u.recoilTimer > 0f)    
+        {    
+            u.recoilTimer -= dt;    
+            float k = Mathf.Clamp01(u.recoilTimer / 0.25f);    
+            u.weapon.localPosition = new Vector3(0, 0.35f, 0.35f - k * 0.45f);    
+            u.weapon.localRotation = u.baseWeaponRot * Quaternion.Euler(-18f * k, 0, 0);    
+        }    
+        else    
+        {    
+            u.weapon.localPosition = new Vector3(0, 0.35f, 0.35f);    
+            u.weapon.localRotation = u.baseWeaponRot;    
+        }    
+    }    
+}    
+  
+// ================== INPUT: SELECT UNIT OR COMMAND DISPATCH ==================    
+void UpdateInput()    
+{    
+    // Mouse click or single touch    
+    bool pointerDown = false;    
+    Vector2 pointerPos = Vector2.zero;    
+  
+    if (Input.touchCount == 1 && Input.GetTouch(0).phase == TouchPhase.Began)    
+    {    
+        pointerPos = Input.GetTouch(0).position;    
+        if (!IsPointerOverUI(pointerPos)) pointerDown = true;    
+    }    
+    else if (Input.touchCount == 0 && Input.GetMouseButtonDown(0))    
+    {    
+        pointerPos = Input.mousePosition;    
+        if (!IsPointerOverUI(pointerPos)) pointerDown = true;    
+    }    
+  
+    // Right click on PC or long-command via RMB    
+    if (Input.touchCount == 0 && Input.GetMouseButtonDown(1) &&    
+        !IsPointerOverUI(Input.mousePosition))    
+    {    
+        Ray ray = cam.ScreenPointToRay(Input.mousePosition);    
+        if (Physics.Raycast(ray, out RaycastHit hit, 500f))    
+        {    
+            CommandMoveAndFire(hit.point);    
+        }    
+        return;    
+    }    
+  
+    if (!pointerDown) return;    
+  
+    Ray r = cam.ScreenPointToRay(pointerPos);    
+    if (Physics.Raycast(r, out RaycastHit h, 500f))    
+    {    
+        // 1) Check if clicked directly on a specific unit    
+        Unit clicked = FindUnitFromCollider(h.collider);    
+        if (clicked != null)    
+        {    
+            SelectIndividualUnit(clicked);    
+        }    
+        else    
+        {    
+            // 2) Clicked ground -> command selected filter/count to move & fire    
+            CommandMoveAndFire(h.point);    
+        }    
+    }    
+}    
+  
+Unit FindUnitFromCollider(Collider col)    
+{    
+    if (col == null) return null;    
+    foreach (var u in allUnits)    
+    {    
+        if (u.go != null && (col.gameObject == u.go || col.transform.IsChildOf(u.go.transform)))    
+            return u;    
+    }    
+    return null;    
+}    
+  
+void SelectIndividualUnit(Unit u)    
+{    
+    foreach (var other in allUnits)    
+    {    
+        other.isExplicitlySelected = false;    
+    }    
+    selectedIndividual = u;    
+    if (u != null)    
+    {    
+        u.isExplicitlySelected = true;    
+        weaponFilter = u.type;    
+        bannerText = $"SELECTED: {u.type} | TYPE COUNT & CLICK GROUND";    
+        bannerTimer = 1.5f;    
+    }    
+}    
+  
+int ParseDesiredCount()    
+{    
+    int n;    
+    if (int.TryParse(countInputText, out n))    
+        return Mathf.Clamp(n, 1, 99);    
+    return 1;    
+}    
+  
+// ================== DISPATCH EXACT N UNITS: MARCH + FIRE ==================    
+void CommandMoveAndFire(Vector3 aim)    
+{    
+    if (food <= 0.5f || fuel <= 0.5f)    
+    {    
+        bannerText = "⚠️ FOOD / FUEL EMPTY!";    
+        bannerTimer = 1.2f;    
+        return;    
+    }    
+  
+    int desired = ParseDesiredCount();    
+    int dispatched = 0;    
+  
+    // If a specific unit is selected, command it first    
+    if (selectedIndividual != null &&    
+        (weaponFilter == "ALL" || selectedIndividual.type == weaponFilter))    
+    {    
+        DispatchUnit(selectedIndividual, aim);    
+        dispatched++;    
+    }    
+  
+    // Dispatch remaining count matching filter from active camps    
+    foreach (var camp in camps)    
+    {    
+        if (camp == null || !camp.selected) continue;    
+  
+        foreach (var u in camp.units)    
+        {    
+            if (dispatched >= desired) break;    
+            if (u == null || u == selectedIndividual) continue;    
+            if (u.isDefense) continue;    
+            if (u.cooldown > 0f || u.state != UnitState.Idle) continue;    
+            if (weaponFilter != "ALL" && u.type != weaponFilter) continue;    
+  
+            DispatchUnit(u, aim);    
+            dispatched++;    
+        }    
+        if (dispatched >= desired) break;    
+    }    
+  
+    if (dispatched > 0)    
+    {    
+        food -= 1.0f * ConsumeMul() * dispatched;    
+        fuel -= 1.0f * ConsumeMul() * dispatched;    
+        ShowMarker(aim);    
+        JuiceManager.Instance?.ZoomPunch(3f, 0.18f);    
+        bannerText = $"DISPATCHED {dispatched} x {(weaponFilter == "ALL" ? "UNITS" : weaponFilter)}";    
+        bannerTimer = 1.4f;    
+    }    
+    else    
+    {    
+        bannerText = $"NO AVAILABLE {weaponFilter} UNITS!";    
+        bannerTimer = 1.2f;    
+    }    
+}    
+  
+void DispatchUnit(Unit u, Vector3 aim)    
+{    
+    if (u == null) return;    
+  
+    Vector3 dir = aim - u.homePos;    
+    dir.y = 0f;    
+    float dist = dir.magnitude;    
+  
+    // Soldiers march near target; artillery can stay at camp or shift slightly    
+    if (u.type == "Archer" || u.type == "Knight")    
+    {    
+        float stopDist = Mathf.Clamp(dist * 0.65f, 2.5f, 14f);    
+        u.moveTarget = u.homePos + (dist > 0.1f ? dir.normalized * stopDist : Vector3.zero);    
+        u.go.transform.position = u.homePos;    
+        u.fireTarget = aim;    
+        u.cooldown = u.type == "Catapult" ? 2.2f : u.type == "Missile" ? 2.8f : 1.2f;    
+        u.state = UnitState.Marching;    
+        u.dispatchBusy = true;    
+    }    
+    else    
+    {    
+        // Catapult / Missile / Defense fire directly with recoil animation    
+        u.fireTarget = aim;    
+        u.cooldown = u.type == "Catapult" ? 2.2f : u.type == "Missile" ? 2.8f : 1.2f;    
+        u.state = UnitState.Firing;    
+        u.dispatchBusy = true;    
+    }    
+}    
+  
+void ShowMarker(Vector3 pos)    
+{    
+    if (targetMarker != null) Destroy(targetMarker);    
+    targetMarker = GameObject.CreatePrimitive(PrimitiveType.Cylinder);    
+    targetMarker.transform.position = pos + Vector3.up * 0.05f;    
+    targetMarker.transform.localScale = new Vector3(2.5f, 0.03f, 2.5f);    
+    var col = targetMarker.GetComponent<Collider>();    
+    if (col != null) col.enabled = false;    
+    SetColor(targetMarker, Color.yellow, 2.5f);    
+    markerTimer = 1.2f;    
+}    
+  
+void UpdateTargetMarker(float dt)    
+{    
+    if (markerTimer > 0f)    
+    {    
+        markerTimer -= dt;    
+        if (targetMarker != null)    
+        {    
+            float hue = Mathf.Repeat(Time.time * 2f, 1f);    
+            SetColor(targetMarker, Color.HSVToRGB(hue, 1f, 1f), 2.5f);    
+            targetMarker.transform.Rotate(0, 120f * dt, 0);    
+        }    
+        if (markerTimer <= 0f && targetMarker != null)    
+        {    
+            Destroy(targetMarker);    
+            targetMarker = null;    
+        }    
+    }    
+}    
+  
+// ================== QUICK VOLLEY ALL CAMPS ==================    
+void FireVolleyFromCamps(Vector3 aim)    
+{    
+    if (food <= 0.5f || fuel <= 0.5f)    
+    {    
+        bannerText = "⚠️ FOOD / FUEL EMPTY!";    
+        bannerTimer = 1.2f;    
+        return;    
+    }    
+    int fired = 0;    
+    foreach (var camp in camps)    
+    {    
+        if (camp == null || !camp.selected) continue;    
+        foreach (var u in camp.units)    
+        {    
+            if (u.isDefense) continue;    
+            if (u.cooldown > 0f) continue;    
+  
+            float spread = u.type == "Catapult" ? 1.4f : 0.9f;    
+            spread = Mathf.Max(0.2f, spread - u.level * 0.25f);    
+            Vector2 off = Random.insideUnitCircle * spread;    
+            Vector3 land = aim + new Vector3(off.x, 0f, off.y);    
+  
+            LaunchProjectile(u, land);    
+            u.cooldown = u.type == "Catapult" ? 2.2f : u.type == "Missile" ? 2.8f : 1.1f;    
+            fired++;    
+        }    
+    }    
+    if (fired > 0)    
+    {    
+        food -= 1.5f * ConsumeMul();    
+        fuel -= 2.0f * ConsumeMul();    
+        Shake(0.25f, 0.25f);    
+        bannerText = "🌈 VOLLEY FROM " + fired + " UNITS!";    
+        bannerTimer = 1.2f;    
+    }    
+}    
+  
+void LaunchProjectile(Unit u, Vector3 target)    
+{    
+    GameObject p = GameObject.CreatePrimitive(u.type == "Catapult" ? PrimitiveType.Sphere : PrimitiveType.Cube);    
+    p.transform.position = u.muzzle.position;    
+    p.transform.localScale = u.type == "Catapult" ? Vector3.one * 0.5f : new Vector3(0.12f, 0.12f, 0.75f);    
+  
+    Color c = Color.HSVToRGB(Mathf.Repeat(Time.time * u.hueSpeed + u.hueOffset, 1f), 1f, 1f);    
+    SetColor(p, c, 2.5f);    
+    AddTrail(p, c, u.type == "Catapult" ? 0.4f : 0.16f, u.type == "Catapult" ? 0.9f : 0.5f);    
+  
+    Light gl = p.AddComponent<Light>();    
+    gl.type = LightType.Point;    
+    gl.range = 6f;    
+    gl.intensity = 3f;    
+    gl.color = c;    
+  
+    float dist = Vector3.Distance(u.muzzle.position, target);    
+    float flightTime = Mathf.Clamp(dist / (u.type == "Missile" ? 16f : 13f), 0.4f, 1.8f);    
+    float arc = u.type == "Missile"    
+        ? Mathf.Min(4f, dist * 0.15f)    
+        : Mathf.Clamp(dist * 0.35f + 4f, 5f, 16f);    
+  
+    projectiles.Add(new Projectile    
+    {    
+        go = p,    
+        start = u.muzzle.position,    
+        target = target,    
+        arc = arc,    
+        time = flightTime,    
+        elapsed = 0f,    
+        damage = 25f + u.level * 15f,    
+        isMissile = u.type == "Missile",    
+        isCatapult = u.type == "Catapult",    
+        color = c,    
+        owner = u    
+    });    
+}    
+  
+void UpdateProjectiles(float dt)    
+{    
+    for (int i = projectiles.Count - 1; i >= 0; i--)    
+    {    
+        Projectile pr = projectiles[i];    
+        if (pr.go == null) { projectiles.RemoveAt(i); continue; }    
+  
+        pr.elapsed += dt;    
+        float t = Mathf.Clamp01(pr.elapsed / pr.time);    
+        Vector3 flat = Vector3.Lerp(pr.start, pr.target, t);    
+        float h = Mathf.Sin(t * Mathf.PI) * pr.arc;    
+        Vector3 pos = flat + Vector3.up * h;    
+  
+        Vector3 dir = pos - pr.go.transform.position;    
+        if (dir.sqrMagnitude > 0.0001f) pr.go.transform.rotation = Quaternion.LookRotation(dir);    
+        pr.go.transform.position = pos;    
+  
+        var gl = pr.go.GetComponent<Light>();    
+        if (gl != null) gl.color = Color.HSVToRGB(Mathf.Repeat(Time.time * 3f, 1f), 1f, 1f);    
+  
+        if (t >= 1f)    
+        {    
+            StartCoroutine(ExplosionFX(pr.target, pr.color, pr.isCatapult));    
+            if (pr.isInterceptor)    
+            {    
+                for (int m = enemyMissiles.Count - 1; m >= 0; m--)    
+                {    
+                    if (enemyMissiles[m].go != null &&    
+                        Vector3.Distance(enemyMissiles[m].go.transform.position, pr.target) < 4f)    
+                    {    
+                        Destroy(enemyMissiles[m].go);    
+                        enemyMissiles.RemoveAt(m);    
+                        combo++;    
+                        comboTimer = 2.5f;    
+                        bannerText = "🛡️ INTERCEPTED! COMBO x" + combo;    
+                        bannerTimer = 1.0f;    
+                    }    
+                }    
+            }    
+            Destroy(pr.go);    
+            projectiles.RemoveAt(i);    
+        }    
+    }    
+}    
+  
+// ================== ENEMY AI & AIR DEFENSE ==================    
+void UpdateEnemyAI(float dt)    
+{    
+    if (mode == GameMode.FriendlyOnly) return;    
+    int activeBots = mode == GameMode.SinglePlayer ? Mathf.Max(1, botCount) : botCount;    
+    if (activeBots <= 0) return;    
+  
+    enemySpawnTimer -= dt;    
+    if (enemySpawnTimer <= 0f)    
+    {    
+        enemySpawnTimer = Mathf.Max(1.2f, 5f / BotAggro());    
+        SpawnEnemyMissile();    
+    }    
+  
+    foreach (var u in allUnits)    
+    {    
+        if (!u.isDefense || u.cooldown > 0f) continue;    
+  
+        EnemyMissile nearest = null;    
+        float best = u.range;    
+        foreach (var em in enemyMissiles)    
+        {    
+            if (em.go == null) continue;    
+            float d = Vector3.Distance(u.go.transform.position, em.go.transform.position);    
+            if (d < best) { best = d; nearest = em; }    
+        }    
+  
+        if (nearest != null && ammo > 0.5f)    
+        {    
+            u.cooldown = 1.4f;    
+            ammo -= 1f;    
+            LaunchInterceptor(u, nearest);    
+        }    
+    }    
+}    
+  
+void SpawnEnemyMissile()    
+{    
+    GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);    
+    go.name = "EnemyMissile";    
+    go.transform.position = new Vector3(Random.Range(-18f, 18f), 6f, 20f);    
+    go.transform.localScale = new Vector3(0.25f, 0.25f, 1.0f);    
+  
+    Color c = Color.HSVToRGB(Mathf.Repeat(Time.time * 3f, 1f), 1f, 1f);    
+    SetColor(go, c, 3f);    
+    AddTrail(go, c, 0.35f, 0.8f);    
+    Light gl = go.AddComponent<Light>();    
+    gl.type = LightType.Point;    
+    gl.range = 7f;    
+    gl.intensity = 3.5f;    
+    gl.color = c;    
+  
+    Vector3 target = castle != null ? castle.position + Vector3.up * 2f : Vector3.zero;    
+    enemyMissiles.Add(new EnemyMissile    
+    {    
+        go = go,    
+        target = target,    
+        speed = 7f + BotAggro() * 2f,    
+        hp = 25f    
+    });    
+}    
+  
+void UpdateEnemyMissiles(float dt)    
+{    
+    for (int i = enemyMissiles.Count - 1; i >= 0; i--)    
+    {    
+        EnemyMissile em = enemyMissiles[i];    
+        if (em.go == null) { enemyMissiles.RemoveAt(i); continue; }    
+        Vector3 dir = em.target - em.go.transform.position;    
+        if (dir.magnitude < 1.2f)    
+        {    
+            StartCoroutine(ExplosionFX(em.target, em.color, true));    
+            Destroy(em.go);    
+            enemyMissiles.RemoveAt(i);    
+            food = Mathf.Max(0, food - 25f);    
+            fuel = Mathf.Max(0, fuel - 20f);    
+            Shake(0.35f, 0.5f);    
+            hitStopTimer = 0.06f;    
+            bannerText = "💥 CASTLE HIT!";    
+            bannerTimer = 1.2f;    
+            continue;    
+        }    
+        em.go.transform.position += dir.normalized * em.speed * dt;    
+        em.go.transform.rotation = Quaternion.LookRotation(dir);    
+        SetColor(em.go, Color.HSVToRGB(Mathf.Repeat(Time.time * 3f, 1f), 1f, 1f), 3f);    
+    }    
+}    
+  
+void LaunchInterceptor(Unit defense, EnemyMissile target)    
+{    
+    GameObject p = GameObject.CreatePrimitive(PrimitiveType.Cube);    
+    p.transform.position = defense.muzzle.position;    
+    p.transform.localScale = new Vector3(0.12f, 0.12f, 0.6f);    
+  
+    Color c = new Color(0.2f, 1f, 0.75f);    
+    SetColor(p, c, 3f);    
+    AddTrail(p, c, 0.2f, 0.5f);    
+    Light gl = p.AddComponent<Light>();    
+    gl.type = LightType.Point;    
+    gl.range = 5f;    
+    gl.intensity = 2.5f;    
+    gl.color = c;    
+  
+    Vector3 aim = target.go.transform.position;    
+    if (Random.value > DefenseAccuracy())    
+        aim += new Vector3(Random.Range(-3f, 3f), Random.Range(-2f, 2f), Random.Range(-3f, 3f));    
+  
+    float dist = Vector3.Distance(p.transform.position, aim);    
+    projectiles.Add(new Projectile    
+    {    
+        go = p,    
+        start = p.transform.position,    
+        target = aim,    
+        arc = 2f,    
+        time = Mathf.Clamp(dist / 20f, 0.3f, 1.2f),    
+        elapsed = 0f,    
+        damage = 50f,    
+        isInterceptor = true,    
+        color = c,    
+        owner = defense    
+    });    
+}    
+  
+// ================== EXPLOSION & JUICE ==================    
+IEnumerator ExplosionFX(Vector3 pos, Color c, bool big)    
+{    
+    int layers = big ? 3 : 2;    
+    for (int l = 0; l < layers; l++)    
+    {    
+        GameObject boom = GameObject.CreatePrimitive(PrimitiveType.Sphere);    
+        boom.transform.position = pos + Vector3.up * 0.4f + (Vector3)Random.insideUnitCircle * 0.5f;    
+        boom.transform.localScale = Vector3.one * 0.3f;    
+        var col = boom.GetComponent<Collider>();    
+        if (col != null) col.enabled = false;    
+  
+        Color hc = Color.HSVToRGB(Mathf.Repeat(c.r + Time.time * 2f + l * 0.3f, 1f), 1f, 1f);    
+        SetColor(boom, hc, 3.5f);    
+  
+        Light fl = boom.AddComponent<Light>();    
+        fl.type = LightType.Point;    
+        fl.range = big ? 12f : 7f;    
+        fl.intensity = big ? 12f : 6f;    
+        fl.color = hc;    
+  
+        StartCoroutine(ExpandBoom(boom, fl, big ? 0.5f : 0.35f, big ? 4.5f : 2.5f, big ? 12f : 6f));    
+        if (l < layers - 1) yield return new WaitForSeconds(0.04f);    
+    }    
+  
+    if (big)    
+    {    
+        zoomPunchTimer = 0.18f;    
+        Shake(0.3f, 0.45f);    
+        hitStopTimer = 0.05f;    
+    }    
+}    
+  
+IEnumerator ExpandBoom(GameObject boom, Light fl, float dur, float maxScale, float maxLight)    
+{    
+    float t = 0f;    
+    while (t < dur && boom != null)    
+    {    
+        t += Time.deltaTime;    
+        float k = t / dur;    
+        boom.transform.localScale = Vector3.one * Mathf.Lerp(0.3f, maxScale, k);    
+        if (fl != null) fl.intensity = Mathf.Lerp(maxLight, 0f, k);    
+        yield return null;    
+    }    
+    if (boom != null) Destroy(boom);    
+}    
+  
+void Shake(float dur, float amt)    
+{    
+    shakeTimer = Mathf.Max(shakeTimer, dur);    
+    shakeAmount = Mathf.Max(shakeAmount, amt);    
+}    
+  
+void UpdateBannersAndCombo(float dt)    
+{    
+    if (bannerTimer > 0f) bannerTimer -= dt;    
+    if (comboTimer > 0f)    
+    {    
+        comboTimer -= dt;    
+        if (comboTimer <= 0f) combo = 0;    
+    }    
+}    
+  
+// ================== UI: LOBBY, UNIT FILTER, TYPED COUNT, NUMERIC KEYPAD ==================    
+void OnGUI()    
+{    
+    GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(uiScale, uiScale, 1f));    
+    int W = guiW, H = guiH;    
+  
+    GUIStyle title = new GUIStyle(GUI.skin.label) { fontSize = 32, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };    
+    GUIStyle btn = new GUIStyle(GUI.skin.button) { fontSize = 15, fontStyle = FontStyle.Bold };    
+    GUIStyle small = new GUIStyle(GUI.skin.label) { fontSize = 14 };    
+    GUIStyle box = new GUIStyle(GUI.skin.box) { fontSize = 15 };    
+  
+    if (!started)    
+    {    
+        GUI.Box(new Rect(W * 0.5f - 260, H * 0.5f - 250, 520, 500), "");    
+        GUI.Label(new Rect(W * 0.5f - 250, H * 0.5f - 235, 500, 50), "CASTLE RAINBOW", title);    
+  
+        GUI.Label(new Rect(W * 0.5f - 230, H * 0.5f - 170, 460, 24), "1) Game Mode:", small);    
+        if (GUI.Button(new Rect(W * 0.5f - 230, H * 0.5f - 140, 145, 38), "Single Player", btn)) mode = GameMode.SinglePlayer;    
+        if (GUI.Button(new Rect(W * 0.5f - 78,  H * 0.5f - 140, 145, 38), "Friendly Only", btn)) mode = GameMode.FriendlyOnly;    
+        if (GUI.Button(new Rect(W * 0.5f + 74,  H * 0.5f - 140, 156, 38), "Friends+Bots", btn)) mode = GameMode.FriendsWithBots;    
+  
+        if (mode != GameMode.FriendlyOnly)    
+        {    
+            GUI.Label(new Rect(W * 0.5f - 230, H * 0.5f - 92, 460, 24), $"Bots: {Mathf.Max(mode == GameMode.SinglePlayer ? 1 : 0, botCount)}", small);    
+            if (GUI.Button(new Rect(W * 0.5f - 230, H * 0.5f - 65, 80, 32), "- Bot", btn)) botCount = Mathf.Max(mode == GameMode.SinglePlayer ? 1 : 0, botCount - 1);    
+            if (GUI.Button(new Rect(W * 0.5f - 140, H * 0.5f - 65, 80, 32), "+ Bot", btn)) botCount = Mathf.Min(6, botCount + 1);    
+        }    
+  
+        GUI.Label(new Rect(W * 0.5f - 230, H * 0.5f - 25, 460, 24), "2) Difficulty: " + diff, small);    
+        if (GUI.Button(new Rect(W * 0.5f - 230, H * 0.5f + 5, 108, 36), "Easy", btn)) diff = Difficulty.Easy;    
+        if (GUI.Button(new Rect(W * 0.5f - 116, H * 0.5f + 5, 108, 36), "Normal", btn)) diff = Difficulty.Normal;    
+        if (GUI.Button(new Rect(W * 0.5f - 2,   H * 0.5f + 5, 108, 36), "Hard", btn)) diff = Difficulty.Hard;    
+        if (GUI.Button(new Rect(W * 0.5f + 112, H * 0.5f + 5, 118, 36), "Hardcore", btn)) diff = Difficulty.Hardcore;    
+  
+        GUI.Label(new Rect(W * 0.5f - 230, H * 0.5f + 55, 460, 24), "3) Camps Target Selection:", small);    
+        for (int i = 0; i < camps.Count; i++)    
+        {    
+            Camp c = camps[i];    
+            string txt = $"Camp {i + 1}: " + (c.selected ? "ON" : "OFF");    
+            if (GUI.Button(new Rect(W * 0.5f - 230 + i * 155, H * 0.5f + 85, 145, 36), txt, btn))    
+                c.selected = !c.selected;    
+        }    
+  
+        if (GUI.Button(new Rect(W * 0.5f - 140, H * 0.5f + 160, 280, 55), "START BATTLE", btn))    
+        {    
+            started = true;    
+            enemySpawnTimer = 2f;    
+        }    
+        return;    
+    }    
+  
+    // Top-left resources    
+    GUI.Box(new Rect(12, 12, 340, 185), "", box);    
+    GUI.Label(new Rect(24, 20, 320, 24), $"Food: {food:F0}   Fuel: {fuel:F0}", small);    
+    GUI.Label(new Rect(24, 46, 320, 24), $"Ammo: {ammo:F0}   Gold: {gold}", small);    
+    GUI.Label(new Rect(24, 72, 320, 24), $"Mode: {mode} | Diff: {diff}", small);    
+    GUI.Label(new Rect(24, 98, 320, 24), $"Combo: x{combo} | Enemies: {enemyMissiles.Count}", small);    
+    GUI.Label(new Rect(24, 124, 320, 24), $"Filter: {weaponFilter} | Typed Count: {ParseDesiredCount()}", small);    
+    if (selectedIndividual != null)    
+        GUI.Label(new Rect(24, 150, 320, 24), $"Selected Unit: {selectedIndividual.type}", small);    
+  
+    if (food < 30f || fuel < 30f)    
+        GUI.Box(new Rect(W * 0.5f - 160, 14, 320, 36), "CRISIS: LOW FOOD / FUEL!", box);    
+  
+    if (bannerTimer > 0f && !string.IsNullOrEmpty(bannerText))    
+        GUI.Label(new Rect(W * 0.5f - 280, H * 0.20f, 560, 45), bannerText, title);    
+  
+    // Bottom-left: Weapon filter + typed count input + command buttons    
+    GUI.Box(new Rect(12, H - 175, 360, 165), "UNIT DISPATCH CONTROL", box);    
+    string[] filters = { "ALL", "Archer", "Knight", "Catapult", "Missile", "Defense" };    
+    for (int i = 0; i < filters.Length; i++)    
+    {    
+        int col = i % 3;    
+        int row = i / 3;    
+        string f = filters[i];    
+        if (GUI.Button(new Rect(22 + col * 114, H - 142 + row * 36, 110, 32),    
+            (weaponFilter == f ? "* " : "") + f, btn))    
+        {    
+            weaponFilter = f;    
+            selectedIndividual = null;    
+        }    
+    }    
+  
+    GUI.Label(new Rect(22, H - 65, 70, 24), "Count:", small);    
+    countInputText = GUI.TextField(new Rect(85, H - 67, 70, 28), countInputText, 3);    
+    if (GUI.Button(new Rect(165, H - 67, 95, 32), "KEYPAD", btn))    
+        showKeypad = !showKeypad;    
+    if (GUI.Button(new Rect(266, H - 67, 96, 32), "VOLLEY ALL", btn))    
+    {    
+        Vector3 aim = castle != null ? castle.position + new Vector3(0, 0, 14f) : Vector3.forward * 8f;    
+        ShowMarker(aim);    
+        FireVolleyFromCamps(aim);    
+    }    
+  
+    // Right-bottom: On-screen numeric keypad for Android & PC typing    
+    if (showKeypad)    
+    {    
+        GUI.Box(new Rect(W - 250, H - 290, 238, 280), "TYPED COUNT KEYPAD", box);    
+        string[] keys = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "CLR", "0", "DEL" };    
+        for (int i = 0; i < keys.Length; i++)    
+        {    
+            int c = i % 3;    
+            int r = i / 3;    
+            string k = keys[i];    
+            if (GUI.Button(new Rect(W - 240 + c * 74, H - 255 + r * 52, 70, 46), k, btn))    
+            {    
+                if (k == "CLR") countInputText = "1";    
+                else if (k == "DEL") countInputText = countInputText.Length > 1    
+                    ? countInputText.Substring(0, countInputText.Length - 1) : "1";    
+                else    
+                {    
+                    if (countInputText == "1" && k != "1") countInputText = "";    
+                    else if (countInputText.Length >= 3) countInputText = "";    
+                    countInputText += k;    
+                }    
+            }    
+        }    
+    }    
+  
+    // Right side upgrades    
+    GUI.Box(new Rect(W - 240, 12, 228, 420), "UPGRADES (Gold)", box);    
+    if (GUI.Button(new Rect(W - 230, 45, 208, 34), "Train Knight (100G)", btn))    
+    {    
+        if (gold >= 100)    
+        {    
+            gold -= 100;    
+            Camp c = camps[Random.Range(0, camps.Count)];    
+            Unit u = SpawnUnit("Knight", c.pos + Vector3.up * 1.2f + (Vector3)Random.insideUnitCircle * 1.5f, c, false);    
+            u.level = 1;    
+            c.units.Add(u);    
+        }    
+    }    
+    if (GUI.Button(new Rect(W - 230, 85, 208, 34), "Upgrade Archers (120G)", btn)) UpgradeType("Archer", 120);    
+    if (GUI.Button(new Rect(W - 230, 125, 208, 34), "Upgrade Catapult (150G)", btn)) UpgradeType("Catapult", 150);    
+    if (GUI.Button(new Rect(W - 230, 165, 208, 34), "Upgrade Missile (160G)", btn)) UpgradeType("Missile", 160);    
+    if (GUI.Button(new Rect(W - 230, 205, 208, 34), "Upgrade Defense (150G)", btn)) UpgradeType("Defense", 150);    
+    if (GUI.Button(new Rect(W - 230, 245, 208, 34), "Build New Camp (300G)", btn))    
+    {    
+        if (gold >= 300 && camps.Count < 6)    
+        {    
+            gold -= 300;    
+            Vector3 np = new Vector3(Random.Range(-12f, 12f), 0.4f, Random.Range(-2f, 11f));    
+            CreateCamp(np, camps.Count);    
+        }    
+    }    
+}    
+  
+void UpgradeType(string type, int cost)    
+{    
+    if (gold < cost) { bannerText = "Not enough Gold!"; bannerTimer = 1f; return; }    
+    gold -= cost;    
+    foreach (var u in allUnits)    
+    {    
+        if (u.type == type)    
+        {    
+            u.level++;    
+            u.range += 4f;    
+            u.cooldown = Mathf.Max(0.25f, u.cooldown * 0.8f);    
+        }    
+    }    
+    bannerText = "UPGRADED: " + type;    
+    bannerTimer = 1.1f;    
+    Shake(0.15f, 0.2f);    
 }
 
-/* ============================================================
-   ۲. موتور صوتی TTS و میکروفون
-   ============================================================ */
-let synth = window.speechSynthesis;
-
-function speakText(text) {
-  if (!synth) return;
-  synth.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = "ar-SA";
-  utter.rate = 0.82;
-  const voices = synth.getVoices();
-  const arVoice = voices.find(v => v.lang && v.lang.startsWith("ar"));
-  if (arVoice) utter.voice = arVoice;
-  synth.speak(utter);
 }
 
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+==============================================================================
 
-function startFieldMic(targetInputId) {
-  if (!SpeechRecognition) {
-    alert("لطفاً از Chrome یا Edge استفاده کنید.");
-    return;
-  }
-  const rec = new SpeechRecognition();
-  rec.lang = "fa-IR";
-  rec.interimResults = false;
-  rec.onresult = (e) => {
-    const inp = document.getElementById(targetInputId);
-    if (inp) inp.value = (inp.value ? inp.value + "، " : "") + e.results[0][0].transcript;
-  };
-  rec.start();
+4. COMPLETE SHADER SUITE (Assets/Shaders/)
+
+==============================================================================
+
+------------------------------------------------------------------------------
+
+FILE: Assets/Shaders/RainbowFlow.shader
+
+------------------------------------------------------------------------------
+
+Shader "Custom/RainbowFlow"
+{
+Properties
+{
+_HueOffset ("Hue Offset", Range(0,1)) = 0
+_HueSpeed ("Hue Speed", Float) = 1.5
+_Saturation ("Saturation", Range(0,1)) = 1
+_Brightness ("Brightness", Float) = 2
+_Additive ("Additive", Float) = 1
+
+_PatternTex ("Pattern", 2D) = "white" {}    
+    _PatternScale ("Scale", Float) = 2    
+    _PatternSpeed ("Speed", Float) = 1    
+    _PatternDir ("Direction XY", Vector) = (1,0,0,0)    
+    _PatternStrength ("Strength", Range(0,1)) = 0.7    
+    _PatternBlend ("Blend", Range(0,1)) = 0.5    
+  
+    _WaveAmplitude ("Wave Amp", Float) = 0.08    
+    _WaveFrequency ("Wave Freq", Float) = 6    
+    _WaveSpeed ("Wave Speed", Float) = 3    
+  
+    _PulseSpeed ("Pulse Speed", Float) = 2    
+    _PulseAmount ("Pulse Amount", Range(0,1)) = 0.2    
+  
+    _RimColor ("Rim Color", Color) = (1,1,1,1)    
+    _RimPower ("Rim Power", Range(0.5, 8)) = 3    
+    _RimStrength ("Rim Strength", Range(0,2)) = 0.5    
+}    
+SubShader    
+{    
+    Tags { "RenderType"="Transparent" "Queue"="Transparent" }    
+    Blend SrcAlpha One    
+    ZWrite Off    
+    Cull Off    
+  
+    Pass    
+    {    
+        CGPROGRAM    
+        #pragma vertex vert    
+        #pragma fragment frag    
+        #include "UnityCG.cginc"    
+  
+        float _HueOffset, _HueSpeed, _Saturation, _Brightness, _Additive;    
+        sampler2D _PatternTex;    
+        float _PatternScale, _PatternSpeed, _PatternStrength, _PatternBlend;    
+        float4 _PatternDir;    
+        float _WaveAmplitude, _WaveFrequency, _WaveSpeed;    
+        float _PulseSpeed, _PulseAmount;    
+        float4 _RimColor;    
+        float _RimPower, _RimStrength;    
+  
+        struct appdata    
+        {    
+            float4 vertex : POSITION;    
+            float2 uv : TEXCOORD0;    
+            float3 normal : NORMAL;    
+            fixed4 color : COLOR;    
+        };    
+  
+        struct v2f    
+        {    
+            float2 uv : TEXCOORD0;    
+            float4 vertex : SV_POSITION;    
+            float3 worldNormal : TEXCOORD1;    
+            float3 viewDir : TEXCOORD2;    
+            fixed4 color : COLOR;    
+        };    
+  
+        v2f vert(appdata v)    
+        {    
+            v2f o;    
+            float wave = sin(_Time.y * _WaveSpeed + v.uv.x * _WaveFrequency) * _WaveAmplitude;    
+            float4 pos = v.vertex;    
+            pos.y += wave * 0.05;    
+            o.vertex = UnityObjectToClipPos(pos);    
+            o.uv = v.uv;    
+            o.worldNormal = UnityObjectToWorldNormal(v.normal);    
+            o.viewDir = normalize(WorldSpaceViewDir(v.vertex));    
+            o.color = v.color;    
+            return o;    
+        }    
+  
+        fixed3 rainbow(float h)    
+        {    
+            return fixed3(    
+                0.5 + 0.5 * cos(6.28318 * (h + 0.00)),    
+                0.5 + 0.5 * cos(6.28318 * (h + 0.33)),    
+                0.5 + 0.5 * cos(6.28318 * (h + 0.66))    
+            );    
+        }    
+  
+        fixed4 frag(v2f i) : SV_Target    
+        {    
+            float hue = frac(_Time.y * _HueSpeed + _HueOffset + i.uv.y * 0.5);    
+            fixed3 baseColor = rainbow(hue) * _Saturation;    
+  
+            float pulse = 1.0 + sin(_Time.y * _PulseSpeed) * _PulseAmount;    
+            baseColor *= _Brightness * pulse;    
+  
+            float2 patternUV = i.uv * _PatternScale +    
+                               _PatternDir.xy * _Time.y * _PatternSpeed;    
+            fixed pv = tex2D(_PatternTex, patternUV).r;    
+  
+            fixed3 patternColor = baseColor;    
+            if (_PatternBlend < 0.5)    
+                patternColor = baseColor * lerp(1.0, pv * 2.0, _PatternStrength);    
+            else    
+                patternColor = baseColor + pv * _PatternStrength * baseColor;    
+  
+            float rim = 1.0 - saturate(dot(normalize(i.worldNormal), normalize(i.viewDir)));    
+            rim = pow(rim, _RimPower) * _RimStrength;    
+            fixed3 rimContribution = _RimColor.rgb * rim * baseColor;    
+  
+            fixed3 finalColor = patternColor + rimContribution;    
+            finalColor *= i.color.rgb;    
+  
+            float alpha = i.color.a * lerp(1.0, pv, _PatternStrength * 0.5);    
+            return fixed4(finalColor, alpha * _Additive);    
+        }    
+        ENDCG    
+    }    
 }
 
-/* ============================================================
-   ۳. بانک لغات
-   ============================================================ */
-const vocabBank = [
-  { ar: "مِنْ", fa: ["از", "از سوی", "از طرف", "از جانب", "از نزد"] },
-  { ar: "مَنْ", fa: ["چه کسی", "کی", "هر که"] },
-  { ar: "مَا", fa: ["چه", "چه چیزی", "آنچه"] },
-  { ar: "مَاذَا", fa: ["چه", "چه چیزی"] },
-  { ar: "أَيْنَ", fa: ["کجا", "در کجا"] },
-  { ar: "كَمْ", fa: ["چند", "چند تا"] },
-  { ar: "هَلْ", fa: ["آیا"] },
-  { ar: "أَب", fa: ["پدر"] },
-  { ar: "أُمّ", fa: ["مادر"] },
-  { ar: "أَحِبُّ", fa: ["دوست دارم", "دوست می‌دارم"] },
-  { ar: "هَذَا", fa: ["این مذکر", "این آقا", "این"] },
-  { ar: "هَذِهِ", fa: ["این مؤنث", "این خانم", "این"] },
-  { ar: "ذَلِكَ", fa: ["آن مذکر", "آن آقا", "آن"] },
-  { ar: "تِلْكَ", fa: ["آن مؤنث", "آن خانم", "آن"] },
-  { ar: "هَؤُلَاءِ", fa: ["اینها", "این افراد"] },
-  { ar: "أُولَئِكَ", fa: ["آنها", "آن افراد"] },
-  { ar: "تُوت", fa: ["توت"] },
-  { ar: "بُلْبُل", fa: ["بلبل"] },
-  { ar: "أَطْفَال", fa: ["کودکان", "بچه‌ها"] },
-  { ar: "حُرُوف", fa: ["حروف", "حرف‌ها"] },
-  { ar: "جَزِيرَة", fa: ["جزیره"] },
-  { ar: "ثُرَيَّا", fa: ["ثریا", "ستاره پروین"] },
-  { ar: "ذِهْن", fa: ["ذهن", "ادراک", "هوش"] },
-  { ar: "دُعَاء", fa: ["دعا", "نیایش"] },
-  { ar: "خَيَّاط", fa: ["خیاط", "لباس‌دوز"] },
-  { ar: "نَافِذَة", fa: ["پنجره", "دریچه"] },
-  { ar: "كُرْسِيّ", fa: ["صندلی"] },
-  { ar: "مُسَابَقَة", fa: ["مسابقه", "رقابت"] },
-  { ar: "فَائِزُون", fa: ["برندگان", "پیروزان"] },
-  { ar: "النَّاطِقِين", fa: ["گویندگان", "عرب‌زبانان"] },
-  { ar: "الوَالِدَيْن", fa: ["پدر و مادر", "والدین"] },
-  { ar: "فَلَّاح", fa: ["کشاورز"] },
-  { ar: "نَاجِح", fa: ["موفق", "پیروز"] },
-  { ar: "مُجَاهِد", fa: ["مجاهد"] },
-  { ar: "عَاقِل", fa: ["عاقل", "خردمند"] },
-  { ar: "جَاهِل", fa: ["جاهل", "نادان"] },
-  { ar: "عَدَاوَة", fa: ["دشمنی", "خصومت"] },
-  { ar: "صَدَاقَة", fa: ["دوستی"] },
-  { ar: "فَرِيضَة", fa: ["واجب", "فریضه"] },
-  { ar: "صِغَر", fa: ["کودکی"] },
-  { ar: "نَقْش", fa: ["نقش"] },
-  { ar: "حَجَر", fa: ["سنگ"] },
-  { ar: "دَهْر", fa: ["روزگار", "زمانه"] },
-  { ar: "يَوْم", fa: ["روز"] },
-  { ar: "لَكَ", fa: ["برای تو", "مال تو", "به سود تو"] },
-  { ar: "عَلَيْكَ", fa: ["بر تو", "علیه تو", "به زیان تو"] },
-  { ar: "سَهْلَة", fa: ["آسان", "راحت"] },
-  { ar: "مَسْرُورُونَ", fa: ["خوشحالان", "مسروران"] },
-  { ar: "طَبِيبَات", fa: ["پزشکان زن", "طبیبات"] },
-  { ar: "مَفَاتِيح", fa: ["کلیدها", "مفاتیح"] },
-  { ar: "امْرَأَة", fa: ["زن", "بانو"] },
-  { ar: "نَظِيفَتَانِ", fa: ["دو تمیز (مؤنث)"] },
-  { ar: "جَمِيلَانِ", fa: ["دو زیبا (مذکر)"] },
-  { ar: "مُسْلِمِينَ", fa: ["مسلمانان", "مسلمین"] },
-  { ar: "طَالِب", fa: ["دانش‌آموز مذکر", "طالب"] },
-  { ar: "طَالِبَة", fa: ["دانش‌آموز دختر", "طالبه"] },
-  { ar: "طَالِبَات", fa: ["دانش‌آموزان دختر"] },
-  { ar: "طُلَّاب", fa: ["دانش‌آموزان پسر", "طلاب"] },
-  { ar: "عَالِم", fa: ["دانشمند", "عالم"] },
-  { ar: "عُلَمَاء", fa: ["دانشمندان", "علما"] },
-  { ar: "كَنْز", fa: ["گنج"] },
-  { ar: "كُنُوز", fa: ["گنج‌ها", "گنجینه‌ها"] },
-  { ar: "نَصِيحَة", fa: ["نصیحت", "پند"] },
-  { ar: "رَجُل", fa: ["مرد"] },
-  { ar: "رِجَال", fa: ["مردان"] },
-  { ar: "كِتَاب", fa: ["کتاب"] },
-  { ar: "كُتُب", fa: ["کتاب‌ها"] },
-  { ar: "حَدِيقَة", fa: ["باغ", "بوستان"] },
-  { ar: "حَدَائِق", fa: ["باغ‌ها"] },
-  { ar: "أَشْجَار", fa: ["درختان"] },
-  { ar: "بَاب", fa: ["در"] },
-  { ar: "جَبَل", fa: ["کوه"] },
-  { ar: "بَيْت", fa: ["خانه"] },
-  { ar: "مَدْرَس", fa: ["مدرسه/مکتب"] },
-  { ar: "مَدِينَة", fa: ["شهر"] },
-  { ar: "لَوْحَة", fa: ["تخته/لوح"] },
-  { ar: "صُورَة", fa: ["عکس/تصویر"] },
-  { ar: "قَلَم", fa: ["قلم"] },
-  { ar: "حِفْظ", fa: ["حفظ کردن", "از بر کردن"] },
-  { ar: "قِرَاءَة", fa: ["خواندن", "قرائت"] },
-  { ar: "جَالِس", fa: ["نشسته"] },
-  { ar: "أَوْلَاد", fa: ["پسران", "فرزندان"] },
-  { ar: "لَاعِبُونَ", fa: ["بازیگوش", "بازیکنان"] }
-];
-
-let currentVocabIndex = 0;
-let shuffledVocab = [];
-let voiceAttempts = 0;
-let voiceCorrects = 0;
-
-function startVoiceQuiz() {
-  document.getElementById("voiceQuizBox").style.display = "block";
-  shuffledVocab = [...vocabBank].sort(() => Math.random() - 0.5);
-  currentVocabIndex = 0;
-  voiceAttempts = 0;
-  voiceCorrects = 0;
-  updateVoiceStats();
-  nextVoiceWord();
 }
 
-function nextVoiceWord() {
-  if (!shuffledVocab.length) shuffledVocab = [...vocabBank].sort(() => Math.random() - 0.5);
-  currentVocabIndex = (currentVocabIndex + 1) % shuffledVocab.length;
-  const item = shuffledVocab[currentVocabIndex];
-  document.getElementById("voiceWordDisplay").innerText = item.ar;
-  document.getElementById("voiceAnswerInput").value = "";
-  document.getElementById("voiceFeedback").className = "fb";
-  speakCurrentWord();
+------------------------------------------------------------------------------
+
+FILE: Assets/Shaders/RainbowPattern.shader
+
+------------------------------------------------------------------------------
+
+Shader "Custom/RainbowPattern"
+{
+Properties
+{
+_HueOffset ("Hue Offset", Range(0,1)) = 0
+_HueSpeed ("Hue Speed", Float) = 1.5
+_Saturation ("Saturation", Range(0,1)) = 1
+_Brightness ("Brightness", Float) = 2
+_Additive ("Additive", Float) = 1
+_PatternTex ("Pattern Texture", 2D) = "white" {}
+_PatternScale ("Pattern Scale", Float) = 2
+_PatternSpeed ("Pattern Speed", Float) = 1
+_PatternDirection ("Direction XY", Vector) = (1,0,0,0)
+_PatternStrength ("Pattern Strength", Range(0,1)) = 0.7
+_PatternBlend ("Blend", Range(0,1)) = 0.5
+}
+SubShader
+{
+Tags { "RenderType"="Transparent" "Queue"="Transparent" }
+Blend SrcAlpha One
+ZWrite Off
+Cull Off
+Pass
+{
+CGPROGRAM
+#pragma vertex vert
+#pragma fragment frag
+#include "UnityCG.cginc"
+
+float _HueOffset, _HueSpeed, _Saturation, _Brightness, _Additive;    
+        sampler2D _PatternTex;    
+        float _PatternScale, _PatternSpeed, _PatternStrength, _PatternBlend;    
+        float4 _PatternDirection;    
+  
+        struct appdata    
+        {    
+            float4 vertex : POSITION;    
+            float2 uv : TEXCOORD0;    
+            fixed4 color : COLOR;    
+        };    
+  
+        struct v2f    
+        {    
+            float2 uv : TEXCOORD0;    
+            float4 vertex : SV_POSITION;    
+            fixed4 color : COLOR;    
+        };    
+  
+        v2f vert(appdata v)    
+        {    
+            v2f o;    
+            o.vertex = UnityObjectToClipPos(v.vertex);    
+            o.uv = v.uv;    
+            o.color = v.color;    
+            return o;    
+        }    
+  
+        fixed3 rainbow(float h)    
+        {    
+            return fixed3(    
+                0.5 + 0.5 * cos(6.28318 * (h + 0.00)),    
+                0.5 + 0.5 * cos(6.28318 * (h + 0.33)),    
+                0.5 + 0.5 * cos(6.28318 * (h + 0.66))    
+            );    
+        }    
+  
+        fixed4 frag(v2f i) : SV_Target    
+        {    
+            float hue = frac(_Time.y * _HueSpeed + _HueOffset + i.uv.y * 0.5);    
+            fixed3 baseColor = rainbow(hue) * _Saturation * _Brightness;    
+  
+            float2 patternUV = i.uv * _PatternScale +    
+                               _PatternDirection.xy * _Time.y * _PatternSpeed;    
+            fixed pv = tex2D(_PatternTex, patternUV).r;    
+  
+            fixed3 finalColor;    
+            if (_PatternBlend < 0.5)    
+                finalColor = lerp(baseColor, baseColor * pv * 2.0, _PatternStrength);    
+            else    
+                finalColor = baseColor + pv * _PatternStrength * baseColor;    
+  
+            finalColor *= i.color.rgb;    
+            float alpha = i.color.a * lerp(1.0, pv, _PatternStrength * 0.5);    
+            return fixed4(finalColor, alpha * _Additive);    
+        }    
+        ENDCG    
+    }    
 }
 
-function speakCurrentWord() {
-  const item = shuffledVocab[currentVocabIndex];
-  if (item) speakText(item.ar);
 }
 
-function startVocabMic() {
-  if (!SpeechRecognition) return alert("از Chrome استفاده کنید.");
-  const btn = document.getElementById("vocabMicBtn");
-  const rec = new SpeechRecognition();
-  rec.lang = "fa-IR";
-  rec.interimResults = false;
-  rec.onstart = () => { btn.classList.add("recording"); btn.innerText = "🔴 در حال شنیدن..."; };
-  rec.onresult = (e) => { document.getElementById("voiceAnswerInput").value = e.results[0][0].transcript; };
-  rec.onend = () => { btn.classList.remove("recording"); btn.innerText = "🎤 بگو (میکروفون)"; };
-  rec.start();
+------------------------------------------------------------------------------
+
+FILE: Assets/Shaders/Rainbow.shader
+
+------------------------------------------------------------------------------
+
+Shader "Custom/Rainbow"
+{
+Properties
+{
+_Speed ("Speed", Float) = 1.2
+_Scale ("Color Scale", Float) = 1.0
+_Brightness ("Brightness", Float) = 2.0
+}
+SubShader
+{
+Tags { "RenderType"="Transparent" "Queue"="Transparent" }
+Blend SrcAlpha One
+ZWrite Off
+Cull Off
+Pass
+{
+CGPROGRAM
+#pragma vertex vert
+#pragma fragment frag
+#include "UnityCG.cginc"
+
+float _Speed, _Scale, _Brightness;    
+        struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; };    
+        struct v2f { float4 vertex : SV_POSITION; float2 uv : TEXCOORD0; };    
+  
+        v2f vert(appdata v)    
+        {    
+            v2f o;    
+            o.vertex = UnityObjectToClipPos(v.vertex);    
+            o.uv = v.uv;    
+            return o;    
+        }    
+  
+        fixed4 frag(v2f i) : SV_Target    
+        {    
+            float hue = frac(_Time.y * _Speed + i.uv.y * _Scale);    
+            fixed3 rgb = fixed3(    
+                0.5 + 0.5 * cos(6.28318 * (hue + 0.00)),    
+                0.5 + 0.5 * cos(6.28318 * (hue + 0.33)),    
+                0.5 + 0.5 * cos(6.28318 * (hue + 0.66))    
+            );    
+            return fixed4(rgb * _Brightness, 1);    
+        }    
+        ENDCG    
+    }    
 }
 
-function revealVoiceAnswer() {
-  const item = shuffledVocab[currentVocabIndex];
-  if (!item) return;
-  const fb = document.getElementById("voiceFeedback");
-  fb.className = "fb partial";
-  fb.innerHTML = "💡 معنی‌های قابل قبول: " + item.fa.join(" / ");
 }
 
-function checkVoiceAnswer() {
-  const item = shuffledVocab[currentVocabIndex];
-  const ans = document.getElementById("voiceAnswerInput").value;
-  const fb = document.getElementById("voiceFeedback");
-  if (!item) return;
+==============================================================================
 
-  voiceAttempts++;
-  const ok = item.fa.some(v => normalize(ans).includes(normalize(v)) || normalize(v).includes(normalize(ans)));
-  if (ok) {
-    voiceCorrects++;
-    fb.className = "fb ok";
-    fb.innerHTML = "✅ آفرین! پاسخ درست است. (معنی کتاب: " + item.fa[0] + ")";
-  } else {
-    fb.className = "fb no";
-    fb.innerHTML = "❌ نادرست! معنی صحیح: " + item.fa.join(" / ");
-  }
-  updateVoiceStats();
+5. COMPLETE MODULAR VFX, JUICE & SUPPORT SCRIPTS (Assets/Scripts/VFX/)
+
+==============================================================================
+
+------------------------------------------------------------------------------
+
+FILE: TorchFire.cs
+
+------------------------------------------------------------------------------
+
+using UnityEngine;
+
+public class TorchFire : MonoBehaviour
+{
+public ParticleSystem flame;
+public Light lightSource;
+public bool useRainbow = true;
+public Color fixedColor = new Color(1f, 0.55f, 0.15f);
+public float hueSpeed = 0.6f;
+public float baseIntensity = 3f;
+public float flickerAmount = 0.8f;
+public float flickerSpeed = 8f;
+float _phase;
+
+void Start()    
+{    
+    _phase = Random.Range(0f, 100f);    
+    if (lightSource != null) lightSource.intensity = baseIntensity;    
+    if (flame != null)    
+    {    
+        var main = flame.main;    
+        main.simulationSpeed = Random.Range(0.9f, 1.15f);    
+    }    
+}    
+  
+void Update()    
+{    
+    Color c = useRainbow    
+        ? Color.HSVToRGB(Mathf.Repeat(Time.time * hueSpeed + _phase * 0.01f, 1f), 1f, 1f)    
+        : fixedColor;    
+  
+    if (lightSource != null)    
+    {    
+        float flicker = Mathf.PerlinNoise(Time.time * flickerSpeed, _phase) * 2f - 1f;    
+        lightSource.intensity = baseIntensity + flicker * flickerAmount;    
+        lightSource.color = c;    
+    }    
+    if (flame != null)    
+    {    
+        var main = flame.main;    
+        main.startColor = c;    
+    }    
 }
 
-function updateVoiceStats() {
-  const el = document.getElementById("voiceStats");
-  if (el) el.innerText = toPersianDigits(voiceCorrects) + " درست از " + toPersianDigits(voiceAttempts) + " پرسش";
 }
 
-function toPersianDigits(n) {
-  return String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+------------------------------------------------------------------------------
+
+FILE: MythicBodyMotion.cs
+
+------------------------------------------------------------------------------
+
+using UnityEngine;
+
+public class MythicBodyMotion : MonoBehaviour
+{
+public bool enableBreathing = true;
+public float breathSpeed = 1.5f;
+public float breathAmount = 0.03f;
+public bool enableSway = true;
+public float swaySpeed = 0.6f;
+public float swayAmount = 1.5f;
+public bool enableFloat = false;
+public float floatSpeed = 1.2f;
+public float floatAmount = 0.15f;
+public bool enableRotation = false;
+public float rotateSpeed = 30f;
+
+Vector3 _baseScale, _basePos;    
+Quaternion _baseRot;    
+float _phase;    
+  
+void Start()    
+{    
+    _baseScale = transform.localScale;    
+    _basePos = transform.localPosition;    
+    _baseRot = transform.localRotation;    
+    _phase = Random.Range(0f, 100f);    
+}    
+  
+void Update()    
+{    
+    float t = Time.time + _phase;    
+    if (enableBreathing)    
+    {    
+        float b = 1f + Mathf.Sin(t * breathSpeed) * breathAmount;    
+        transform.localScale = _baseScale * b;    
+    }    
+    if (enableSway)    
+    {    
+        float s = Mathf.Sin(t * swaySpeed) * swayAmount;    
+        transform.localRotation = _baseRot * Quaternion.Euler(s, 0f, s * 0.5f);    
+    }    
+    if (enableFloat)    
+    {    
+        float f = Mathf.Sin(t * floatSpeed) * floatAmount;    
+        transform.localPosition = _basePos + Vector3.up * f;    
+    }    
+    if (enableRotation)    
+    {    
+        transform.Rotate(Vector3.up, rotateSpeed * Time.deltaTime);    
+    }    
 }
 
-/* ============================================================
-   ۴. سیستم تصحیح منصفانه
-   ============================================================ */
-function normalize(str) {
-  return (str || "").toString()
-    .replace(/[\u064B-\u065F\u0670]/g, "")
-    .replace(/[يىئ]/g, "ي")
-    .replace(/[كک]/g, "ك")
-    .replace(/[ةهۀ]/g, "ة")
-    .replace(/[أإآٱا]/g, "ا")
-    .replace(/[،,؛;.:!?؟]/g, " ")
-    .replace(/\s+/g, " ").trim().toLowerCase();
 }
 
-function fuzzyMatch(a, b) {
-  const u = normalize(a), t = normalize(b);
-  if (!u || !t) return false;
-  return u.includes(t) || t.includes(u);
+------------------------------------------------------------------------------
+
+FILE: ArmorShimmer.cs
+
+------------------------------------------------------------------------------
+
+using UnityEngine;
+
+public class ArmorShimmer : MonoBehaviour
+{
+public Renderer armorRenderer;
+public float shimmerSpeed = 3f;
+public float shimmerRange = 0.5f;
+public Color shimmerColor = Color.white;
+MaterialPropertyBlock _mpb;
+
+void Start()    
+{    
+    _mpb = new MaterialPropertyBlock();    
+    if (armorRenderer == null) armorRenderer = GetComponent<Renderer>();    
+}    
+  
+void Update()    
+{    
+    if (armorRenderer == null) return;    
+    float shimmer = 1f + Mathf.Sin(Time.time * shimmerSpeed) * shimmerRange;    
+    armorRenderer.GetPropertyBlock(_mpb);    
+    _mpb.SetColor("_EmissionColor", shimmerColor * shimmer);    
+    armorRenderer.SetPropertyBlock(_mpb);    
 }
 
-const examRules = {
-  q1a: { concepts: [["این","اینها"],["دانش","طلاب","دانش آموزان"],["دو"],["مسابقه"],["حفظ"],["قرائت","خواندن"],["برنده","پیروز"]], exact: ["این دانش اموزان در دو مسابقه حفظ و قرائت برنده هستند","این دانش آموزان در دو مسابقه حفظ و قرائت پیروز هستند"], display: "این دانش‌آموزان در دو مسابقه حفظ و قرائت برنده هستند." },
-  q1b: { concepts: [["برای","جهت"],["صحبت","سخن","تکلم"],["عربی","عرب"],["زبان","زبانان","گویندگان"]], exact: ["برای صحبت کردن با عربی زبانان","برای سخن گفتن با کسانی که عربی صحبت می کنند"], display: "برای صحبت کردن با عربی‌زبانان." },
-  q1c: { concepts: [["این"],["کلاس","صف"],["دو"],["پنجره"],["زیبا","قشنگ"]], exact: ["این کلاس دو پنجره زیبا دارد","برای این کلاس دو پنجره زیبا است"], display: "این کلاس دو پنجره زیبا دارد." },
-  q1d: { concepts: [["آن"],["مرد","مردان","رجال"],["صندلی","کراسی"],["نشسته","جالس"]], exact: ["آن مردان روی صندلی ها نشسته اند","آن مردان بر صندلی ها نشسته اند"], display: "آن مردان روی صندلی‌ها نشسته‌اند." },
-  q2a: { concepts: [["طلب","جستجو","دانش اندوزی"],["علم","دانش"],["واجب","فریضه"],["هر","تمام"],["مسلمان","مسلم"]], exact: ["طلب علم بر هر مسلمانی واجب است","جستجوی علم بر هر مسلمانی واجب است"], display: "طلب علم بر هر مسلمانی واجب است." },
-  q2b: { concepts: [["دشمنی","خصومت","عداوت"],["عاقل","خردمند","دانا"],["بهتر","خیر"],["دوستی","صداقت"],["جاهل","نادان"]], exact: ["دشمنی عاقل بهتر از دوستی جاهل است","دشمنی با عاقل بهتر از دوستی با نادان است"], display: "دشمنی عاقل بهتر از دوستی جاهل است." },
-  q6a: { valid: ["سعيدة","سعیده"], display: "سَعِيدَة (مؤنث است و بقیه مذکر)" },
-  q6b: { valid: ["رجلان","رجلین"], display: "رَجُلَانِ (مثنی است و بقیه جمع مکسر)" },
-  q6c: { valid: ["مدرس","مَدْرَس"], display: "مَدْرَس (مذکر است و بقیه مؤنث)" },
-  q6d: { valid: ["طالبة","طالبه"], display: "طَالِبَة (مفرد است و بقیه جمع‌اند)" },
-  q7: { concepts: [["نعم","بله"],["اللغة","زبان"],["العربية","عربي"],["سهلة","اسان","راحت"]], exact: ["نعم اللغة العربية سهلة","نعم هي سهلة"], display: "نَعَم، اللُّغَةُ العَرَبِيَّةُ سَهْلَةٌ." },
-  q8a: { valid: ["مسرورون"], display: "مَسْرُورُونَ" },
-  q8b: { valid: ["أولئك","اولئك"], display: "أُولَئِكَ" },
-  q9a: { valid: ["نشسته"], display: "نَشَسْتَه (نشسته)" },
-  q9b: { valid: ["طالبة ناجحة","این دانش اموز موفق","این دانش‌آموز موفق"], display: "طَالِبَةٌ نَاجِحَةٌ (این دانش‌آموز موفق)" },
-  q9c: { valid: ["كنز","گنج","آن گنج"], display: "كَنْزٌ (آن گنج)" },
-  q9d: { valid: ["اولاد لاعبون","آن پسران بازیگوش"], display: "أَوْلَادٌ لَاعِبُونَ (آن پسران بازیگوش)" },
-  t10a1: { valid: ["طالبتان","طالبتين"], display: "طَالِبَتَانِ" },
-  t10a2: { valid: ["—","ندارد","خالی"], display: "— (مؤنث جمع مذکر سالم ندارد)" },
-  t10a3: { valid: ["طالبات"], display: "طَالِبَات" },
-  t10a4: { valid: ["طلاب","طلبه","طوالب"], display: "طُلَّاب / طَلَبَة" },
-  t10b1: { valid: ["عالمان","عالمین","عالمين"], display: "عَالِمَانِ" },
-  t10b2: { valid: ["عالمون","عالمین","عالمين"], display: "عَالِمُونَ" },
-  t10b3: { valid: ["عالمات"], display: "عَالِمَات" },
-  t10b4: { valid: ["علماء","علما"], display: "عُلَمَاء" },
-  t11a: { valid: ["طبيبات"], display: "طَبِيبَات" },
-  t11b: { valid: ["جميلان","جميلين"], display: "جَمِيلَانِ" },
-  t11c: { valid: ["مسلمين","مسلمون"], display: "مُسْلِمِينَ" },
-  t11d: { valid: ["امرأة","امراة"], display: "امْرَأَة" },
-  t11e: { valid: ["نظيفتان","نظيفتين"], display: "نَظِيفَتَانِ" },
-  t11f: { valid: ["مفاتيح"], display: "مَفَاتِيح" },
-  q12: { concepts: [["هاتان","این دو"],["کتابان","کتابین"],["تانک","تلك"],["کتابان","کتابین"]], exact: ["هاتان کتابان تانک کتابان","هاتان کتابان تانک کتابین"], display: "هاتان کتابان / تانک کتابان" },
-  q13: { valid: ["هؤلاء أولئك","هؤلاء، أولئك"], display: "هَؤُلَاءِ (نزدیک) ، أُولَئِكَ (دور)" },
-  q14: { valid: ["ذلك تلك","ذلك، تلك"], display: "ذَلِكَ (مذکر) ، تِلْكَ (مؤنث)" },
-  q15: { concepts: [["نعم","بله"],["قلم"],["لا"],["كتاب","کتاب"]], exact: ["نعم هذا قلم لا هذا كتاب"], display: "نَعَم، هَذَا قَلَمٌ | لَا، هَذَا كِتَابٌ" },
-  q16: { valid: ["من أين","من، أين"], display: "شخص: مَنْ | مکان: أَيْنَ" },
-  q17: { valid: ["غیرعاقل","غیر عاقل","اشیا","چیز","اشیاء"], display: "برای اشیای غیرعاقل (ما/ماذا)" },
-  q18: { valid: ["تعداد","عدد","چند","شمار"], display: "برای پرسیدن تعداد و عدد (چند تا؟)" },
-  q19: { concepts: [["این","اینها"],["پسران","پسرها","اولاد"],["بازیگوش","بازیکن"]], exact: ["این پسران بازیگوش هستند","اینها پسران بازیگوش هستند"], display: "اینها پسران بازیگوش هستند." },
-  q20: { concepts: [["هذین","هذين"],["قلمین","قلمين"],["هاتین","هاتين"],["کتابین","کتابين"]], exact: ["هذین قلمین هاتین کتابین","هذين قلمين هاتين كتابين"], display: "هَذَيْنِ قَلَمَيْنِ / هَاتَيْنِ كِتَابَيْنِ" },
-  q21: { items: [["مِنْ",["از","از سوی","از طرف","از جانب"]],["أَب",["پدر"]],["أُمّ",["مادر"]],["أَحِبُّ",["دوست دارم","دوست می دارم"]]], display: "مِنْ: از (از سوی) | أَب: پدر | أُمّ: مادر | أَحِبُّ: دوست دارم" },
-  q22: { items: [["هَذَا",["این مذکر","این آقا","این"]],["هَذِهِ",["این مؤنث","این خانم","این"]],["تُوت",["توت"]],["بُلْبُل",["بلبل"]]], display: "هَذَا: این (مذکر) | هَذِهِ: این (مؤنث) | تُوت: توت | بُلْبُل: بلبل" },
-  q23: { items: [["أَطْفَال",["کودکان","بچه ها"]],["حُرُوف",["حروف"]],["جَزِيرَة",["جزیره"]],["ثُرَيَّا",["ثریا"]]], display: "أَطْفَال: کودکان | حُرُوف: حروف | جَزِيرَة: جزیره | ثُرَيَّا: ثریا" },
-  q24: { items: [["ذِهْن",["ذهن","ادراک","هوش"]],["دُعَاء",["دعا"]],["خَيَّاط",["خیاط"]],["نَافِذَة",["پنجره"]]], display: "ذِهْن: ذهن | دُعَاء: دعا | خَيَّاط: خیاط | نَافِذَة: پنجره" },
-  q25: { items: [["مُسَابَقَة",["مسابقه"]],["فَائِزُون",["برندگان","پیروزان"]],["النَّاطِقِين",["گویندگان","عرب زبانان"]],["الوَالِدَيْن",["پدر و مادر","والدین"]]], display: "مُسَابَقَة: مسابقه | فَائِزُون: برندگان | النَّاطِقِين: گویندگان | الوَالِدَيْن: پدر و مادر" }
-};
-
-function getRadioVal(name) {
-  const el = document.querySelector('input[name="' + name + '"]:checked');
-  return el ? el.value : "";
 }
 
-function gradeMainExam() {
-  let total = 0, correct = 0;
+------------------------------------------------------------------------------
 
-  // پردازش قواعد اصلی
-  Object.keys(examRules).forEach(key => {
-    total++;
-    const rule = examRules[key];
-    const el = document.getElementById(key);
-    const val = el ? el.value : "";
-    let ok = false;
+FILE: CapeWave.cs
 
-    if (rule.valid) {
-      ok = rule.valid.some(v => fuzzyMatch(val, v));
-    } else if (rule.items) {
-      const parts = val.split(/[،,]+/).map(s => s.trim());
-      let hits = 0;
-      rule.items.forEach((it, idx) => {
-        if (it[1].some(syn => fuzzyMatch(parts[idx] || val, syn))) hits++;
-      });
-      ok = hits >= Math.ceil(rule.items.length * 0.75);
-    } else if (rule.concepts) {
-      let hits = 0;
-      rule.concepts.forEach(group => {
-        if (group.some(syn => fuzzyMatch(val, syn))) hits++;
-      });
-      ok = hits >= Math.ceil(rule.concepts.length * 0.7);
-    }
+------------------------------------------------------------------------------
 
-    if (ok) correct++;
-    const fb = document.getElementById("fb_" + key);
-    if (fb) {
-      fb.className = ok ? "fb ok" : "fb no";
-      fb.innerHTML = (ok ? "✅ درست! " : "❌ نادرست! ") + "پاسخ صحیح: " + rule.display;
-    }
-  });
+using UnityEngine;
 
-  // سؤال ۳
-  total++;
-  const q3a = document.getElementById("q3a").value;
-  const q3b = document.getElementById("q3b").value;
-  const q3ok = fuzzyMatch(q3a, "نقش") && fuzzyMatch(q3b, "سنگ");
-  if (q3ok) correct++;
-  document.getElementById("fb_q3").className = q3ok ? "fb ok" : "fb no";
-  document.getElementById("fb_q3").innerHTML = q3ok ? "✅ درست! مانند نقش در سنگ." : "❌ نادرست! پاسخ صحیح: نقش / سنگ";
+public class CapeWave : MonoBehaviour
+{
+public Transform cape;
+public float waveAmount = 8f;
+public float waveSpeed = 2f;
+public float phaseOffset = 0f;
+Quaternion _base;
 
-  // سؤال ۴
-  total += 2;
-  if (getRadioVal("q4a") === "b") { correct++; document.getElementById("fb_q4a").className = "fb ok"; document.getElementById("fb_q4a").innerText = "✅ درست!"; }
-  else { document.getElementById("fb_q4a").className = "fb no"; document.getElementById("fb_q4a").innerText = "❌ نادرست! گزینه ب صحیح است."; }
-
-  if (getRadioVal("q4b") === "a") { correct++; document.getElementById("fb_q4b").className = "fb ok"; document.getElementById("fb_q4b").innerText = "✅ درست!"; }
-  else { document.getElementById("fb_q4b").className = "fb no"; document.getElementById("fb_q4b").innerText = "❌ نادرست! گزینه الف صحیح است."; }
-
-  // سؤال ۵
-  total++;
-  const q5a = document.getElementById("q5a").value;
-  const q5b = document.getElementById("q5b").value;
-  const q5ok = fuzzyMatch(q5a, "برای تو") && fuzzyMatch(q5b, "بر تو");
-  if (q5ok) correct++;
-  document.getElementById("fb_q5").className = q5ok ? "fb ok" : "fb no";
-  document.getElementById("fb_q5").innerHTML = q5ok ? "✅ درست!" : "❌ نادرست! لَكَ: برای تو | عَلَيْكَ: بر تو";
-
-  // سؤالات بی‌نهایت
-  document.querySelectorAll(".infinite-item").forEach(card => {
-    total++;
-    const qid = card.dataset.qid;
-    const rule = window.infiniteRules[qid];
-    if (!rule) return;
-    const val = card.querySelector("input").value;
-    const ok = rule.checkFn(val);
-    if (ok) correct++;
-    const fb = card.querySelector(".fb");
-    fb.className = ok ? "fb ok" : "fb no";
-    fb.innerText = (ok ? "✅ درست! " : "❌ نادرست! ") + rule.display;
-  });
-
-  const score20 = Math.round((correct / total) * 20 * 100) / 100;
-  const res = document.getElementById("finalResult");
-  res.style.display = "block";
-  res.innerHTML = (score20 >= 10 ? "🌈🎉" : "😓") +
-    " نمره شما: <span style='font-size:28px'>" + toPersianDigits(score20) + "</span> از ۲۰<br>" +
-    "پاسخ صحیح: " + toPersianDigits(correct) + " از " + toPersianDigits(total);
-  res.scrollIntoView({ behavior: "smooth" });
+void Start()    
+{    
+    if (cape != null) _base = cape.localRotation;    
+}    
+  
+void Update()    
+{    
+    if (cape == null) return;    
+    float wave = Mathf.Sin(Time.time * waveSpeed + phaseOffset) * waveAmount;    
+    cape.localRotation = _base * Quaternion.Euler(wave, 0f, wave * 0.3f);    
 }
 
-/* ============================================================
-   ۵. تولید سؤالات بی‌نهایت
-   ============================================================ */
-let infCounter = 0;
-window.infiniteRules = {};
-
-function generateInfiniteQuestions() {
-  const container = document.getElementById("infiniteQuestionsContainer");
-  document.getElementById("infiniteHeader").style.display = "flex";
-
-  for (let i = 0; i < 15; i++) {
-    infCounter++;
-    const qid = "inf_" + infCounter;
-    const v = vocabBank[Math.floor(Math.random() * vocabBank.length)];
-    window.infiniteRules[qid] = {
-      checkFn: (ans) => v.fa.some(f => fuzzyMatch(ans, f)),
-      display: v.fa.join(" / ")
-    };
-
-    const card = document.createElement("div");
-    card.className = "q-box infinite-item";
-    card.dataset.qid = qid;
-    card.innerHTML = `
-      <div class="q-text">سؤال بی‌نهایت #${toPersianDigits(infCounter)}: معنی <span class="ar">${v.ar}</span> چیست؟</div>
-      <div class="mic-row">
-        <button type="button" class="speak-btn" onclick="speakText('${v.ar}')">🔊 خواندن</button>
-        <button type="button" class="mic-btn" onclick="startFieldMic('${qid}')">🎤 میکروفون</button>
-      </div>
-      <input type="text" id="${qid}" class="ans-input" placeholder="پاسخ...">
-      <div class="fb"></div>
-    `;
-    container.appendChild(card);
-  }
-  container.scrollIntoView({ behavior: "smooth" });
 }
-</script>
-</body>
-</html>
+
+------------------------------------------------------------------------------
+
+FILE: RadarSweep.cs
+
+------------------------------------------------------------------------------
+
+using UnityEngine;
+
+public class RadarSweep : MonoBehaviour
+{
+public Transform dish;
+public float speed = 180f;
+public float pauseDuration = 0.3f;
+bool _pausing;
+float _nextPause;
+
+void Update()    
+{    
+    if (dish == null) return;    
+    if (_pausing)    
+    {    
+        if (Time.time >= _nextPause) _pausing = false;    
+        return;    
+    }    
+    dish.Rotate(0, speed * Time.deltaTime, 0);    
+    if (Mathf.Abs(Mathf.DeltaAngle(0, dish.localEulerAngles.y % 90f)) < 2f)    
+    {    
+        _pausing = true;    
+        _nextPause = Time.time + pauseDuration;    
+    }    
+}
+
+}
+
+------------------------------------------------------------------------------
+
+FILE: TrailStyleRandomizer.cs
+
+------------------------------------------------------------------------------
+
+using UnityEngine;
+
+public class TrailStyleRandomizer : MonoBehaviour
+{
+public TrailRenderer trail;
+
+void Start()    
+{    
+    if (trail == null) trail = GetComponent<TrailRenderer>();    
+    if (trail == null) return;    
+  
+    int style = Random.Range(0, 3);    
+    switch (style)    
+    {    
+        case 0:    
+            trail.widthCurve = AnimationCurve.Linear(0, 1, 1, 0);    
+            break;    
+        case 1:    
+            var sine = new AnimationCurve();    
+            for (int i = 0; i <= 10; i++)    
+            {    
+                float t = i / 10f;    
+                sine.AddKey(t, Mathf.Sin(t * Mathf.PI));    
+            }    
+            trail.widthCurve = sine;    
+            break;    
+        case 2:    
+            trail.widthCurve = new AnimationCurve(    
+                new Keyframe(0, 1),    
+                new Keyframe(0.5f, 1.4f),    
+                new Keyframe(1, 0));    
+            break;    
+    }    
+}
+
+}
+
+------------------------------------------------------------------------------
+
+FILE: MythicVisualController.cs
+
+------------------------------------------------------------------------------
+
+using UnityEngine;
+
+public class MythicVisualController : MonoBehaviour
+{
+public float hueOffset = 0f;
+public float hueSpeed = 1.5f;
+[Range(0f, 1f)] public float saturation = 1f;
+[Range(0.5f, 3f)] public float brightness = 1.5f;
+[Range(0f, 0.2f)] public float hueJitter = 0.08f;
+
+public TrailRenderer trail;    
+public float trailTime = 0.4f;    
+public float trailWidth = 0.14f;    
+public TrailStyle trailStyle = TrailStyle.Sine;    
+  
+public Light glowLight;    
+public float glowBaseIntensity = 1.5f;    
+public float glowPulseSpeed = 2f;    
+public float glowPulseAmount = 0.2f;    
+  
+public enum TrailStyle { Linear, Sine, Bow, Bullet, Wave }    
+  
+float _jitter;    
+float _phase;    
+MaterialPropertyBlock _mpb;    
+Renderer[] _renderers;    
+  
+static readonly int BaseColorID = Shader.PropertyToID("_BaseColor");    
+static readonly int EmissionColorID = Shader.PropertyToID("_EmissionColor");    
+  
+void Awake()    
+{    
+    _mpb = new MaterialPropertyBlock();    
+    _jitter = Random.Range(-hueJitter, hueJitter);    
+    _phase = Random.Range(0f, 100f);    
+    _renderers = GetComponentsInChildren<Renderer>();    
+    if (trail == null) trail = GetComponentInChildren<TrailRenderer>();    
+    if (glowLight == null) glowLight = GetComponentInChildren<Light>();    
+}    
+  
+void Start()    
+{    
+    SetupTrail();    
+}    
+  
+void SetupTrail()    
+{    
+    if (trail == null) return;    
+    trail.time = trailTime;    
+    trail.widthMultiplier = trailWidth;    
+    trail.widthCurve = BuildCurve(trailStyle);    
+    trail.numCornerVertices = 8;    
+    trail.numCapVertices = 4;    
+    trail.alignment = LineAlignment.View;    
+    trail.textureMode = LineTextureMode.Stretch;    
+    trail.minVertexDistance = 0.05f;    
+    Shader sh = Shader.Find("Sprites/Default");    
+    if (sh == null) sh = Shader.Find("Universal Render Pipeline/Particles/Unlit");    
+    if (sh != null) trail.material = new Material(sh);    
+}    
+  
+AnimationCurve BuildCurve(TrailStyle style)    
+{    
+    var c = new AnimationCurve();    
+    for (int i = 0; i <= 10; i++)    
+    {    
+        float t = i / 10f;    
+        float v = 1f;    
+        switch (style)    
+        {    
+            case TrailStyle.Linear: v = 1f - t; break;    
+            case TrailStyle.Sine:   v = Mathf.Sin(t * Mathf.PI); break;    
+            case TrailStyle.Bow:    v = Mathf.Sin(t * Mathf.PI) * 1.4f; break;    
+            case TrailStyle.Bullet: v = Mathf.Pow(1f - t, 0.5f); break;    
+            case TrailStyle.Wave:   v = (1f - t) * (0.7f + 0.3f * Mathf.Sin(t * Mathf.PI * 3)); break;    
+        }    
+        c.AddKey(new Keyframe(t, v));    
+    }    
+    return c;    
+}    
+  
+Color CurrentColor()    
+{    
+    float hue = Mathf.Repeat(Time.time * hueSpeed + hueOffset + _jitter, 1f);    
+    return Color.HSVToRGB(hue, saturation, brightness);    
+}    
+  
+void Update()    
+{    
+    Color c = CurrentColor();    
+  
+    if (_renderers != null)    
+    {    
+        foreach (var r in _renderers)    
+        {    
+            if (r == null || r.GetComponent<TrailRenderer>() != null) continue;    
+            r.GetPropertyBlock(_mpb);    
+            _mpb.SetColor(BaseColorID, c * 0.7f);    
+            _mpb.SetColor(EmissionColorID, c * brightness);    
+            r.SetPropertyBlock(_mpb);    
+        }    
+    }    
+  
+    if (trail != null)    
+    {    
+        trail.startColor = c;    
+        trail.endColor = new Color(c.r, c.g, c.b, 0f);    
+    }    
+  
+    if (glowLight != null)    
+    {    
+        float pulse = 1f + Mathf.Sin(Time.time * glowPulseSpeed + _phase) * glowPulseAmount;    
+        glowLight.color = c;    
+        glowLight.intensity = glowBaseIntensity * pulse;    
+    }    
+}
+
+}
+
+------------------------------------------------------------------------------
+
+FILE: MultiLayerExplosion.cs
+
+------------------------------------------------------------------------------
+
+using System.Collections;
+using UnityEngine;
+
+public class MultiLayerExplosion : MonoBehaviour
+{
+public ParticleSystem coreFlash;
+public ParticleSystem fireBurst;
+public ParticleSystem sparks;
+public ParticleSystem rainbowRing;
+public ParticleSystem debris;
+public Light flashLight;
+public GameObject groundDecal;
+
+public float fireDelay = 0.02f;    
+public float sparksDelay = 0.04f;    
+public float ringDelay = 0.05f;    
+public float debrisDelay = 0.08f;    
+public float decalDelay = 0.10f;    
+  
+public float lightPeak = 20f;    
+public float lightDuration = 0.35f;    
+public float shakeAmount = 1.5f;    
+public float hitStopAmount = 0.08f;    
+public float lifetime = 2.5f;    
+  
+void Start()    
+{    
+    StartCoroutine(ExplodeSequence());    
+    Destroy(gameObject, lifetime);    
+}    
+  
+IEnumerator ExplodeSequence()    
+{    
+    if (coreFlash) coreFlash.Play();    
+    if (flashLight) StartCoroutine(LightRoutine());    
+  
+    if (JuiceManager.Instance != null)    
+    {    
+        JuiceManager.Instance.Shake(shakeAmount);    
+        JuiceManager.Instance.HitStop(hitStopAmount, 0.05f);    
+        JuiceManager.Instance.ZoomPunch(4f, 0.2f);    
+    }    
+  
+    yield return new WaitForSeconds(fireDelay);    
+    if (fireBurst) fireBurst.Play();    
+  
+    yield return new WaitForSeconds(sparksDelay - fireDelay);    
+    if (sparks) sparks.Play();    
+  
+    yield return new WaitForSeconds(ringDelay - sparksDelay);    
+    if (rainbowRing) rainbowRing.Play();    
+  
+    yield return new WaitForSeconds(debrisDelay - ringDelay);    
+    if (debris) debris.Play();    
+  
+    yield return new WaitForSeconds(decalDelay - debrisDelay);    
+    if (groundDecal)    
+    {    
+        var d = Instantiate(groundDecal, transform.position + Vector3.up * 0.02f, Quaternion.identity);    
+        Destroy(d, 5f);    
+    }    
+}    
+  
+IEnumerator LightRoutine()    
+{    
+    float t = 0f;    
+    while (t < lightDuration)    
+    {    
+        t += Time.deltaTime;    
+        if (flashLight)    
+        {    
+            flashLight.intensity = lightPeak * (1f - t / lightDuration);    
+            flashLight.color = Color.HSVToRGB(Mathf.Repeat(Time.time * 3f, 1f), 1f, 1f);    
+        }    
+        yield return null;    
+    }    
+    if (flashLight) flashLight.intensity = 0f;    
+}
+
+}
+
+------------------------------------------------------------------------------
+
+FILE: RainbowDecal.cs
+
+------------------------------------------------------------------------------
+
+using UnityEngine;
+
+public class RainbowDecal : MonoBehaviour
+{
+public float lifetime = 5f;
+public float fadeDuration = 1.5f;
+Material _mat;
+float _start;
+
+void Start()    
+{    
+    var r = GetComponent<Renderer>();    
+    if (r != null) _mat = r.material;    
+    _start = Time.time;    
+}    
+  
+void Update()    
+{    
+    float age = Time.time - _start;    
+    if (age > lifetime) { Destroy(gameObject); return; }    
+  
+    if (_mat != null && age > lifetime - fadeDuration)    
+    {    
+        float fade = (lifetime - age) / fadeDuration;    
+        if (_mat.HasProperty("_BaseColor"))    
+        {    
+            Color c = _mat.GetColor("_BaseColor");    
+            c.a = fade;    
+            _mat.SetColor("_BaseColor", c);    
+        }    
+        else    
+        {    
+            Color c = _mat.color;    
+            c.a = fade;    
+            _mat.color = c;    
+        }    
+    }    
+}
+
+}
+
+------------------------------------------------------------------------------
+
+FILE: PrecisionBallistics.cs
+
+------------------------------------------------------------------------------
+
+using UnityEngine;
+
+public class PrecisionBallistics : MonoBehaviour
+{
+public static PrecisionBallistics Instance { get; private set; }
+
+void Awake()    
+{    
+    if (Instance != null && Instance != this) { Destroy(gameObject); return; }    
+    Instance = this;    
+}    
+  
+public Vector3 ComputeLandPoint(Vector3 aimPoint, float accuracy, float maxSpread)    
+{    
+    accuracy = Mathf.Clamp01(accuracy);    
+    float effectiveSpread = maxSpread * (1f - accuracy) * (1f - accuracy);    
+    float r = Mathf.Pow(Random.value, 0.7f) * effectiveSpread;    
+    float a = Random.value * Mathf.PI * 2f;    
+    Vector2 off = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r;    
+    return aimPoint + new Vector3(off.x, 0f, off.y);    
+}    
+  
+public float ComputeFlightTime(Vector3 from, Vector3 to, float speed)    
+{    
+    return Mathf.Max(0.2f, Vector3.Distance(from, to) / speed);    
+}    
+  
+public float ComputeArcHeight(Vector3 from, Vector3 to, float style = 1f)    
+{    
+    float dist = Vector3.Distance(from, to);    
+    return Mathf.Clamp(dist * 0.35f * style + 3f, 4f, 16f);    
+}
+
+}
+
+------------------------------------------------------------------------------
+
+FILE: ColorDance.cs
+
+------------------------------------------------------------------------------
+
+using UnityEngine;
+
+public class ColorDance : MonoBehaviour
+{
+public static ColorDance Instance { get; private set; }
+public float syncDuration = 2f;
+float _start = -10f;
+float _hueShift;
+
+void Awake() => Instance = this;    
+  
+public void TriggerSync()    
+{    
+    _start = Time.time;    
+    _hueShift = Random.value;    
+}    
+  
+public float GetHueOffset()    
+{    
+    float elapsed = Time.time - _start;    
+    if (elapsed > syncDuration) return 0f;    
+    float t = elapsed / syncDuration;    
+    return _hueShift + Mathf.Sin(t * Mathf.PI) * 0.3f;    
+}
+
+}
+
+------------------------------------------------------------------------------
+
+FILE: JuiceManager.cs
+
+------------------------------------------------------------------------------
+
+using System.Collections;
+using UnityEngine;
+
+public class JuiceManager : MonoBehaviour
+{
+public static JuiceManager Instance { get; private set; }
+public Camera cam;
+public float shakeMultiplier = 1f;
+
+Coroutine _hitStopRoutine, _zoomRoutine, _shakeRoutine;    
+  
+void Awake()    
+{    
+    if (Instance != null && Instance != this) { Destroy(gameObject); return; }    
+    Instance = this;    
+    if (cam == null) cam = Camera.main;    
+}    
+  
+public void HitStop(float duration = 0.06f, float scale = 0.05f)    
+{    
+    if (_hitStopRoutine != null) StopCoroutine(_hitStopRoutine);    
+    _hitStopRoutine = StartCoroutine(HitStopRoutine(duration, scale));    
+}    
+  
+IEnumerator HitStopRoutine(float duration, float scale)    
+{    
+    float prev = Time.timeScale;    
+    Time.timeScale = scale;    
+    yield return new WaitForSecondsRealtime(duration);    
+    Time.timeScale = prev;    
+}    
+  
+public void ZoomPunch(float amount = 6f, float duration = 0.2f)    
+{    
+    if (cam == null) return;    
+    if (_zoomRoutine != null) StopCoroutine(_zoomRoutine);    
+    _zoomRoutine = StartCoroutine(ZoomRoutine(amount, duration));    
+}    
+  
+IEnumerator ZoomRoutine(float amount, float duration)    
+{    
+    float baseFov = cam.fieldOfView;    
+    float t = 0f;    
+    while (t < duration)    
+    {    
+        t += Time.unscaledDeltaTime;    
+        float k = Mathf.Clamp01(t / duration);    
+        cam.fieldOfView = baseFov - amount * Mathf.Sin(k * Mathf.PI);    
+        yield return null;    
+    }    
+    cam.fieldOfView = baseFov;    
+}    
+  
+public void Shake(float intensity = 1f)    
+{    
+    if (cam == null) return;    
+    if (_shakeRoutine != null) StopCoroutine(_shakeRoutine);    
+    _shakeRoutine = StartCoroutine(ShakeRoutine(intensity * shakeMultiplier));    
+}    
+  
+IEnumerator ShakeRoutine(float amount)    
+{    
+    Vector3 basePos = cam.transform.localPosition;    
+    float duration = 0.25f;    
+    float t = 0f;    
+    while (t < duration)    
+    {    
+        t += Time.deltaTime;    
+        float k = 1f - t / duration;    
+        cam.transform.localPosition = basePos + (Vector3)Random.insideUnitCircle * amount * 0.2f * k;    
+        yield return null;    
+    }    
+    cam.transform.localPosition = basePos;    
+}
+
+}
+
+------------------------------------------------------------------------------
+
+FILE: AmbientDust.cs
+
+------------------------------------------------------------------------------
+
+using UnityEngine;
+
+public class AmbientDust : MonoBehaviour
+{
+public ParticleSystem dust;
+public float radius = 30f;
+
+void Start()    
+{    
+    if (dust == null) return;    
+    var shape = dust.shape;    
+    shape.shapeType = ParticleSystemShapeType.Circle;    
+    shape.radius = radius;    
+    var main = dust.main;    
+    main.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.15f);    
+    main.startSpeed = new ParticleSystem.MinMaxCurve(0.1f, 0.3f);    
+    main.startLifetime = 6f;    
+    main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 0.85f, 0.6f, 0.3f));    
+}
+
+}
+
+------------------------------------------------------------------------------
+
+FILE: CombinedStrikeFX.cs
+
+------------------------------------------------------------------------------
+
+using System.Collections;
+using UnityEngine;
+
+public class CombinedStrikeFX : MonoBehaviour
+{
+public static CombinedStrikeFX Instance { get; private set; }
+public ParticleSystem combinedBurst;
+public Light combinedFlash;
+public float flashPeak = 20f;
+public float flashDuration = 0.5f;
+
+void Awake()    
+{    
+    if (Instance != null && Instance != this) { Destroy(gameObject); return; }    
+    Instance = this;    
+}    
+  
+public void PlayAt(Vector3 pos)    
+{    
+    if (combinedBurst) combinedBurst.Play();    
+    StartCoroutine(FlashRoutine());    
+}    
+  
+IEnumerator FlashRoutine()    
+{    
+    float t = 0f;    
+    while (t < flashDuration)    
+    {    
+        t += Time.deltaTime;    
+        if (combinedFlash)    
+        {    
+            combinedFlash.intensity = flashPeak * (1f - t / flashDuration);    
+            combinedFlash.color = Color.HSVToRGB(Mathf.Repeat(Time.time * 4f, 1f), 1f, 1f);    
+        }    
+        yield return null;    
+    }    
+    if (combinedFlash) combinedFlash.intensity = 0f;    
+}
+
+}
+
+------------------------------------------------------------------------------
+
+FILE: SupplyManager.cs
+
+------------------------------------------------------------------------------
+
+using System;
+using UnityEngine;
+
+public class SupplyManager : MonoBehaviour
+{
+public static SupplyManager Instance { get; private set; }
+
+[Serializable]    
+public class Supply    
+{    
+    public string name;    
+    public float current;    
+    public float capacity;    
+    public float productionPerSecond;    
+    public float Ratio => capacity > 0 ? current / capacity : 0f;    
+}    
+  
+public Supply food = new Supply { name = "Food", capacity = 500f };    
+public Supply fuel = new Supply { name = "Fuel", capacity = 500f };    
+public Supply ammo = new Supply { name = "Ammo", capacity = 300f };    
+public Supply parts = new Supply { name = "Parts", capacity = 200f };    
+  
+public event Action<string, float> OnSupplyChanged;    
+  
+void Awake()    
+{    
+    if (Instance != null && Instance != this) { Destroy(gameObject); return; }    
+    Instance = this;    
+}    
+  
+void Update()    
+{    
+    Tick(food);    
+    Tick(fuel);    
+    Tick(ammo);    
+    Tick(parts);    
+}    
+  
+void Tick(Supply s)    
+{    
+    float before = s.current;    
+    s.current = Mathf.Clamp(s.current + s.productionPerSecond * Time.deltaTime, 0f, s.capacity);    
+    if (Mathf.Abs(s.current - before) > 0.001f)    
+        OnSupplyChanged?.Invoke(s.name, s.current);    
+}    
+  
+public bool TryConsume(string n, float amount)    
+{    
+    var s = GetSupply(n);    
+    if (s == null || s.current < amount) return false;    
+    s.current -= amount;    
+    OnSupplyChanged?.Invoke(s.name, s.current);    
+    return true;    
+}    
+  
+public void Add(string n, float amount)    
+{    
+    var s = GetSupply(n);    
+    if (s == null) return;    
+    s.current = Mathf.Min(s.capacity, s.current + amount);    
+    OnSupplyChanged?.Invoke(s.name, s.current);    
+}    
+  
+public Supply GetSupply(string n)    
+{    
+    switch (n.ToLower())    
+    {    
+        case "food": return food;    
+        case "fuel": return fuel;    
+        case "ammo": return ammo;    
+        case "parts": return parts;    
+    }    
+    return null;    
+}    
+  
+public float GetRatio(string n)    
+{    
+    var s = GetSupply(n);    
+    return s != null ? s.Ratio : 0f;    
+}
+
+}
+
+------------------------------------------------------------------------------
+
+FILE: UpgradeManager.cs
+
+------------------------------------------------------------------------------
+
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class UpgradeManager : MonoBehaviour
+{
+public static UpgradeManager Instance { get; private set; }
+
+[Serializable]    
+public class UpgradeEntry    
+{    
+    public string id;    
+    public string displayName;    
+    public int level;    
+    public int maxLevel = 3;    
+    public int[] costs = { 120, 200, 350 };    
+}    
+  
+public List<UpgradeEntry> entries = new List<UpgradeEntry>();    
+Dictionary<string, UpgradeEntry> _map;    
+public event Action<string, int> OnUpgradeChanged;    
+  
+void Awake()    
+{    
+    if (Instance != null && Instance != this) { Destroy(gameObject); return; }    
+    Instance = this;    
+    _map = new Dictionary<string, UpgradeEntry>();    
+    foreach (var e in entries) _map[e.id] = e;    
+}    
+  
+public int GetLevel(string id) => _map.TryGetValue(id, out var e) ? e.level : 0;    
+  
+public bool TryUpgrade(string id, ref int gold)    
+{    
+    if (!_map.TryGetValue(id, out var e)) return false;    
+    if (e.level >= e.maxLevel) return false;    
+    int cost = e.costs[Mathf.Min(e.level, e.costs.Length - 1)];    
+    if (gold < cost) return false;    
+    gold -= cost;    
+    e.level++;    
+    OnUpgradeChanged?.Invoke(id, e.level);    
+    return true;    
+}
+
+}
+
+==============================================================================
+
+6. PRISM STEEL MYTHIC PERSONALITY PROFILES
+
+==============================================================================
+
+Archer:      hueOffset=0.52, hueSpeed=2.4, brightness=1.5, jitter=0.08,
+
+trailStyle=Sine, width=0.10, time=0.3, glow=1.2
+
+Knight:      hueOffset=0.78, hueSpeed=0.8, brightness=1.4, jitter=0.08,
+
+trailStyle=Wave, width=0.08, time=0.3, glow=0.8
+
+Catapult:    hueOffset=0.06, hueSpeed=0.6, brightness=1.8, jitter=0.12,
+
+trailStyle=Bow, width=0.35, time=1.0, glow=2.0
+
+Missile:     hueOffset=0.00, hueSpeed=3.2, brightness=2.2, jitter=0.10,
+
+trailStyle=Bullet, width=0.18, time=0.5, glow=2.5
+
+Air Defense: hueOffset=0.42, hueSpeed=1.2, brightness=1.4, jitter=0.06,
+
+trailStyle=Linear, width=0.12, time=0.4, glow=1.0
+
+Torch:       hueOffset=0.08, hueSpeed=1.2, brightness=2.2, jitter=0.15,
+
+flickerSpeed=8
+
+Castle:      hueOffset=0.15, hueSpeed=0.3, brightness=1.5, jitter=0.04
+
+==============================================================================
+
+7. MASTER AI AGENT PROMPT (TJ CODELY / SEELE AI / UNITY AGENT)
+
+==============================================================================
+
+PROJECT: CASTLE RAINBOW
+Engine: Unity 6 URP 3D
+Targets: Android ARM64 (APK/AAB) + Windows x64 EXE
+Scene: Assets/Scenes/Main.unity
+Bootstrap: GameObject "GameBootstrap" with component CastleRainbowAllInOne
+
+INSTRUCTIONS:
+
+1. Create Unity 6 URP 3D project named CastleRainbow.
+2. Add CastleRainbowAllInOne.cs (Section 3) to Assets/Scripts/.
+3. Add all VFX scripts (Section 5) under Assets/Scripts/VFX/.
+4. Add shaders RainbowFlow.shader, RainbowPattern.shader, Rainbow.shader
+   under Assets/Shaders/.
+5. Create Main.unity with empty GameObject "GameBootstrap" having
+   CastleRainbowAllInOne attached.
+6. Create optional VFXManager empty with JuiceManager, ColorDance,
+   PrecisionBallistics, CombinedStrikeFX.
+7. Ensure selection system works:
+   - Click/tap directly on any unit/camp selects it and sets weapon filter.
+   - UI filter buttons allow selecting ALL, Archer, Knight, Catapult, Missile,
+     or Defense.
+   - Player can type exact count in TextField (PC) or use on-screen 0-9/DEL/CLR
+     keypad (Android).
+   - Clicking ground / right-clicking dispatches EXACTLY N available matching
+     units: they march with procedural walk bobbing to target, aim, fire with
+     recoil animation, then return to camp.
+   - Keep VOLLEY ALL button for simultaneous multi-camp volley.
+8. Ensure URP/Lit material emission compatibility and no UI click-through.
+9. Configure Android (IL2CPP, ARM64, Vulkan+OpenGLES3, API 24+) and
+   Windows x64 presets with icons.
+
+BATCHMODE BUILD PROMPT:
+Build Android -> Builds/Android/CastleRainbow.aab and CastleRainbow.apk
+Build Windows -> Builds/Windows/CastleRainbow.exe (zip entire folder)
+Verify zero shader errors and zero missing scripts.
+
+==============================================================================
+
+8. GITHUB ACTIONS CLOUD BUILD WORKFLOW
+
+File: .github/workflows/build.yml
+
+==============================================================================
+
+name: Build Unity Android and Windows
+
+on:
+push:
+branches: [ main, master ]
+workflow_dispatch:
+
+jobs:
+build:
+name: Build APK/AAB and Windows EXE
+runs-on: ubuntu-latest
+steps:
+- name: Checkout repository
+uses: actions/checkout@v4
+with:
+lfs: true
+
+- name: Cache Library    
+    uses: actions/cache@v4    
+    with:    
+      path: Library    
+      key: Library-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}    
+      restore-keys: Library-    
+  
+  - name: Build Android    
+    uses: game-ci/unity-builder@v4    
+    env:    
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}    
+      UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}    
+      UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}    
+    with:    
+      targetPlatform: Android    
+      androidBuildSystem: Gradle    
+      androidTargetSdkVersion: 34    
+      buildName: CastleRainbow    
+  
+  - name: Build Windows    
+    uses: game-ci/unity-builder@v4    
+    env:    
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}    
+      UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}    
+      UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}    
+    with:    
+      targetPlatform: StandaloneWindows64    
+      buildName: CastleRainbow    
+  
+  - name: Upload Android Artifact    
+    uses: actions/upload-artifact@v4    
+    with:    
+      name: CastleRainbow-Android    
+      path: build/Android    
+  
+  - name: Upload Windows Artifact    
+    uses: actions/upload-artifact@v4    
+    with:    
+      name: CastleRainbow-Windows    
+      path: build/StandaloneWindows64
+
+==============================================================================
+
+9. UNITY SETUP, ICONS & EXPORT GUIDE (ANDROID + WINDOWS)
+
+==============================================================================
+
+9.1 PROJECT SETUP
+
+1. Unity Hub -> New Project -> Universal 3D -> CastleRainbow.
+
+2. Create folders Assets/Scripts, Assets/Scripts/VFX, Assets/Shaders.
+
+3. Add all scripts & shaders from this file.
+
+4. Scene Main.unity -> Empty GameObject "GameBootstrap" + CastleRainbowAllInOne.
+
+5. Press Play -> Lobby -> pick Mode/Bots/Difficulty/Camps -> START BATTLE.
+
+6. In battle:
+
+- Click/tap a unit or choose filter (ALL/Archer/Knight/Catapult/Missile/Defense).
+
+- Type exact count in Count TextField or open KEYPAD and tap digits.
+
+- Click/tap ground (or RMB on PC) -> exactly N units march & fire.
+
+- VOLLEY ALL fires all active camps simultaneously.
+
+
+
+9.2 ANDROID EXPORT (APK / AAB)
+
+1. Edit > Project Settings > Player > Android:
+
+- Company Name: RainbowStudio
+
+- Product Name: CastleRainbow
+
+- Package Name: com.rainbowstudio.castlerainbow
+
+- Scripting Backend: IL2CPP
+
+- Target Architectures: ARM64
+
+- Minimum API Level: API 24
+
+- Graphics APIs: Vulkan (first), OpenGLES3 (fallback)
+
+- Sustained Performance Mode: ON
+
+2. File > Build Settings > Android > Switch Platform.
+
+3. APK: Build App Bundle OFF -> Build -> CastleRainbow.apk.
+
+4. AAB: Build App Bundle ON -> Build -> CastleRainbow.aab.
+
+
+
+9.3 WINDOWS EXPORT (EXE)
+
+1. File > Build Settings > PC, Mac & Linux Standalone.
+
+2. Target Platform: Windows; Architecture: x86_64.
+
+3. Resolution: Fullscreen Window 1920x1080.
+
+4. Build -> zip folder containing CastleRainbow.exe + CastleRainbow_Data.
+
+
+
+9.4 ICONS
+
+- 1024x1024 PNG icon (mythic rainbow castle + volley).
+
+- Android: 512x512 PNG + 432x432 Adaptive Foreground.
+
+- Windows: 1024x1024 ICO.
+
+==============================================================================
+
+END OF COMPLETE MASTER DOCUMENT
+
+==============================================================================
